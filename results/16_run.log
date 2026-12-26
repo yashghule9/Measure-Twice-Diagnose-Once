@@ -1,0 +1,51 @@
+
+=== 1dAVb vs 1AVB ===
+
+--- G2 diagnostic: V1/V6 columns, as actually used ---
+  R_Amp_V1: missing_rate=0.052%  variance(non-missing)=0.031939  n_nonmissing=17409
+  S_Amp_V1: missing_rate=0.052%  variance(non-missing)=0.278590  n_nonmissing=17409
+  Rp_Amp_V1: missing_rate=0.052%  variance(non-missing)=0.020066  n_nonmissing=17409
+  R_Amp_V6: missing_rate=0.069%  variance(non-missing)=0.231176  n_nonmissing=17406
+  S_Amp_V6: missing_rate=0.069%  variance(non-missing)=0.033731  n_nonmissing=17406
+  Q_Amp_V6: missing_rate=0.069%  variance(non-missing)=0.007860  n_nonmissing=17406
+  Fitted G2 coefficients (full folds 1-8, standardized scale - proves these columns reach the model):
+    neural_score                 +0.9319
+    PR_Int_Global                +0.4745
+    PR_Int_Global_missing        -0.2186
+    QRS_Dur_Global               +0.3479
+    QRS_Dur_Global_missing       -0.2186
+    HR__Global                   +0.6319
+    HR__Global_missing           -0.2186
+    R_Amp_V1                     -0.0367  <-- V1/V6
+    R_Amp_V1_missing             -0.2601
+    S_Amp_V1                     +0.0146  <-- V1/V6
+    S_Amp_V1_missing             -0.2601
+    Rp_Amp_V1                    -0.0335  <-- V1/V6
+    Rp_Amp_V1_missing            -0.2601
+    R_Amp_V6                     -0.3191  <-- V1/V6
+    R_Amp_V6_missing             -0.2480
+    S_Amp_V6                     +0.0083  <-- V1/V6
+    S_Amp_V6_missing             -0.2480
+    Q_Amp_V6                     +0.1719  <-- V1/V6
+    Q_Amp_V6_missing             -0.2480
+  H best params per outer fold: [{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 30}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}]
+  A0: F1=0.5497 sens=0.6057 prec=0.5033 AUPRC=0.5266 | fixed(miss=0,fa=0) broken(miss=0,fa=0) NET=0 [0.0, 0.0] AUPRC_diff=0.0000 [0.0, 0.0]
+  G1: F1=0.5827 sens=0.6167 prec=0.5523 AUPRC=0.5432 | fixed(miss=32,fa=97) broken(miss=25,fa=35) NET=69 [41.0, 97.0] AUPRC_diff=0.0166 [-0.0019368325292076216, 0.03612751442914592]
+  G2: F1=0.5888 sens=0.6246 prec=0.5570 AUPRC=0.5518 | fixed(miss=37,fa=108) broken(miss=25,fa=44) NET=76 [49.0, 107.0] AUPRC_diff=0.0252 [0.0036784282794135093, 0.04687891199837924]
+  H: F1=0.6056 sens=0.6672 prec=0.5544 AUPRC=0.5704 | fixed(miss=67,fa=119) broken(miss=28,fa=80) NET=78 [47.0, 110.02499999999998] AUPRC_diff=0.0438 [0.01313272448438514, 0.07471012953461034]
+
+=== RBBB vs CRBBB ===
+  H best params per outer fold: [{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 2, 'max_iter': 60}]
+  A0: F1=0.8076 sens=0.9329 prec=0.7120 AUPRC=0.8052 | fixed(miss=0,fa=0) broken(miss=0,fa=0) NET=0 [0.0, 0.0] AUPRC_diff=0.0000 [0.0, 0.0]
+  G1: F1=0.8279 sens=0.9352 prec=0.7426 AUPRC=0.8585 | fixed(miss=8,fa=27) broken(miss=7,fa=4) NET=24 [11.0, 38.0] AUPRC_diff=0.0533 [0.023334979702911665, 0.08122335898441446]
+  G2: F1=0.8385 sens=0.9074 prec=0.7793 AUPRC=0.8587 | fixed(miss=10,fa=55) broken(miss=21,fa=3) NET=41 [21.0, 62.0] AUPRC_diff=0.0535 [0.012033524212799568, 0.09974954963857702]
+  H: F1=0.8141 sens=0.8819 prec=0.7560 AUPRC=0.8798 | fixed(miss=9,fa=46) broken(miss=31,fa=6) NET=18 [-3.0, 37.02499999999998] AUPRC_diff=0.0746 [0.034506782253702906, 0.11482442644467133]
+
+=== LBBB vs CLBBB ===
+  H best params per outer fold: [{'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 30}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 1.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}, {'l2_regularization': 0.0, 'learning_rate': 0.1, 'max_depth': 3, 'max_iter': 60}]
+  A0: F1=0.8595 sens=0.8645 prec=0.8545 AUPRC=0.9222 | fixed(miss=0,fa=0) broken(miss=0,fa=0) NET=0 [0.0, 0.0] AUPRC_diff=0.0000 [0.0, 0.0]
+  G1: F1=0.8696 sens=0.8879 prec=0.8520 AUPRC=0.9213 | fixed(miss=13,fa=10) broken(miss=3,fa=13) NET=7 [-6.0, 21.0] AUPRC_diff=-0.0009 [-0.019057790312728543, 0.016878097356272086]
+  G2: F1=0.8915 sens=0.9019 prec=0.8813 AUPRC=0.9374 | fixed(miss=20,fa=24) broken(miss=4,fa=13) NET=27 [11.0, 44.0] AUPRC_diff=0.0152 [-0.0024987839402255017, 0.031075137604992]
+  H: F1=0.8848 sens=0.8972 prec=0.8727 AUPRC=0.9387 | fixed(miss=22,fa=21) broken(miss=8,fa=14) NET=21 [4.975000000000001, 38.0] AUPRC_diff=0.0165 [0.0016159303983426078, 0.031488741052717345]
+
+Wrote results/16_combiner_comparison.json

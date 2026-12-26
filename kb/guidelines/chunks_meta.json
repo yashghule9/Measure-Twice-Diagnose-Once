@@ -1,0 +1,1306 @@
+{
+  "backend": "numpy",
+  "embedder": "hashing",
+  "dim": 768,
+  "chunks": [
+    {
+      "chunk_id": "AF.diagnostic#diagnostic-criteria",
+      "doc_id": "AF.diagnostic",
+      "title": "Atrial Fibrillation \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria",
+      "text": "Diagnostic criteria\n\n- Chaotic, rapid (300\u2013500 bpm), irregular atrial rhythm without organized/discrete\n  P waves.\n- Diagnosis requires clinician visual confirmation of the ECG tracing \u2014 should not\n  rely solely on automated algorithm output.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_af_2023.md` (PMC open access,\nPMC11104284).",
+      "disease_ids": [
+        "AF"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\AF\\diagnostic.md",
+      "word_count": 39
+    },
+    {
+      "chunk_id": "AF.differential#vs-atrial-flutter",
+      "doc_id": "AF.differential",
+      "title": "Atrial Fibrillation \u2014 Differential Diagnosis",
+      "heading": "vs. Atrial Flutter",
+      "text": "vs. Atrial Flutter\n\n- AF: chaotic, rapid (300\u2013500 bpm), irregular atrial rhythm \u2014 no organized/discrete\n  P waves. R-R intervals irregularly irregular.\n- Atrial Flutter: regular atrial rhythm at constant rate >100 bpm with discrete\n  (organized) flutter waves \u2014 typically the classic \"sawtooth\" pattern in the inferior\n  leads for typical (cavotricuspid-isthmus-dependent) flutter.\n- Discriminating feature for the EIG engine: `p_wave_organization` \u2014 organized\n  sawtooth waves favor Atrial Flutter; disorganized baseline favors AF. This is an ECG\n  finding (`Irregular_RR` ontology label), not a patient-reportable symptom, so this\n  particular differentiator is resolved by the ontology mapper's own output rather than\n  an adaptive-interview question.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_af_2023.md`.",
+      "disease_ids": [
+        "AF"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\AF\\differential.md",
+      "word_count": 101
+    },
+    {
+      "chunk_id": "AF.management#stroke-risk-stratification-cha2ds2-vasc",
+      "doc_id": "AF.management",
+      "title": "Atrial Fibrillation \u2014 Management",
+      "heading": "Stroke risk stratification (CHA2DS2-VASc)",
+      "text": "Stroke risk stratification (CHA2DS2-VASc)\n\nAnticoagulation decisions are made independently of whether a rate-control or\nrhythm-control strategy is chosen. See `risk_scores/CHA2DS2_VASc.md` for the full\nscoring criteria.",
+      "disease_ids": [
+        "AF"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\AF\\management.md",
+      "word_count": 25
+    },
+    {
+      "chunk_id": "AF.management#rate-vs-rhythm-control",
+      "doc_id": "AF.management",
+      "title": "Atrial Fibrillation \u2014 Management",
+      "heading": "Rate vs. rhythm control",
+      "text": "Rate vs. rhythm control\n\n- Stroke-risk assessment and anticoagulation are required regardless of chosen strategy.\n- Risk-factor/comorbidity optimization should accompany either approach.\n- Treatment strategy should be selected via shared decision-making aligned to patient\n  values and AF burden.\n- Symptom severity correlates strongly with quality of life \u2014 symptom minimization is a\n  core treatment goal.\n- Early rhythm control improves outcomes in select patients (guideline emphasizes this\n  is patient-selection-dependent, not universal).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_af_2023.md`. Extract is partial\n(covers diagnostic criteria + CHA2DS2-VASc + the rate/rhythm decision framework) \u2014\nablation/anticoagulant-agent selection depth was not pulled; see the extraction file's\nown notes if that level of detail is needed later.",
+      "disease_ids": [
+        "AF"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\AF\\management.md",
+      "word_count": 107
+    },
+    {
+      "chunk_id": "Atrial_Flutter.diagnostic#diagnostic-criteria",
+      "doc_id": "Atrial_Flutter.diagnostic",
+      "title": "Atrial Flutter \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria",
+      "text": "Diagnostic criteria\n\n- Regular atrial rhythm, constant rate >100 bpm, with discrete (organized) P/flutter\n  waves \u2014 contrasts with AF's disorganized baseline.\n- Typical AFL: macroreentrant circuit around the tricuspid annulus, producing the\n  classic \"sawtooth\" pattern in the inferior leads.\n- Atypical AFL: reentrant circuit not involving the cavotricuspid isthmus.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_af_2023.md`.",
+      "disease_ids": [
+        "Atrial_Flutter"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Atrial_Flutter\\diagnostic.md",
+      "word_count": 51
+    },
+    {
+      "chunk_id": "Atrial_Flutter.differential#vs-atrial-fibrillation",
+      "doc_id": "Atrial_Flutter.differential",
+      "title": "Atrial Flutter \u2014 Differential Diagnosis",
+      "heading": "vs. Atrial Fibrillation",
+      "text": "vs. Atrial Fibrillation\n\nSee `AF/differential.md` for the mirrored entry. Discriminating feature:\n`p_wave_organization` \u2014 organized sawtooth pattern favors Atrial Flutter, disorganized\nbaseline favors AF.",
+      "disease_ids": [
+        "Atrial_Flutter"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Atrial_Flutter\\differential.md",
+      "word_count": 23
+    },
+    {
+      "chunk_id": "Atrial_Flutter.management#treatment-priority",
+      "doc_id": "Atrial_Flutter.management",
+      "title": "Atrial Flutter \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Rate control \u2014 cardioversion \u2014 anticoagulation approached the same as AF (same\n  stroke-risk stratification via CHA2DS2-VASc).\n\nSource: `ontology/mappings.csv` notes column for `Atrial_Flutter` (`aha_guideline` =\n`2019_AHA_AF_Guideline`) \u2014 `guideline_source: null` pending a direct extraction of the\nflutter-specific management sections of the AF guideline (the current extraction,\n`acc_aha_hrs_af_2023.md`, focused on diagnostic criteria and the AF rate/rhythm\nframework, not flutter-specific ablation indications).",
+      "disease_ids": [
+        "Atrial_Flutter"
+      ],
+      "section_type": "management",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Atrial_Flutter\\management.md",
+      "word_count": 61
+    },
+    {
+      "chunk_id": "Brugada.diagnostic#diagnostic-criteria",
+      "doc_id": "Brugada.diagnostic",
+      "title": "Brugada Syndrome \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria",
+      "text": "Diagnostic criteria\n\n- Characteristic abnormal ECG (Type-1 coved ST-segment elevation, leads V1-V3) with\n  high SCD risk in a structurally normal heart.\n- Pattern can be present always or intermittently; can be provoked/unmasked by sodium\n  channel blockers (flecainide, procainamide, ajmaline) during pharmacological\n  challenge.\n- Autosomal dominant inheritance; ~90% of individuals with a diagnostic ECG are male.\n  Only one confirmed gene, SCN5A (cardiac sodium channel); other loci not yet\n  identified.\n- **Fever is a predisposing factor for cardiac arrest** \u2014 clinically important trigger\n  to ask about during an adaptive interview.\n- Patients with a spontaneous ST-elevation pattern have a worse prognosis than those\n  in whom it appears only after pharmacological challenge. Syncope + spontaneous\n  pattern carries a 6-fold higher cardiac-arrest risk than asymptomatic + spontaneous\n  pattern.\n- SCD is caused by rapid polymorphic VT or VF, frequently occurring at rest or during\n  sleep.",
+      "disease_ids": [
+        "Brugada"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Brugada\\diagnostic.md",
+      "word_count": 141
+    },
+    {
+      "chunk_id": "Brugada.diagnostic#vs-stemi-lvh-strain-both-noted-as-stemi-mimics-in-ontologymappingscsv",
+      "doc_id": "Brugada.diagnostic",
+      "title": "Brugada Syndrome \u2014 Diagnostic Criteria",
+      "heading": "vs. STEMI / LVH strain (both noted as STEMI mimics in `ontology/mappings.csv`)",
+      "text": "vs. STEMI / LVH strain (both noted as STEMI mimics in `ontology/mappings.csv`)\n\nNot independently re-verified against a primary source for this specific\ndifferentiation in this extraction pass \u2014 the coved Type-1 pattern is localized to\nV1-V3 and is not typically accompanied by reciprocal ST depression the way STEMI is,\nbut this comparison needs a dedicated extraction pass before being trusted as a KG\n`DIFFERENTIATES_FROM` edge.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "Brugada"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Brugada\\diagnostic.md",
+      "word_count": 67
+    },
+    {
+      "chunk_id": "Brugada.management#treatment-priority",
+      "doc_id": "Brugada.management",
+      "title": "Brugada Syndrome \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- **Class I**: ICD for patients with previous cardiac arrest, on chronic optimal\n  medical therapy, with reasonable survival expectation (LOE: C).\n- **Class IIa**: ICD reasonable for spontaneous ST-elevation in V1-V3 + syncope, with or\n  without a documented SCN5A mutation (LOE: C). Clinical monitoring reasonable if the\n  ST-elevation pattern is induced only by pharmacological challenge (LOE: C). ICD\n  reasonable for documented VT without cardiac arrest (LOE: C). Isoproterenol useful\n  for electrical storm (LOE: C).\n- **Class IIb**: EP testing may be considered for risk stratification in asymptomatic\n  patients with spontaneous ST elevation, with/without SCN5A mutation (LOE: C) \u2014 role\n  is debated (one study found low positive predictive value ~23% but high negative\n  predictive value ~93%; another study found low overall accuracy). Quinidine might be\n  reasonable for electrical storm (LOE: C).\n- ICD is the only proven prophylactic measure \u2014 risk stratification is of major\n  importance, but unlike some other inherited arrhythmias, family history has NOT\n  proven useful for risk stratification in Brugada syndrome.\n- Sodium channel blockers are contraindicated (per `ontology/mappings.csv` notes) since\n  they can unmask/worsen the pattern and precipitate arrhythmia.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "Brugada"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Brugada\\management.md",
+      "word_count": 185
+    },
+    {
+      "chunk_id": "Heart_Block_1st.diagnostic#definition-table-3-of-source-guideline",
+      "doc_id": "Heart_Block_1st.diagnostic",
+      "title": "First-Degree AV Block \u2014 Diagnostic Criteria",
+      "heading": "Definition (Table 3 of source guideline)",
+      "text": "Definition (Table 3 of source guideline)\n\nP waves with 1:1 AV conduction and a PR interval >200ms. More accurately termed\n\"AV delay\" rather than \"block,\" since no P waves are actually blocked \u2014 every atrial\nimpulse still reaches the ventricle, just with a longer-than-normal delay.",
+      "disease_ids": [
+        "Heart_Block_1st"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_1st\\diagnostic.md",
+      "word_count": 45
+    },
+    {
+      "chunk_id": "Heart_Block_1st.diagnostic#etiology-of-av-block-table-9-applies-to-all-av-block-grades",
+      "doc_id": "Heart_Block_1st.diagnostic",
+      "title": "First-Degree AV Block \u2014 Diagnostic Criteria",
+      "heading": "Etiology of AV block (Table 9 \u2014 applies to all AV block grades)",
+      "text": "Etiology of AV block (Table 9 \u2014 applies to all AV block grades)\n\n- **Congenital/genetic**: maternal SLE-associated congenital AV block, L-TGA, SCN5A\n  mutations.\n- **Infectious**: Lyme carditis, bacterial endocarditis with perivalvar abscess, acute\n  rheumatic fever, Chagas disease, toxoplasmosis.\n- **Inflammatory/infiltrative**: myocarditis, amyloidosis, cardiac sarcoidosis,\n  rheumatologic disease (systemic sclerosis, SLE, RA, reactive arthritis).\n- **Ischemic**: acute MI, coronary ischemia without infarction (unstable/variant\n  angina), chronic ischemic cardiomyopathy.\n- **Degenerative**: Lev's and Lenegre's diseases.\n- **Vagotonic** (increased vagal tone): sleep, obstructive sleep apnea, high-level\n  athletic conditioning, neurocardiogenic causes.\n- **Metabolic/endocrine**: acid-base disorders, poisoning (mercury, cyanide, carbon\n  monoxide, \"mad honey\"), thyroid disease (both hypo- and hyperthyroidism), adrenal\n  disease.\n- **Other**: neuromuscular disease (myotonic dystrophy, Kearns-Sayre syndrome, Erb's\n  dystrophy), lymphoma.\n- **Iatrogenic**: medications (beta-blockers, verapamil/diltiazem, antiarrhythmics),\n  catheter ablation, cardiac surgery (especially valve surgery), TAVR, alcohol septal\n  ablation.\n\n(This etiology table applies equally to `Heart_Block_2nd_MobitzI`,\n`Heart_Block_2nd_MobitzII`, and `Heart_Block_3rd` \u2014 referenced from each rather than\nduplicated in full.)\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_1st"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_1st\\diagnostic.md",
+      "word_count": 153
+    },
+    {
+      "chunk_id": "Heart_Block_1st.management#treatment-priority",
+      "doc_id": "Heart_Block_1st.management",
+      "title": "First-Degree AV Block \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Usually benign \u2014 first-line action is a medication review (digoxin, beta-blockers,\n  and other AV-nodal-blocking drugs are common causes).\n- Per the chronic AV block management algorithm: **marked first-degree AV block**\n  (PR interval markedly prolonged) with symptoms \u2192 permanent pacing only Class IIa,\n  and only after excluding Lamin A/C-associated disease or other neuromuscular disease\n  (which would instead route to Class IIa pacing via a different pathway in the\n  algorithm).\n- **Permanent pacing for asymptomatic first-degree AV block alone is Class III: Harm**\n  \u2014 this is an explicit \"do not do this\" recommendation, not just an absence of\n  indication.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_1st"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_1st\\management.md",
+      "word_count": 102
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzI.diagnostic#definition-table-3-of-source-guideline",
+      "doc_id": "Heart_Block_2nd_MobitzI.diagnostic",
+      "title": "Second-Degree AV Block, Mobitz Type I (Wenckebach) \u2014 Diagnostic Criteria",
+      "heading": "Definition (Table 3 of source guideline)",
+      "text": "Definition (Table 3 of source guideline)\n\nP waves at a constant rate (<100bpm) with a periodic single nonconducted P wave,\nassociated with **inconstant** PR intervals on the P waves immediately before and after\nthe nonconducted P wave.\n\n**Note on terminology precision**: this guideline's formal ECG definition is stated in\nterms of PR-interval *constancy* around the dropped beat, not explicitly as \"progressive\nPR lengthening\" the way it's often taught \u2014 the classic progressive-lengthening pattern\nis the mechanism that produces the inconstant PR intervals, but the guideline's\ndiagnostic criterion is framed by the PR-interval variability, not the lengthening\npattern itself. Worth being precise about this distinction in a disease card meant to\nground an LLM's reasoning.\n\nThe AV node (rather than the infranodal conduction system) is more likely to be the\nsite of block with 2nd-degree Mobitz I AV block, or with a severe 1st-degree AV block\n(PR >0.30s) and a narrow QRS complex (per the initial AV block evaluation algorithm).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzI"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzI\\diagnostic.md",
+      "word_count": 161
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzI.differential#vs-mobitz-type-ii",
+      "doc_id": "Heart_Block_2nd_MobitzI.differential",
+      "title": "Mobitz Type I \u2014 vs. Mobitz Type II",
+      "heading": "vs. Mobitz Type II",
+      "text": "vs. Mobitz Type II\n\nThe single formal distinction per Table 3 of the source guideline: both show P waves at\na constant rate (<100bpm) with a periodic single nonconducted P wave.\n- **Mobitz I**: PR intervals on the P waves before/after the nonconducted P wave are\n  **inconstant**.\n- **Mobitz II**: PR intervals on the P waves before/after the nonconducted P wave are\n  **constant** (this definition explicitly excludes 2:1 AV block, which is its own\n  category).\n\nThis distinction matters enormously for management: Mobitz I is usually benign\n(AV-nodal-level block); Mobitz II is high-risk (usually infranodal) and is one of the\nfew AV block presentations where permanent pacing is recommended regardless of\nsymptoms \u2014 see `Heart_Block_2nd_MobitzII/management.md`.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzI"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzI\\differential.md",
+      "word_count": 116
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzI.management#treatment-priority",
+      "doc_id": "Heart_Block_2nd_MobitzI.management",
+      "title": "Second-Degree AV Block, Mobitz Type I \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Usually benign, especially with a narrow QRS complex \u2014 the AV node itself is the\n  likely site of block, which has a better natural history than infranodal disease.\n- Per the chronic AV block management algorithm: permanent pacing is **Class IIb** if\n  symptomatic; **observation** if asymptomatic \u2014 UNLESS there is a neuromuscular\n  disease associated with progressive conduction tissue disorder, in which case the\n  recommendation escalates (to a pacing-favoring pathway in the algorithm, mirroring\n  how it also escalates the first-degree AV block recommendation).\n- Wide-QRS Mobitz I still needs clinical evaluation despite the AV-node localization\n  rule of thumb, since a wide QRS can indicate additional infranodal disease.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzI"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzI\\management.md",
+      "word_count": 111
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzII.diagnostic#definition-table-3-of-source-guideline",
+      "doc_id": "Heart_Block_2nd_MobitzII.diagnostic",
+      "title": "Second-Degree AV Block, Mobitz Type II \u2014 Diagnostic Criteria",
+      "heading": "Definition (Table 3 of source guideline)",
+      "text": "Definition (Table 3 of source guideline)\n\nP waves at a constant rate (<100bpm) with a periodic single nonconducted P wave,\nassociated with **constant** PR intervals on the P waves before and after the\nnonconducted P wave (this definition explicitly excludes 2:1 AV block, which is\nclassified separately since a single dropped-beat pattern can't establish PR-interval\nconstancy the same way).\n\nSee `Heart_Block_2nd_MobitzI/differential.md` for the formal contrast with Mobitz I.\nThis is typically an **infranodal** block (distal to the AV node) \u2014 a higher-risk\nlocation than the AV-nodal block typical of Mobitz I, with a real risk of unpredictable\nprogression to complete heart block.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzII"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzII\\diagnostic.md",
+      "word_count": 104
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzII.management#treatment-priority",
+      "doc_id": "Heart_Block_2nd_MobitzII.management",
+      "title": "Second-Degree AV Block, Mobitz Type II \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n**Top-10 Take-Home Message #5 (verbatim intent)**: In patients with acquired Mobitz\ntype II AV block, high-grade AV block, or third-degree AV block **not caused by\nreversible or physiologic causes, permanent pacing is recommended regardless of\nsymptoms** (Class I). This is one of the few AV block presentations where the guideline\ndoes not require symptom correlation before recommending permanent pacing \u2014 the risk of\nunpredictable progression to complete heart block outweighs waiting for symptoms.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzII"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzII\\management.md",
+      "word_count": 75
+    },
+    {
+      "chunk_id": "Heart_Block_2nd_MobitzII.management#acute-management-if-hemodynamically-unstable",
+      "doc_id": "Heart_Block_2nd_MobitzII.management",
+      "title": "Second-Degree AV Block, Mobitz Type II \u2014 Management",
+      "heading": "Acute management if hemodynamically unstable",
+      "text": "Acute management if hemodynamically unstable\n\nSame drug protocol as `Sinus_Bradycardia/management.md` Table 8 (atropine, dopamine,\nisoproterenol, epinephrine) \u2014 plus, specifically for 2nd/3rd-degree AV block associated\nwith acute inferior MI, **aminophylline 250mg IV bolus** is a guideline-specific\naddition not used for sinus bradycardia alone.\n\nIf critically ill despite medical therapy: transcutaneous pacing (Class IIb) as a\nbridge, escalating to permanent pacemaker or temporary transvenous pacing depending on\nwhether prolonged temporary pacing is anticipated.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzII"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_2nd_MobitzII\\management.md",
+      "word_count": 73
+    },
+    {
+      "chunk_id": "Heart_Block_3rd.diagnostic#definition-table-3-of-source-guideline",
+      "doc_id": "Heart_Block_3rd.diagnostic",
+      "title": "Third-Degree (Complete) AV Block \u2014 Diagnostic Criteria",
+      "heading": "Definition (Table 3 of source guideline)",
+      "text": "Definition (Table 3 of source guideline)\n\nNo evidence of AV conduction \u2014 complete dissociation between atrial and ventricular\ndepolarization. The ventricular rhythm is maintained by a subsidiary (junctional or\nventricular) escape pacemaker, which is inherently slower and less reliable than sinus\nconduction.\n\nThis is a haemodynamic emergency when the escape rhythm is inadequate or absent \u2014\ndirectly relevant to why `Heart_Block_3rd` is one of the four labels in the\ndeterministic safety layer's unconditional bypass list\n(`ecgenius_v2/safety/critical_patterns.py`).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_3rd"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_3rd\\diagnostic.md",
+      "word_count": 78
+    },
+    {
+      "chunk_id": "Heart_Block_3rd.management#treatment-priority",
+      "doc_id": "Heart_Block_3rd.management",
+      "title": "Third-Degree (Complete) AV Block \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n**Permanent pacing is recommended regardless of symptoms** for complete heart block not\ncaused by a reversible/physiologic cause (Class I \u2014 same Top-10 message #5 as Mobitz II,\nsee `Heart_Block_2nd_MobitzII/management.md`).",
+      "disease_ids": [
+        "Heart_Block_3rd"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_3rd\\management.md",
+      "word_count": 31
+    },
+    {
+      "chunk_id": "Heart_Block_3rd.management#acute-management",
+      "doc_id": "Heart_Block_3rd.management",
+      "title": "Third-Degree (Complete) AV Block \u2014 Management",
+      "heading": "Acute management",
+      "text": "Acute management\n\n- If critically ill due to bradycardia: transcutaneous pacing (Class IIb) as an\n  immediate bridge.\n- Escalate to permanent pacemaker if indicated and immediately available; otherwise\n  prolonged temporary pacing (externalized permanent lead or temporary transvenous\n  pacing wire, both Class IIa).\n- Same drug protocol as `Sinus_Bradycardia/management.md` for pharmacologic support\n  while pacing is arranged (atropine, dopamine, isoproterenol, epinephrine) \u2014 plus\n  aminophylline 250mg IV bolus specifically if the complete heart block is associated\n  with acute inferior MI.\n- The escape rhythm's reliability is what determines urgency: an absent or very slow\n  escape rhythm is haemodynamically catastrophic and needs pacing before any diagnostic\n  reasoning proceeds \u2014 this is the deterministic-safety-layer rationale referenced in\n  `diagnostic.md`.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_3rd"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Heart_Block_3rd\\management.md",
+      "word_count": 115
+    },
+    {
+      "chunk_id": "LBBB.diagnostic#diagnostic-criteria-table-3-of-source-guideline-adults",
+      "doc_id": "LBBB.diagnostic",
+      "title": "Left Bundle Branch Block \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria (Table 3 of source guideline \u2014 adults)",
+      "text": "Diagnostic criteria (Table 3 of source guideline \u2014 adults)\n\n**Complete LBBB:**\n1. QRS duration \u2265120ms.\n2. Broad notched or slurred R wave in leads I, aVL, V5, V6, and an occasional RS\n   pattern in V5/V6 attributed to displaced QRS transition.\n3. Absent q waves in leads I, V5, V6 \u2014 but in lead aVL, a narrow Q wave may be present\n   without indicating myocardial pathology.\n4. R-peak time >60ms in leads V5/V6, but normal in V1/V2/V3 when small initial R waves\n   can be discerned in the precordial leads.\n5. ST and T waves usually opposite in direction to the QRS.\n\n**Incomplete LBBB:**\n1. QRS duration 110-119ms.\n2. Presence of a left-ventricular-hypertrophy pattern.\n3. R-peak time >60ms in leads V4/V5/V6.\n4. Absence of Q wave in leads I, V5, V6.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "LBBB"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\LBBB\\diagnostic.md",
+      "word_count": 131
+    },
+    {
+      "chunk_id": "LBBB.differential#structural-heart-disease-screening-top-10-take-home-message-3",
+      "doc_id": "LBBB.differential",
+      "title": "Left Bundle Branch Block \u2014 Clinical Significance / vs. STEMI",
+      "heading": "Structural heart disease screening (Top-10 Take-Home Message #3)",
+      "text": "Structural heart disease screening (Top-10 Take-Home Message #3)\n\n**The presence of LBBB on ECG markedly increases the likelihood of underlying\nstructural heart disease and of diagnosing left ventricular systolic dysfunction.**\nEchocardiography is usually the most appropriate initial screening test for a newly\nidentified LBBB \u2014 this is a screening/workup priority independent of whether the LBBB\nis symptomatic.",
+      "disease_ids": [
+        "LBBB"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\LBBB\\differential.md",
+      "word_count": 57
+    },
+    {
+      "chunk_id": "LBBB.differential#vs-stemi-new-lbbb-with-chest-pain",
+      "doc_id": "LBBB.differential",
+      "title": "Left Bundle Branch Block \u2014 Clinical Significance / vs. STEMI",
+      "heading": "vs. STEMI \u2014 new LBBB with chest pain",
+      "text": "vs. STEMI \u2014 new LBBB with chest pain\n\nNew LBBB in the setting of chest pain is treated as a STEMI-equivalent per Sgarbossa\ncriteria (per `ontology/mappings.csv` notes on `LBBB`: \"New LBBB with chest pain = STEMI-\nequivalent \u2014 Sgarbossa \u22653 points\"). This extraction pass did not independently re-derive\nthe Sgarbossa criteria point system from a primary source \u2014 flagged for a dedicated\nextraction pass if the disease card needs the full 3-criteria scoring detail rather than\nthe existing ontology cross-reference.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`;\n`ontology/mappings.csv`.",
+      "disease_ids": [
+        "LBBB"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\LBBB\\differential.md",
+      "word_count": 83
+    },
+    {
+      "chunk_id": "LBBB.management#treatment-priority",
+      "doc_id": "LBBB.management",
+      "title": "Left Bundle Branch Block \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Isolated LBBB with 1:1 AV conduction and normal LV function: outpatient cardiology\n  review \u2014 evaluate for underlying cause (per the evaluation-of-conduction-disorders\n  algorithm: echocardiography first, then treat any identified abnormalities).\n- If LVEF 36-50%, LBBB, QRS >150ms, and Class II-or-greater heart failure symptoms:\n  cardiac resynchronization therapy (CRT) is reasonable (Class IIb) rather than plain\n  right ventricular pacing.\n- If syncope + BBB + an HV interval >70ms on electrophysiology study, or alternating\n  bundle branch block: permanent pacing is indicated (Class I) \u2014 LBBB in this context is\n  treated as a marker of significant infranodal conduction disease, not merely an\n  incidental ECG finding.\n- If new LBBB presents with chest pain: treat as a STEMI-equivalent \u2014 see\n  `differential.md`.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "LBBB"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\LBBB\\management.md",
+      "word_count": 121
+    },
+    {
+      "chunk_id": "Long_QT.diagnostic#definition-and-inheritance",
+      "doc_id": "Long_QT.diagnostic",
+      "title": "Long QT Syndrome \u2014 Diagnostic Criteria",
+      "heading": "Definition and inheritance",
+      "text": "Definition and inheritance\n\nInherited disease characterized by prolonged ventricular repolarization (QT interval)\nand ventricular tachyarrhythmias that may manifest as syncopal events. Arrhythmias are\noften elicited by stress/emotion, though the specific trigger is genotype-dependent.\n\nTwo inheritance patterns: autosomal dominant Romano-Ward (more common), and the much\nrarer autosomal recessive Jervell Lange-Nielsen syndrome (usually more severe, often\nassociated with congenital deafness).",
+      "disease_ids": [
+        "Long_QT"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Long_QT\\diagnostic.md",
+      "word_count": 58
+    },
+    {
+      "chunk_id": "Long_QT.diagnostic#genetic-subtypes-table-9-of-source-guideline",
+      "doc_id": "Long_QT.diagnostic",
+      "title": "Long QT Syndrome \u2014 Diagnostic Criteria",
+      "heading": "Genetic subtypes (Table 9 of source guideline)",
+      "text": "Genetic subtypes (Table 9 of source guideline)\n\n| Variant | Gene | Function | Trigger pattern |\n|---|---|---|---|\n| LQT1 | KCNQ1 | IKs alpha subunit | Cardiac events during exercise, particularly swimming |\n| LQT2 | KCNH2 (HERG) | IKr alpha subunit | Events during rest/emotion, acoustic stimuli (avoid alarm clocks/phones near sleep) |\n| LQT3 | SCN5A | INa alpha subunit | Events at rest/sleep |\n| LQT4 | ANK2 | Targeting protein | \u2014 |\n| LQT5 | KCNE1 | IKs beta subunit | \u2014 |\n| LQT6 | KCNE2 | IKr beta subunit | \u2014 |\n| LQT7 (Andersen syndrome) | KCNJ2 | IK1 | Associated with periodic paralysis, dysmorphic features |\n| LQT8 | CACNA1C | ICa alpha subunit | \u2014 |",
+      "disease_ids": [
+        "Long_QT"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Long_QT\\diagnostic.md",
+      "word_count": 127
+    },
+    {
+      "chunk_id": "Long_QT.diagnostic#risk-stratification",
+      "doc_id": "Long_QT.diagnostic",
+      "title": "Long QT Syndrome \u2014 Diagnostic Criteria",
+      "heading": "Risk stratification",
+      "text": "Risk stratification\n\n- QT interval duration is the strongest predictor of cardiac events (syncope, SCD) and\n  remains so even after genetic subtyping was identified.\n- **QTc >500ms** identifies the highest-risk patients (likely to become symptomatic by\n  age 40).\n- LQT1/LQT2 patients with QTc >500ms, and males with LQT3 irrespective of QT duration,\n  are at the highest risk of becoming symptomatic.\n- The characteristic arrhythmia when documented is \"torsades de pointes\" \u2014 see\n  `management.md`; SCD may be the first manifestation of the disease.\n- A family history of SCD has NOT proven useful for risk stratification.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "Long_QT"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Long_QT\\diagnostic.md",
+      "word_count": 97
+    },
+    {
+      "chunk_id": "Long_QT.management#treatment-priority",
+      "doc_id": "Long_QT.management",
+      "title": "Long QT Syndrome \u2014 Management",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- **Class I**: lifestyle modification for any LQTS diagnosis (LOE: B). Beta blockers\n  for a clinical LQTS diagnosis (prolonged QT interval) (LOE: B). ICD + beta blockers\n  for patients with previous cardiac arrest and reasonable survival expectation\n  (LOE: A).\n- **Class IIa**: beta blockers can be effective with a molecular LQTS diagnosis + normal\n  QTc (LOE: B). ICD + continued beta blockers can be effective for patients experiencing\n  syncope/VT while already on beta blockers (LOE: B).\n- Beta blockers are highly effective in **LQT1**, but offer only incomplete protection\n  in **LQT2** and **LQT3** \u2014 genotype matters for treatment expectations, not just\n  diagnosis.\n- Avoid QT-prolonging drugs in all LQTS patients. LQT1 patients should limit/supervise\n  swimming specifically. LQT2 patients should avoid acoustic stimuli, especially during\n  sleep (avoidance of phone/alarm clock near the bed).",
+      "disease_ids": [
+        "Long_QT"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Long_QT\\management.md",
+      "word_count": 134
+    },
+    {
+      "chunk_id": "Long_QT.management#if-torsades-de-pointes-occurs-acute-management",
+      "doc_id": "Long_QT.management",
+      "title": "Long QT Syndrome \u2014 Management",
+      "heading": "If torsades de pointes occurs (acute management)",
+      "text": "If torsades de pointes occurs (acute management)\n\n- Withdrawal of any offending drug + correction of electrolyte abnormalities\n  (Class I, LOE: A).\n- Acute and long-term pacing recommended for torsades due to heart block and\n  symptomatic bradycardia (Class I, LOE: A).\n- IV magnesium sulfate reasonable for patients with LQTS and few episodes (Class IIa,\n  LOE: B) \u2014 not likely effective if the QT interval is normal.\n- Isoproterenol reasonable as temporary treatment for recurrent pause-dependent\n  torsades without congenital LQTS (Class IIb, LOE: B).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "Long_QT"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Long_QT\\management.md",
+      "word_count": 86
+    },
+    {
+      "chunk_id": "NSTEMI.diagnostic#diagnostic-criteria",
+      "doc_id": "NSTEMI.diagnostic",
+      "title": "NSTEMI \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria",
+      "text": "Diagnostic criteria\n\n- ST depression: horizontal or downsloping depression indicates ischemia; significance\n  threshold is analogous in magnitude to the STEMI elevation criteria.\n- T-wave changes: \"postischemic T-wave changes,\" including inversion in contiguous\n  leads, suggest active ischemia or prior infarction (relevant to Wellens-pattern\n  handling under `TWI` \u2014 see `ontology/mappings.csv` notes: \"Wellens Pattern A\n  (biphasic V2-V3) = proximal LAD occlusion warning \u2014 urgent troponin\").\n- ST changes localize to vascular territories the same way STEMI's elevation does \u2014\n  helps identify the culprit vessel for NSTEMI too.\n- **Unlike STEMI, NSTEMI diagnosis requires troponin confirmation** \u2014\n  `ontology/triage.csv` marks `requires_confirmation=troponin` for this label; ECG\n  findings alone are not sufficient to call NSTEMI (vs. STEMI, which is intentionally\n  NOT biomarker-gated so door-to-balloon time isn't delayed).\n\nSource: `knowledge_base/guidelines/extracted/aha_accf_hrs_ecg_standardization_2009_partVI.md`.",
+      "disease_ids": [
+        "NSTEMI"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "aha_accf_hrs_ecg_standardization_2009",
+      "guideline_year": 2009,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\NSTEMI\\diagnostic.md",
+      "word_count": 122
+    },
+    {
+      "chunk_id": "NSTEMI.differential#vs-stemi",
+      "doc_id": "NSTEMI.differential",
+      "title": "NSTEMI \u2014 Differential Diagnosis",
+      "heading": "vs. STEMI",
+      "text": "vs. STEMI\n\nST elevation (STEMI) vs. ST depression/TWI/no-ST-change (NSTEMI) \u2014 see\n`STEMI/differential.md` for the same pair from the other side.",
+      "disease_ids": [
+        "NSTEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\NSTEMI\\differential.md",
+      "word_count": 20
+    },
+    {
+      "chunk_id": "NSTEMI.differential#vs-unstable-angina",
+      "doc_id": "NSTEMI.differential",
+      "title": "NSTEMI \u2014 Differential Diagnosis",
+      "heading": "vs. Unstable Angina",
+      "text": "vs. Unstable Angina\n\n- Both present with dynamic ischemic ECG changes and share the same initial workup.\n- The distinguishing factor is troponin: NSTEMI = positive troponin (myocardial\n  necrosis has occurred); Unstable Angina = negative troponin (ischemia without\n  necrosis). ECG + history alone cannot reliably separate these two \u2014 per\n  `ontology/triage.csv`, both carry `requires_confirmation=troponin`.\n- `ontology/mappings.csv` notes for `Unstable_Angina`: \"Rule out NSTEMI with serial\n  troponin \u2014 dynamic ECG changes are key.\"",
+      "disease_ids": [
+        "NSTEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\NSTEMI\\differential.md",
+      "word_count": 71
+    },
+    {
+      "chunk_id": "NSTEMI.differential#extraction-notes",
+      "doc_id": "NSTEMI.differential",
+      "title": "NSTEMI \u2014 Differential Diagnosis",
+      "heading": "Extraction notes",
+      "text": "Extraction notes\n\nThis file is hand-authored from existing ontology data (`triage.csv`, `mappings.csv`\nnotes columns), not extracted from a guideline PDF directly \u2014 `guideline_source: null`.\nThe chest-pain guideline (`acc_aha_chest_pain_2021`) covers the general risk-stratification\nframework this pair sits within; see `Unstable_Angina`'s own disease folder (not yet\ncreated) for that extraction once it's built out.",
+      "disease_ids": [
+        "NSTEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\NSTEMI\\differential.md",
+      "word_count": 52
+    },
+    {
+      "chunk_id": "NSTEMI.management#treatment-priority",
+      "doc_id": "NSTEMI.management",
+      "title": "NSTEMI \u2014 Management Priority",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Immediate anticoagulation and urgent cardiology referral.\n- HEART score risk stratification; serial troponin at 0h and 3h\n  (`ontology/mappings.csv` notes).\n- Requires troponin confirmation before the diagnosis is treated as CONFIRMED\n  (`ontology/triage.csv`, `requires_confirmation=troponin`).\n\nSource: carried over from `ontology/triage.csv` (`default_action` for `NSTEMI`) and\n`ontology/mappings.csv` (`aha_guideline` = `2014_AHA_NSTEMI_UAGUIDELINE`) \u2014\n`guideline_source: null` pending direct extraction of that guideline document.",
+      "disease_ids": [
+        "NSTEMI"
+      ],
+      "section_type": "management",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\NSTEMI\\management.md",
+      "word_count": 58
+    },
+    {
+      "chunk_id": "PVC.diagnostic#epidemiology-and-risk-context",
+      "doc_id": "PVC.diagnostic",
+      "title": "Premature Ventricular Complex \u2014 Diagnostic Context",
+      "heading": "Epidemiology and risk context",
+      "text": "Epidemiology and risk context\n\n- PVCs recorded on standard 12-lead ECGs in 0.8% of a healthy military population,\n  ranging 0.5% (under 20y) to 2.2% (over 50y).\n- 6-hour ambulatory monitoring in middle-aged men identified a 62% incidence of\n  asymptomatic ventricular arrhythmias \u2014 more than half were infrequent single PVCs.\n- **Prognostic significance depends heavily on the presence of structural heart\n  disease**: in structurally normal hearts under age 30, PVCs carry no adverse\n  prognostic significance. In subjects with structural heart disease, PVCs and NSVT\n  contribute to increased mortality risk, with the magnitude varying by the underlying\n  disease.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "PVC"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\PVC\\diagnostic.md",
+      "word_count": 98
+    },
+    {
+      "chunk_id": "PVC.management#risk-stratification-and-workup-threshold",
+      "doc_id": "PVC.management",
+      "title": "Premature Ventricular Complex \u2014 Management",
+      "heading": "Risk stratification and workup threshold",
+      "text": "Risk stratification and workup threshold\n\n- **Frequency cutoff**: most studies cite **10 PVCs/hour** and the occurrence of\n  repetitive forms of ventricular ectopy as thresholds for increased risk \u2014 but only in\n  the context of coexisting structural heart disease (matches\n  `ontology/mappings.csv` notes: \"Frequent PVCs (>10%) in CAD context increase VT\n  risk \u2014 structural disease workup\").\n- In the absence of structural heart disease, even frequent PVCs are generally not an\n  indication for treatment beyond reassurance.\n- Workup for PVCs above the frequency threshold: echocardiogram to assess for\n  underlying structural heart disease; Holter monitoring to quantify burden.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "PVC"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\PVC\\management.md",
+      "word_count": 97
+    },
+    {
+      "chunk_id": "Pericarditis.diagnostic#diagnostic-criteria-acute-pericarditis",
+      "doc_id": "Pericarditis.diagnostic",
+      "title": "Pericarditis \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria \u2014 Acute Pericarditis",
+      "text": "Diagnostic criteria \u2014 Acute Pericarditis\n\nDiagnosis requires **\u22652 of 4** criteria:\n1. Chest pain (present in 85\u201390% of cases) \u2014 sharp, pleuritic, improved by sitting up\n   and leaning forward.\n2. Pericardial friction rub (\u226433% of cases) \u2014 superficial scratchy/squeaking sound.\n3. ECG changes (up to 60% of cases) \u2014 widespread ST elevation or PR depression.\n4. Pericardial effusion (up to 60% of cases) \u2014 generally mild.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md` (PMC open\naccess, PMC7539677) \u2014 this is the cleanest, most complete extraction in the corpus so far.",
+      "disease_ids": [
+        "Pericarditis"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "Class I",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Pericarditis\\diagnostic.md",
+      "word_count": 85
+    },
+    {
+      "chunk_id": "Pericarditis.differential#vs-stemi-myocarditis",
+      "doc_id": "Pericarditis.differential",
+      "title": "Pericarditis \u2014 Differential Diagnosis",
+      "heading": "vs. STEMI / Myocarditis",
+      "text": "vs. STEMI / Myocarditis\n\n- Echocardiography excludes the regional wall-motion abnormality typical of a coronary\n  distribution (pericarditis doesn't cause focal wall-motion defects; STEMI does).\n- Elevated troponin/CK-MB suggests myopericarditis overlap rather than pure pericarditis.\n- Cardiac MRI can distinguish mixed inflammatory forms and exclude ischemic necrosis.\n- Clinical context + risk-factor assessment guides the decision to proceed to coronary\n  angiography when the picture is ambiguous.\n- Discriminating feature for the EIG engine: `positional_pain` (pleuritic, better\n  sitting forward \u2192 favors Pericarditis) \u2014 see `STEMI/differential.md` for the same\n  pair from the other side, and `relationships/edges.yaml` for the formal\n  `DIFFERENTIATES_FROM` KG edge carrying this feature + LR values.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "Pericarditis"
+      ],
+      "section_type": "differential",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "Class I",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Pericarditis\\differential.md",
+      "word_count": 107
+    },
+    {
+      "chunk_id": "Pericarditis.ecg_features#ecg-findings",
+      "doc_id": "Pericarditis.ecg_features",
+      "title": "Pericarditis \u2014 ECG Features",
+      "heading": "ECG findings",
+      "text": "ECG findings\n\n- Widespread ST-segment elevation is the typical hallmark (contrast with STEMI's\n  regional/contiguous-lead pattern \u2014 the key `DIFFERENTIATES_FROM` edge vs. STEMI in\n  the knowledge graph, see `relationships/edges.yaml`).\n- PR-segment depression in the acute phase.\n- Low QRS voltages and electrical alternans may appear (suggests associated effusion).\n- Mechanism: changes reflect epicardial inflammation; the parietal pericardium itself is\n  electrically inert.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "Pericarditis"
+      ],
+      "section_type": "ecg_features",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "Class I",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Pericarditis\\ecg_features.md",
+      "word_count": 62
+    },
+    {
+      "chunk_id": "Pericarditis.management#first-line-treatment",
+      "doc_id": "Pericarditis.management",
+      "title": "Pericarditis \u2014 Management",
+      "heading": "First-line treatment",
+      "text": "First-line treatment\n\n- NSAIDs or aspirin \u2014 mainstay of therapy.\n- Colchicine added at low, weight-adjusted dose \u2014 improves response rate, reduces\n  recurrence.\n- Physical activity restriction until symptom resolution and CRP normalization.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "Pericarditis"
+      ],
+      "section_type": "management",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "Class I",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Pericarditis\\management.md",
+      "word_count": 35
+    },
+    {
+      "chunk_id": "RBBB.diagnostic#diagnostic-criteria-table-3-of-source-guideline-adults",
+      "doc_id": "RBBB.diagnostic",
+      "title": "Right Bundle Branch Block \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria (Table 3 of source guideline \u2014 adults)",
+      "text": "Diagnostic criteria (Table 3 of source guideline \u2014 adults)\n\n**Complete RBBB:**\n1. QRS duration \u2265120ms.\n2. rsr', rsR', rSR', or (rarely) qR pattern in leads V1 or V2. The R'/r' deflection is\n   usually wider than the initial R wave; in a minority of patients, a wide and often\n   notched R wave may be seen in lead V1 and/or V2.\n3. S wave of greater duration than the R wave, or >40ms, in leads I and V6 in adults.\n4. Normal R-peak time in leads V5/V6, but >50ms in lead V1.\n\n**Incomplete RBBB**: same QRS morphology criteria as complete RBBB, but with a QRS\nduration of 110-119ms.\n\n`ontology/mappings.csv` notes: \"New RBBB with anterior MI pattern \u2014 check for right\nheart strain\" \u2014 not independently re-verified against a primary source in this\nextraction pass.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "RBBB"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\RBBB\\diagnostic.md",
+      "word_count": 134
+    },
+    {
+      "chunk_id": "STEMI.diagnostic#diagnostic-criteria",
+      "doc_id": "STEMI.diagnostic",
+      "title": "STEMI \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria",
+      "text": "Diagnostic criteria\n\n- ST-segment elevation \u22651 mm in \u22652 contiguous leads, in anatomically related territories.\n- Threshold specificity is demographic-dependent \u2014 enhanced specificity considerations\n  apply in younger patients and women (exact mV cutoffs by lead/age/sex were not fully\n  captured in the source extraction \u2014 see Extraction notes below; do not treat \"\u22651mm\"\n  as the complete precise criterion for a clinical-grade implementation without pulling\n  the full Part VI table).\n- Regional ST-elevation patterns correlate to specific culprit-vessel territories\n  (LAD / LCx / RCA) \u2014 used for the STEMI hierarchy's anterior/inferior/lateral subtypes.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "aha_accf_hrs_ecg_standardization_2009",
+      "guideline_year": 2009,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\diagnostic.md",
+      "word_count": 90
+    },
+    {
+      "chunk_id": "STEMI.diagnostic#cross-cutting-principle",
+      "doc_id": "STEMI.diagnostic",
+      "title": "STEMI \u2014 Diagnostic Criteria",
+      "heading": "Cross-cutting principle",
+      "text": "Cross-cutting principle\n\n- Contiguous-leads requirement: changes must appear in anatomically continuous lead\n  groups to be attributed to acute coronary pathology rather than artifact or a chronic\n  baseline pattern.\n- Clinical correlation with symptoms, troponin, and serial ECGs remains essential \u2014 ECG\n  criteria alone are necessary but not sufficient for diagnosis.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "aha_accf_hrs_ecg_standardization_2009",
+      "guideline_year": 2009,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\diagnostic.md",
+      "word_count": 50
+    },
+    {
+      "chunk_id": "STEMI.diagnostic#extraction-notes",
+      "doc_id": "STEMI.diagnostic",
+      "title": "STEMI \u2014 Diagnostic Criteria",
+      "heading": "Extraction notes",
+      "text": "Extraction notes\n\n`evidence_level` is marked `\"unverified\"` rather than a specific AHA class-of-recommendation\nbecause this content was extracted from a third-party PDF mirror of the source statement\n(ahajournals.org/jacc.org block automated fetch), and the exact per-lead/age/sex millivolt\nthreshold table was not fully captured. See\n`knowledge_base/guidelines/extracted/aha_accf_hrs_ecg_standardization_2009_partVI.md` for\nthe full extraction record and source URL.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "aha_accf_hrs_ecg_standardization_2009",
+      "guideline_year": 2009,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\diagnostic.md",
+      "word_count": 51
+    },
+    {
+      "chunk_id": "STEMI.differential#vs-pericarditis",
+      "doc_id": "STEMI.differential",
+      "title": "STEMI \u2014 Differential Diagnosis",
+      "heading": "vs. Pericarditis",
+      "text": "vs. Pericarditis\n\nThis is the highest-value discriminating pair for the adaptive interview (architecture\ndoc \u00a78) \u2014 both present with ST elevation.\n\n- STEMI: ST elevation is regional (specific coronary territory), often with reciprocal\n  depression; pain is typically not positional; echocardiography shows a regional\n  wall-motion abnormality matching a coronary distribution.\n- Pericarditis: ST elevation is widespread/diffuse (not regional), often with PR-segment\n  depression; pain is classically pleuritic and improved by sitting up and leaning\n  forward; no regional wall-motion abnormality on echo.\n- Discriminating feature for the EIG engine: `positional_pain` (present \u2192 favors\n  Pericarditis; absent \u2192 favors STEMI) and `pr_depression` (present \u2192 favors Pericarditis).\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\differential.md",
+      "word_count": 103
+    },
+    {
+      "chunk_id": "STEMI.differential#vs-nstemi",
+      "doc_id": "STEMI.differential",
+      "title": "STEMI \u2014 Differential Diagnosis",
+      "heading": "vs. NSTEMI",
+      "text": "vs. NSTEMI\n\n- Both are acute coronary syndromes; the ECG distinction is ST elevation (STEMI) vs.\n  ST depression / T-wave inversion / no ST change with positive troponin (NSTEMI).\n- STEMI management does not wait for troponin confirmation (door-to-balloon time is\n  the priority); NSTEMI explicitly requires troponin confirmation per\n  `ontology/triage.csv` (`requires_confirmation=troponin`).",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\differential.md",
+      "word_count": 51
+    },
+    {
+      "chunk_id": "STEMI.differential#vs-lvh-with-strain-pattern-brugada-pattern",
+      "doc_id": "STEMI.differential",
+      "title": "STEMI \u2014 Differential Diagnosis",
+      "heading": "vs. LVH with strain pattern / Brugada pattern",
+      "text": "vs. LVH with strain pattern / Brugada pattern\n\nBoth are named as STEMI mimics in `ontology/mappings.csv` notes (`LVH_Strain`: \"STEMI\nmimic\"; `Brugada`: \"Type-1 coved pattern\"). Not independently re-verified against a\nprimary guideline source in this extraction pass \u2014 flagged for follow-up once the\ninherited-arrhythmia consensus statement (`hrs_ehra_aphrs_inherited_arrhythmia_2013`,\ncurrently blocked, see guidelines/manifest.yaml) is obtained.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "differential",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\differential.md",
+      "word_count": 52
+    },
+    {
+      "chunk_id": "STEMI.ecg_features#key-ecg-features",
+      "doc_id": "STEMI.ecg_features",
+      "title": "STEMI \u2014 ECG Features",
+      "heading": "Key ECG features",
+      "text": "Key ECG features\n\n- Regional ST-elevation pattern correlates to the culprit coronary territory:\n  - Anterior leads (V1\u2013V4) \u2192 LAD\n  - Inferior leads (II, III, aVF) \u2192 RCA (or LCx in a left-dominant circulation)\n  - Lateral leads (I, aVL, V5\u2013V6) \u2192 LCx\n- Reciprocal ST depression in the opposite territory supports an acute ischemic (rather\n  than pericarditic or early-repolarization) cause \u2014 see `differential.md`.\n- New LBBB in the setting of chest pain is a STEMI-equivalent per Sgarbossa criteria\n  (per `ontology/mappings.csv` notes on `LBBB` \u2014 cross-referenced here, not independently\n  re-verified against the Sgarbossa source paper in this pass).",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "ecg_features",
+      "guideline_source": "aha_accf_hrs_ecg_standardization_2009",
+      "guideline_year": 2009,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\ecg_features.md",
+      "word_count": 96
+    },
+    {
+      "chunk_id": "STEMI.management#treatment-priority",
+      "doc_id": "STEMI.management",
+      "title": "STEMI \u2014 Management Priority",
+      "heading": "Treatment priority",
+      "text": "Treatment priority\n\n- Immediate PCI referral \u2014 door-to-balloon time <90 minutes.\n- Time-critical: does not wait for troponin confirmation before activating the\n  catheterization lab pathway.\n- New LBBB with chest pain is treated as a STEMI-equivalent (Sgarbossa criteria).\n\nSource: this content is carried over directly from the existing, cardiologist-reviewed\n`ontology/triage.csv` (`default_action` for `STEMI`) and `ontology/mappings.csv`\n(`notes` column, `aha_guideline` = `2013_AHA_STEMI_Guideline`) \u2014 not independently\nre-extracted from a guideline PDF in this pass, hence `guideline_source: null` rather\nthan a `guidelines/manifest.yaml` id. If/when the full 2013 ACCF/AHA STEMI guideline (or\nits unified-ACS successor) is obtained, replace this file's provenance with a direct\nextraction and add the document to `manifest.yaml`.",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "management",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\STEMI\\management.md",
+      "word_count": 106
+    },
+    {
+      "chunk_id": "Sinus_Bradycardia.diagnostic#definitions-table-3-of-source-guideline-sinus-node-dysfunction",
+      "doc_id": "Sinus_Bradycardia.diagnostic",
+      "title": "Sinus Bradycardia \u2014 Diagnostic Criteria",
+      "heading": "Definitions (Table 3 of source guideline \u2014 Sinus Node Dysfunction)",
+      "text": "Definitions (Table 3 of source guideline \u2014 Sinus Node Dysfunction)\n\n- **Sinus bradycardia**: sinus rate <50 bpm.\n- **Ectopic atrial bradycardia**: atrial depolarization attributable to an atrial\n  pacemaker other than the sinus node, rate <50bpm.\n- **Sinoatrial exit block**: blocked conduction between the sinus node and adjacent\n  atrial tissue; ECG shows \"group beating\" of atrial depolarization and sinus pauses.\n- **Sinus pause**: sinus node depolarizes >3s after the last atrial depolarization.\n- **Sinus node arrest**: no evidence of sinus node depolarization.\n- **Tachycardia-bradycardia (\"tachy-brady\") syndrome**: sinus bradycardia/ectopic atrial\n  bradycardia/sinus pause alternating with periods of atrial tachycardia, atrial\n  flutter, or AF.\n- **Chronotropic incompetence**: inability to increase heart rate commensurate with\n  activity/demand \u2014 operationally, failure to attain 80% of expected heart rate reserve\n  during exercise.",
+      "disease_ids": [
+        "Sinus_Bradycardia"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Sinus_Bradycardia\\diagnostic.md",
+      "word_count": 124
+    },
+    {
+      "chunk_id": "Sinus_Bradycardia.diagnostic#reversibletreatable-causes-table-7",
+      "doc_id": "Sinus_Bradycardia.diagnostic",
+      "title": "Sinus Bradycardia \u2014 Diagnostic Criteria",
+      "heading": "Reversible/treatable causes (Table 7)",
+      "text": "Reversible/treatable causes (Table 7)\n\nAcute MI/ischemia, athletic training, atrial fibrillation, cardiac surgery, drugs/toxins\n(organophosphates, tetrodotoxin, cocaine), electrolyte abnormality (hyperkalemia,\nhypokalemia, hypoglycemia), heart transplant rejection, hypervagotonia, hypothermia,\nhypothyroidism, hypovolemic shock, hypoxemia/hypercarbia/acidosis (including sleep\napnea), infection (Lyme, Legionella, typhoid, malaria, and others), and medications\n(beta-blockers, non-dihydropyridine CCBs, digoxin, antiarrhythmics, lithium, and\nothers).\n\n**Nocturnal bradycardia should prompt consideration for sleep apnea screening** \u2014 the\nguideline explicitly notes this is NOT itself an indication for permanent pacing\n(Top-10 Take-Home Message #2).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Sinus_Bradycardia"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Sinus_Bradycardia\\diagnostic.md",
+      "word_count": 79
+    },
+    {
+      "chunk_id": "Sinus_Bradycardia.management#acute-management-table-8-if-symptomatic",
+      "doc_id": "Sinus_Bradycardia.management",
+      "title": "Sinus Bradycardia \u2014 Management",
+      "heading": "Acute management (Table 8, if symptomatic)",
+      "text": "Acute management (Table 8, if symptomatic)\n\n- Atropine 0.5-1mg IV, repeat every 3-5min, max 3mg.\n- Dopamine 5-20mcg/kg/min IV, start at 5, increase by 5mcg/kg/min every 2min.\n- Isoproterenol 20-60mcg IV bolus, then 1-20mcg/min infusion titrated to heart-rate\n  response (monitor for ischemic chest pain).\n- Epinephrine 2-10mcg/min IV, or 0.1-0.5mcg/kg/min titrated to effect.",
+      "disease_ids": [
+        "Sinus_Bradycardia"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Sinus_Bradycardia\\management.md",
+      "word_count": 53
+    },
+    {
+      "chunk_id": "Sinus_Bradycardia.management#chronic-management",
+      "doc_id": "Sinus_Bradycardia.management",
+      "title": "Sinus Bradycardia \u2014 Management",
+      "heading": "Chronic management",
+      "text": "Chronic management\n\n- **No established minimum heart rate or pause duration** triggers permanent pacing on\n  its own (Top-10 message #4) \u2014 establishing temporal correlation between symptoms and\n  the bradycardia is what determines whether pacing is needed.\n- If due to a reversible/physiologic cause (e.g. sleep apnea): treat the underlying\n  cause first (Class I); observe if effective or unnecessary.\n- If not reversible and symptoms correlate with the bradycardia: permanent pacing\n  indicated (Class I), with pacing mode (single-chamber ventricular, single-chamber\n  atrial, or dual-chamber) chosen based on comorbidities and AV conduction status.\n- If required by guideline-directed medical therapy with no reasonable alternative\n  (e.g. a beta blocker that's causing the bradycardia but is otherwise medically\n  necessary): oral theophylline may be tried (Class IIb) before proceeding to permanent\n  pacing, depending on response and patient willingness to have a pacemaker.\n- **Permanent pacing for asymptomatic sinus node dysfunction is Class III: Harm.**\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Sinus_Bradycardia"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\Sinus_Bradycardia\\management.md",
+      "word_count": 150
+    },
+    {
+      "chunk_id": "VF.diagnostic#diagnostic-criteria-table-4-of-source-guideline",
+      "doc_id": "VF.diagnostic",
+      "title": "Ventricular Fibrillation \u2014 Diagnostic Criteria",
+      "heading": "Diagnostic criteria (Table 4 of source guideline)",
+      "text": "Diagnostic criteria (Table 4 of source guideline)\n\nRapid, usually >300bpm (cycle length \u2264200ms, often \u2264180ms), grossly irregular\nventricular rhythm with marked variability in QRS cycle length, morphology, and\namplitude \u2014 no discernible, organized QRS morphology (contrast with VT, which retains\nan identifiable morphology).\n\nCardiac arrest is characterized by an abrupt loss of effective blood flow sufficient to\ncause immediate loss of consciousness, leading to death if untreated. VF and pulseless\nVT are the most common electrical mechanisms of cardiac arrest; survival probability is\nbetter for VT/VF-mechanism arrests than for bradyarrhythmic or asystolic mechanisms \u2014 a\nrapid response time is the major determinant of survival.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VF"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VF\\diagnostic.md",
+      "word_count": 106
+    },
+    {
+      "chunk_id": "VF.management#acls-pulseless-arrest-algorithm-vfpulseless-vt-branch",
+      "doc_id": "VF.management",
+      "title": "Ventricular Fibrillation \u2014 Management (ACLS Pulseless Arrest)",
+      "heading": "ACLS pulseless arrest algorithm (VF/pulseless VT branch)",
+      "text": "ACLS pulseless arrest algorithm (VF/pulseless VT branch)\n\n1. Pulseless arrest \u2192 BLS algorithm: call for help, give CPR, give oxygen, attach\n   monitor/defibrillator.\n2. Check rhythm \u2014 shockable (VF/VT)?\n3. Give 1 shock: manual biphasic device-specific (typically 120-200J), AED\n   device-specific, or monophasic 360J.\n4. Resume CPR immediately, 5 cycles, then recheck rhythm.\n5. If still shockable: another shock (same/higher dose), resume CPR, give a\n   vasopressor \u2014 epinephrine 1mg IV/IO every 3-5min, OR vasopressin 40U IV/IO once\n   (may replace the 1st or 2nd epinephrine dose).\n6. If still refractory after further shocks: consider antiarrhythmics \u2014 amiodarone\n   (300mg IV/IO once, then an additional 150mg IV/IO once) OR lidocaine (1-1.5mg/kg\n   first dose, then 0.5-0.75mg/kg IV, max 3 doses or 3mg/kg total). Consider magnesium\n   (1-2g IV/IO loading) specifically if torsades de pointes is suspected.\n7. Throughout: push hard and fast (100/min), full chest recoil, minimize interruptions,\n   secure airway, and search for/correct contributing factors \u2014 the \"H's and T's\":\n   hypovolemia, hypoxia, hydrogen ion (acidosis), hypo-/hyperkalemia, hypothermia,\n   toxins, tamponade (cardiac), tension pneumothorax, thrombosis (coronary/pulmonary),\n   trauma.\n\nClass I recommendations underlying this algorithm: immediate activation of a response\nteam on establishing presence of cardiac arrest (LOE: B); immediate CPR after\ncontacting the response team (LOE: A); immediate AED application with shock per\nAHA/ILCOR/ERC algorithms if available out-of-hospital (LOE: C).\n\nThis is the mechanism directly referenced by the deterministic safety layer\n(`ecgenius_v2/safety/critical_patterns.py`) \u2014 VF bypasses all reasoning specifically\nbecause survival depends on rapid time-to-defibrillation, not diagnostic nuance.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VF"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VF\\management.md",
+      "word_count": 239
+    },
+    {
+      "chunk_id": "VT.diagnostic#classification-per-table-4-of-source-guideline",
+      "doc_id": "VT.diagnostic",
+      "title": "Ventricular Tachycardia \u2014 Diagnostic Criteria",
+      "heading": "Classification (per Table 4 of source guideline)",
+      "text": "Classification (per Table 4 of source guideline)\n\n- **Nonsustained VT**: \u22653 beats in duration, terminating spontaneously in <30s, rate\n  >100bpm (cycle length <600ms). Monomorphic (single QRS morphology) or polymorphic\n  (changing morphology, cycle length 600-180ms).\n- **Sustained VT**: >30s in duration and/or requiring termination for hemodynamic\n  compromise in <30s. Monomorphic or polymorphic (same cycle-length definition as\n  nonsustained).\n- **Bundle-branch reentrant VT**: reentry involving the His-Purkinje system, usually\n  LBBB morphology; usually occurs with cardiomyopathy.\n- **Bidirectional VT**: beat-to-beat alternans in QRS frontal-plane axis, often\n  associated with digitalis toxicity.\n- Wide-QRS tachycardia should be presumed to be VT if the diagnosis is unclear (Class I,\n  LOE: C) \u2014 the hemodynamic status of the patient is NOT helpful in distinguishing VT\n  from SVT with aberrancy; distinguishing requires history + 12-lead ECG examination.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "diagnostic",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\diagnostic.md",
+      "word_count": 130
+    },
+    {
+      "chunk_id": "VT.differential#vs-vf",
+      "doc_id": "VT.differential",
+      "title": "Ventricular Tachycardia \u2014 Differential Diagnosis",
+      "heading": "vs. VF",
+      "text": "vs. VF\n\nVT has an organized, identifiable QRS morphology (monomorphic or polymorphic) at a\nregular-to-near-regular rate; VF is grossly irregular with no discernible QRS\nmorphology at >300bpm \u2014 see `VF/diagnostic.md`. A pulse check (or a hemodynamic\ninstability proxy, see `ecgenius_v2/safety/critical_patterns.py`) determines whether\npulseless VT is managed identically to VF.",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\differential.md",
+      "word_count": 49
+    },
+    {
+      "chunk_id": "VT.differential#vs-svt-with-aberrant-conduction",
+      "doc_id": "VT.differential",
+      "title": "Ventricular Tachycardia \u2014 Differential Diagnosis",
+      "heading": "vs. SVT with aberrant conduction",
+      "text": "vs. SVT with aberrant conduction\n\nBoth present as wide-complex tachycardia. Per the source guideline: \"the hemodynamic\nstatus of the patient is not helpful in distinguishing these mechanisms\" \u2014 a working\ndiagnosis of VT is appropriate whenever the diagnosis is unclear, because VT is more\nprevalent (especially in patients with structural heart disease) and treating a\nmisdiagnosed VT as SVT can have adverse consequences (e.g. AV-nodal-blocking agents\ngiven to a real VT).\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "differential",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\differential.md",
+      "word_count": 73
+    },
+    {
+      "chunk_id": "VT.management#pulseless-vt",
+      "doc_id": "VT.management",
+      "title": "Ventricular Tachycardia \u2014 Management",
+      "heading": "Pulseless VT",
+      "text": "Pulseless VT\n\nTreated identically to VF \u2014 see `VF/management.md` for the full ACLS pulseless-arrest\nalgorithm (defibrillation, epinephrine/vasopressin, amiodarone/lidocaine).",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\management.md",
+      "word_count": 18
+    },
+    {
+      "chunk_id": "VT.management#sustained-monomorphic-vt-with-a-pulse",
+      "doc_id": "VT.management",
+      "title": "Ventricular Tachycardia \u2014 Management",
+      "heading": "Sustained monomorphic VT (with a pulse)",
+      "text": "Sustained monomorphic VT (with a pulse)\n\n- DC cardioversion with sedation recommended at any point in the treatment cascade for\n  hemodynamic compromise (Class I, LOE: C).\n- IV procainamide reasonable for initial treatment when hemodynamically stable\n  (Class IIa, LOE: B).\n- IV amiodarone reasonable if unstable, refractory to countershock, or recurrent despite\n  procainamide (Class IIa, LOE: C).\n- **Calcium channel blockers (verapamil, diltiazem) must NOT be used** to terminate a\n  wide-QRS-complex tachycardia of unknown origin (Class III, LOE: C) \u2014 this is a\n  clinically important negative recommendation given the temptation to use CCBs for any\n  \"tachycardia.\"",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\management.md",
+      "word_count": 96
+    },
+    {
+      "chunk_id": "VT.management#polymorphic-vt",
+      "doc_id": "VT.management",
+      "title": "Ventricular Tachycardia \u2014 Management",
+      "heading": "Polymorphic VT",
+      "text": "Polymorphic VT\n\n- DC cardioversion recommended for hemodynamic compromise (Class I, LOE: B).\n- If associated with a normal QT interval: correction of underlying ischemia and\n  electrolyte abnormalities emphasized, often with a beta blocker, lidocaine, or\n  amiodarone.\n- If associated with a prolonged QT interval (i.e. torsades de pointes \u2014 see\n  `Long_QT/management.md`): correction of electrolytes emphasized; avoid drugs that\n  further prolong QT.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VT"
+      ],
+      "section_type": "management",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\diseases\\VT\\management.md",
+      "word_count": 64
+    },
+    {
+      "chunk_id": "investigation.echocardiography#body",
+      "doc_id": "investigation.echocardiography",
+      "title": "Echocardiography",
+      "heading": "",
+      "text": "Excludes the regional wall-motion abnormality typical of a coronary distribution.\nPericarditis does not cause focal wall-motion defects; STEMI does \u2014 this is the primary\nimaging-based discriminator between the two once ECG alone is ambiguous.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "Pericarditis",
+        "STEMI"
+      ],
+      "section_type": "investigation_reference",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\investigations\\echocardiography.md",
+      "word_count": 36
+    },
+    {
+      "chunk_id": "investigation.troponin#body",
+      "doc_id": "investigation.troponin",
+      "title": "Troponin",
+      "heading": "",
+      "text": "Serial assessment of cardiac troponin I or T is the preferred biomarker for the\nassessment of myocardial injury among patients with acute chest pain; high-sensitivity\ntroponin is preferred because it allows rapid detection of myocardial injury.",
+      "disease_ids": [
+        "NSTEMI",
+        "Unstable_Angina",
+        "Pericarditis"
+      ],
+      "section_type": "investigation_reference",
+      "guideline_source": "acc_aha_chest_pain_2021",
+      "guideline_year": 2021,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\investigations\\troponin.md",
+      "word_count": 36
+    },
+    {
+      "chunk_id": "investigation.troponin#role-by-disease",
+      "doc_id": "investigation.troponin",
+      "title": "Troponin",
+      "heading": "Role by disease",
+      "text": "Role by disease\n\n- `NSTEMI` / `Unstable_Angina`: required to distinguish the two \u2014 see both diseases'\n  `differential.md`. `ontology/triage.csv` marks both `requires_confirmation=troponin`.\n- `STEMI`: explicitly NOT gated on troponin \u2014 management proceeds on ECG criteria alone\n  to avoid delaying door-to-balloon time.\n- `Pericarditis`: elevated troponin suggests myopericarditis overlap rather than pure\n  pericarditis.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_chest_pain_2021.md`.",
+      "disease_ids": [
+        "NSTEMI",
+        "Unstable_Angina",
+        "Pericarditis"
+      ],
+      "section_type": "investigation_reference",
+      "guideline_source": "acc_aha_chest_pain_2021",
+      "guideline_year": 2021,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\investigations\\troponin.md",
+      "word_count": 53
+    },
+    {
+      "chunk_id": "risk_score.CHA2DS2_VASc#body",
+      "doc_id": "risk_score.CHA2DS2_VASc",
+      "title": "CHA2DS2-VASc Score",
+      "heading": "",
+      "text": "Stroke-risk stratification score used to guide anticoagulation decisions in AF and\nAtrial Flutter. Component scoring:\n\n- **C** \u2014 Congestive heart failure (1 point)\n- **H** \u2014 Hypertension (1 point)\n- **A2** \u2014 Age \u226575 (2 points)\n- **D** \u2014 Diabetes mellitus (1 point)\n- **S2** \u2014 Prior stroke/TIA/thromboembolism (2 points)\n- **V** \u2014 Vascular disease (1 point)\n- **A** \u2014 Age 65\u201374 (1 point)\n- **Sc** \u2014 Sex category, female (1 point)\n\nAnticoagulation decisions are made independently of whether a rate-control or\nrhythm-control strategy is chosen.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_af_2023.md`.",
+      "disease_ids": [
+        "AF",
+        "Atrial_Flutter"
+      ],
+      "section_type": "risk_score_reference",
+      "guideline_source": "acc_aha_hrs_af_2023",
+      "guideline_year": 2023,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\risk_scores\\CHA2DS2_VASc.md",
+      "word_count": 88
+    },
+    {
+      "chunk_id": "symptom.chest_pain#body",
+      "doc_id": "symptom.chest_pain",
+      "title": "Chest Pain",
+      "heading": "",
+      "text": "Central crushing chest pain (boolean symptom). Already defined as `chest_pain` in the\nexisting `history_module/symptoms.csv` \u2014 this file adds the guideline-grounded clinical\ncontext (which diseases it's a discriminating feature for, and how) that the CPT/LR table\nalone doesn't carry.",
+      "disease_ids": [
+        "STEMI",
+        "NSTEMI",
+        "Unstable_Angina",
+        "Pericarditis",
+        "AF"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\chest_pain.md",
+      "word_count": 38
+    },
+    {
+      "chunk_id": "symptom.chest_pain#clinical-role",
+      "doc_id": "symptom.chest_pain",
+      "title": "Chest Pain",
+      "heading": "Clinical role",
+      "text": "Clinical role\n\n- Present in 85\u201390% of acute pericarditis cases (`Pericarditis/diagnostic.md`).\n- Character matters more than presence/absence for differentiation: STEMI pain is\n  typically not positional; pericarditis pain is classically pleuritic and improved by\n  sitting up and leaning forward (see `symptoms/positional_pain.md`).",
+      "disease_ids": [
+        "STEMI",
+        "NSTEMI",
+        "Unstable_Angina",
+        "Pericarditis",
+        "AF"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\chest_pain.md",
+      "word_count": 40
+    },
+    {
+      "chunk_id": "symptom.palpitations#body",
+      "doc_id": "symptom.palpitations",
+      "title": "Palpitations",
+      "heading": "",
+      "text": "Awareness of one's own heartbeat (boolean symptom). Already defined as `palpitations` in\nthe existing `history_module/symptoms.csv`.",
+      "disease_ids": [
+        "VT",
+        "AF",
+        "Atrial_Flutter"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\palpitations.md",
+      "word_count": 15
+    },
+    {
+      "chunk_id": "symptom.palpitations#clinical-role",
+      "doc_id": "symptom.palpitations",
+      "title": "Palpitations",
+      "heading": "Clinical role",
+      "text": "Clinical role\n\nA hemodynamically-stable-arrhythmia symptom per the source VA/SCD guideline's\nclassification table (`diseases/VT/diagnostic.md`): \"minimal symptoms\" category includes\npalpitations described as pounding/racing heartbeat sensations, skipped beats, or a\npause \u2014 contrasted with the hemodynamically unstable categories (presyncope, syncope,\nsudden cardiac arrest).",
+      "disease_ids": [
+        "VT",
+        "AF",
+        "Atrial_Flutter"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\palpitations.md",
+      "word_count": 40
+    },
+    {
+      "chunk_id": "symptom.positional_pain#body",
+      "doc_id": "symptom.positional_pain",
+      "title": "Positional Chest Pain (pleuritic, improved sitting forward)",
+      "heading": "",
+      "text": "Pain character: sharp, pleuritic, improved by sitting up and leaning forward \u2014 the\nclassic pericarditis pain pattern, and the primary discriminating feature the EIG engine\n(architecture doc \u00a78) should reach for first between STEMI and Pericarditis.",
+      "disease_ids": [
+        "Pericarditis",
+        "STEMI"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\positional_pain.md",
+      "word_count": 36
+    },
+    {
+      "chunk_id": "symptom.positional_pain#known-integration-gap",
+      "doc_id": "symptom.positional_pain",
+      "title": "Positional Chest Pain (pleuritic, improved sitting forward)",
+      "heading": "Known integration gap",
+      "text": "Known integration gap\n\n**Not yet defined in `history_module/symptoms.csv` or `history_module/history_rules.csv`.**\nThose files (existing, read-only reference for this KB) currently only have `chest_pain`\nas a boolean presence/absence symptom \u2014 they don't capture pain *character*. Adding\n`positional_pain` as a new symptom_id with an LR value in `history_rules.csv` is required\nbefore the EIG engine (M7.1) can actually use this discriminator; until then it exists\nonly as documented knowledge, not as a queryable patient-evidence feature. Flagging here\nrather than silently assuming it already works end-to-end.",
+      "disease_ids": [
+        "Pericarditis",
+        "STEMI"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\positional_pain.md",
+      "word_count": 81
+    },
+    {
+      "chunk_id": "symptom.syncope#body",
+      "doc_id": "symptom.syncope",
+      "title": "Syncope",
+      "heading": "",
+      "text": "Transient loss of consciousness (boolean symptom). Already defined as `syncope` in the\nexisting `history_module/symptoms.csv`.",
+      "disease_ids": [
+        "VT",
+        "VF",
+        "Long_QT",
+        "Brugada",
+        "Heart_Block_2nd_MobitzII",
+        "Heart_Block_3rd"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\syncope.md",
+      "word_count": 14
+    },
+    {
+      "chunk_id": "symptom.syncope#clinical-role",
+      "doc_id": "symptom.syncope",
+      "title": "Syncope",
+      "heading": "Clinical role",
+      "text": "Clinical role\n\n- In LQTS/Brugada/CPVT, syncope combined with a spontaneous ECG pattern significantly\n  raises SCD risk (e.g. Brugada: 6-fold higher cardiac-arrest risk with syncope +\n  spontaneous ST-elevation pattern vs. asymptomatic + spontaneous pattern \u2014 see\n  `diseases/Brugada/diagnostic.md`).\n- In AV block, syncope is a key symptom determining pacing urgency for grades that\n  aren't already unconditional (Mobitz I, first-degree) \u2014 see the respective\n  `management.md` files.",
+      "disease_ids": [
+        "VT",
+        "VF",
+        "Long_QT",
+        "Brugada",
+        "Heart_Block_2nd_MobitzII",
+        "Heart_Block_3rd"
+      ],
+      "section_type": "symptom_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\symptoms\\syncope.md",
+      "word_count": 63
+    },
+    {
+      "chunk_id": "treatment.ICD#body",
+      "doc_id": "treatment.ICD",
+      "title": "Implantable Cardioverter-Defibrillator (ICD)",
+      "heading": "",
+      "text": "Device-based secondary/primary prevention of sudden cardiac death, indicated across\nseveral inherited-arrhythmia and structural-disease contexts covered in this knowledge\nbase:\n\n- **Long QT Syndrome**: ICD + beta blockers, Class I, for patients with previous cardiac\n  arrest and reasonable survival expectation.\n- **Brugada Syndrome**: ICD, Class I, for previous cardiac arrest; Class IIa for\n  spontaneous ST-elevation + syncope, or documented VT without cardiac arrest.\n- General principle across these conditions: ICD is offered when risk of SCD is high\n  enough that pharmacological therapy alone (beta blockers, quinidine) is judged\n  insufficient \u2014 see each disease's own `management.md` for the specific class-of-\n  recommendation thresholds, which differ meaningfully by condition and should not be\n  generalized without checking the specific disease card.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_esc_va_scd_2006.md`.",
+      "disease_ids": [
+        "VT",
+        "VF",
+        "Long_QT",
+        "Brugada"
+      ],
+      "section_type": "treatment_reference",
+      "guideline_source": "acc_aha_esc_va_scd_2006",
+      "guideline_year": 2006,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\treatments\\ICD.md",
+      "word_count": 118
+    },
+    {
+      "chunk_id": "treatment.NSAIDs_colchicine#body",
+      "doc_id": "treatment.NSAIDs_colchicine",
+      "title": "NSAIDs + Colchicine (Pericarditis first-line therapy)",
+      "heading": "",
+      "text": "NSAIDs or aspirin as mainstay therapy, plus low-dose weight-adjusted colchicine to\nimprove response rate and reduce recurrence. Physical activity restricted until symptom\nresolution and CRP normalization.\n\nSource: `knowledge_base/guidelines/extracted/esc_pericardial_disease_2015.md`.",
+      "disease_ids": [
+        "Pericarditis"
+      ],
+      "section_type": "treatment_reference",
+      "guideline_source": "esc_pericardial_disease_2015",
+      "guideline_year": 2015,
+      "evidence_level": "Class I",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\treatments\\NSAIDs_colchicine.md",
+      "word_count": 28
+    },
+    {
+      "chunk_id": "treatment.PCI#body",
+      "doc_id": "treatment.PCI",
+      "title": "Primary Percutaneous Coronary Intervention (PCI)",
+      "heading": "",
+      "text": "Immediate catheter-based reperfusion for STEMI. Time-critical \u2014 door-to-balloon time\n<90 minutes. Does not wait for troponin confirmation.\n\nSource: carried over from `ontology/triage.csv` `default_action` for `STEMI` \u2014\n`guideline_source: null` pending direct extraction of the STEMI/ACS management guideline\n(see `guidelines/manifest.yaml`, `acc_aha_acs_management`, not yet attempted).",
+      "disease_ids": [
+        "STEMI"
+      ],
+      "section_type": "treatment_reference",
+      "guideline_source": null,
+      "guideline_year": null,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\treatments\\PCI.md",
+      "word_count": 42
+    },
+    {
+      "chunk_id": "treatment.permanent_pacing#body",
+      "doc_id": "treatment.permanent_pacing",
+      "title": "Permanent Pacing (Pacemaker Implantation)",
+      "heading": "",
+      "text": "- **Class I, regardless of symptoms**: Mobitz II, high-grade/advanced AV block, or\n  third-degree AV block, when not caused by a reversible/physiologic cause (Top-10\n  message #5).\n- **Symptom-dependent (Class I once symptomatic)**: sinus node dysfunction with\n  documented symptom correlation.\n- **Class IIa/IIb, more conditional**: marked first-degree AV block with symptoms (and\n  no Lamin A/C or neuromuscular pathway); Mobitz I with symptoms.\n- **Class III: Harm**: permanent pacing for asymptomatic sinus node dysfunction, or for\n  asymptomatic isolated first-degree AV block.\n- Pacing mode selection (single-chamber ventricular/atrial, dual-chamber, CRT/His-bundle\n  physiologic pacing) depends on AV conduction status, LVEF, and expected ventricular\n  pacing burden \u2014 see each disease's `management.md` for the specific decision path.\n\nSource: `knowledge_base/guidelines/extracted/acc_aha_hrs_bradycardia_2018.md`.",
+      "disease_ids": [
+        "Heart_Block_2nd_MobitzII",
+        "Heart_Block_3rd",
+        "Sinus_Bradycardia"
+      ],
+      "section_type": "treatment_reference",
+      "guideline_source": "acc_aha_hrs_bradycardia_2018",
+      "guideline_year": 2018,
+      "evidence_level": "unverified",
+      "source_path": "C:\\Users\\physi\\ECGenius-Ontology-CDSS\\ecgenius_v2\\knowledge_base\\treatments\\permanent_pacing.md",
+      "word_count": 111
+    }
+  ]
+}

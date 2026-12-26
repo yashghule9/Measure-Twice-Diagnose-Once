@@ -1,0 +1,193 @@
+# Knowledge graph edges — Module M2.1.
+# Edge `type` must be one of:
+#   SUGGESTS | REQUIRES | DIFFERENTIATES_FROM | PRESENTS_WITH | TREATED_BY |
+#   RISK_INCREASED_BY | CONTRAINDICATES
+#
+# `from`/`to` must both resolve to an id in nodes.yaml — checked by kg_builder.py.
+#
+# IMPORTANT — placeholder LR values: DIFFERENTIATES_FROM edges below carry
+# `lr_this`/`lr_other` fields per the architecture doc §3 spec, but these numbers are
+# illustrative (chosen to show the right ordering of effect, e.g. "presence of
+# positional pain should shift weight toward Pericarditis"), NOT derived from a real
+# epidemiological study or fitted from data. Do not treat them as validated likelihood
+# ratios in the paper's methodology — mark them clearly as placeholders until they're
+# either sourced from a primary study or fitted from real case data. The EIG engine
+# (M7.1) reading these should log that it's using placeholder LRs so results are
+# distinguishable from ones based on real statistics.
+
+edges:
+  # --- SUGGESTS: ECG finding -> candidate disease ---
+  # Atrial flutter and AF are both supraventricular tachycardias, and flutter with
+  # 2:1 conduction is a classic misread as "SVT". A recording the classifier calls SVT
+  # must therefore still raise both as candidates: on JS00005 and JS00081 the label was
+  # emitted at >0.99 while the true diagnosis was atrial flutter, and with no outgoing
+  # edge the correct answer could never enter the candidate set.
+  - from: SVT
+    to: Atrial_Flutter
+    type: SUGGESTS
+  - from: SVT
+    to: AF
+    type: SUGGESTS
+  - from: ST_Elevation
+    to: STEMI
+    type: SUGGESTS
+  - from: ST_Elevation
+    to: Pericarditis
+    type: SUGGESTS
+  - from: ST_Depression
+    to: NSTEMI
+    type: SUGGESTS
+  - from: TWI
+    to: NSTEMI
+    type: SUGGESTS
+  - from: Irregular_RR
+    to: AF
+    type: SUGGESTS
+  - from: Irregular_RR
+    to: Atrial_Flutter
+    type: SUGGESTS
+  - from: Wide_QRS
+    to: VT
+    type: SUGGESTS
+    note: >
+      Wide-complex tachycardia — clinically sound. Per acc_aha_esc_va_scd_2006
+      (Class I, LOE C): "wide-QRS tachycardia should be presumed to be VT if the
+      diagnosis is unclear."
+  # REMOVED 2026-07-18: `Wide_QRS SUGGESTS VF` was clinically wrong and has been
+  # deleted, not merely down-weighted. VF is a grossly irregular rhythm with NO
+  # discernible QRS complexes (acc_aha_esc_va_scd_2006 Table 4) — a "wide QRS"
+  # finding therefore cannot suggest it, because VF has no QRS morphology to be
+  # wide. This edge was the sole path by which VF entered candidate sets, and it
+  # was an authoring error on my part, not a tuning problem.
+  - from: Wide_QRS
+    to: LBBB
+    type: SUGGESTS
+  - from: Wide_QRS
+    to: RBBB
+    type: SUGGESTS
+
+  # --- DIFFERENTIATES_FROM: the edges the EIG engine (M7.1) walks ---
+  - from: STEMI
+    to: Pericarditis
+    type: DIFFERENTIATES_FROM
+    discriminating_feature: symptom.positional_pain
+    lr_this: 0.3      # presence of positional pain, likelihood ratio favoring STEMI
+    lr_other: 4.0      # presence of positional pain, likelihood ratio favoring Pericarditis
+    lr_status: placeholder   # see file header — not fitted from real data yet
+    source: knowledge_base/diseases/STEMI/differential.md
+
+  - from: AF
+    to: Atrial_Flutter
+    type: DIFFERENTIATES_FROM
+    discriminating_feature: p_wave_organization
+    lr_status: not_applicable_to_interview
+    note: >
+      This is an ECG-observable finding (ontology already separates AF vs
+      Atrial_Flutter as distinct CNN output labels), not a patient-answerable
+      question — included for knowledge-graph completeness / explainability
+      narration, but the EIG engine (M7.1) should skip it since asking a patient
+      about their own P-wave morphology is not a valid interview question.
+    source: knowledge_base/diseases/AF/differential.md
+
+  - from: VT
+    to: VF
+    type: DIFFERENTIATES_FROM
+    discriminating_feature: qrs_morphology_organization
+    lr_status: not_applicable_to_interview
+    note: >
+      ECG-observable (organized vs. no discernible QRS morphology per Table 4 of
+      acc_aha_esc_va_scd_2006), not patient-answerable. Pulse status (proxy: vitals-
+      based instability check in the safety layer) is what actually distinguishes
+      management, not this morphology distinction itself.
+    source: knowledge_base/diseases/VT/differential.md
+
+  - from: Heart_Block_2nd_MobitzI
+    to: Heart_Block_2nd_MobitzII
+    type: DIFFERENTIATES_FROM
+    discriminating_feature: pr_interval_constancy_around_dropped_beat
+    lr_status: not_applicable_to_interview
+    note: >
+      ECG-observable (constant vs. inconstant PR intervals per Table 3 of
+      acc_aha_hrs_bradycardia_2018), not patient-answerable — but clinically the
+      highest-stakes differentiation in this KB after the safety-layer conditions,
+      since Mobitz II mandates pacing regardless of symptoms and Mobitz I usually
+      doesn't.
+    source: knowledge_base/diseases/Heart_Block_2nd_MobitzI/differential.md
+
+  # --- PRESENTS_WITH: disease -> symptom ---
+  - from: STEMI
+    to: symptom.chest_pain
+    type: PRESENTS_WITH
+  - from: Pericarditis
+    to: symptom.chest_pain
+    type: PRESENTS_WITH
+  - from: Pericarditis
+    to: symptom.positional_pain
+    type: PRESENTS_WITH
+  - from: VT
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: VT
+    to: symptom.palpitations
+    type: PRESENTS_WITH
+  - from: VF
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: Long_QT
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: Brugada
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: Heart_Block_2nd_MobitzII
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: Heart_Block_3rd
+    to: symptom.syncope
+    type: PRESENTS_WITH
+  - from: AF
+    to: symptom.palpitations
+    type: PRESENTS_WITH
+  - from: Atrial_Flutter
+    to: symptom.palpitations
+    type: PRESENTS_WITH
+
+  # --- REQUIRES: disease -> investigation ---
+  - from: NSTEMI
+    to: investigation.troponin
+    type: REQUIRES
+  - from: Pericarditis
+    to: investigation.echocardiography
+    type: REQUIRES
+  - from: LBBB
+    to: investigation.echocardiography
+    type: REQUIRES
+
+  # --- TREATED_BY: disease -> treatment ---
+  - from: STEMI
+    to: treatment.PCI
+    type: TREATED_BY
+  - from: Pericarditis
+    to: treatment.NSAIDs_colchicine
+    type: TREATED_BY
+  - from: VT
+    to: treatment.ICD
+    type: TREATED_BY
+  - from: VF
+    to: treatment.ICD
+    type: TREATED_BY
+  - from: Long_QT
+    to: treatment.ICD
+    type: TREATED_BY
+  - from: Brugada
+    to: treatment.ICD
+    type: TREATED_BY
+  - from: Heart_Block_2nd_MobitzII
+    to: treatment.permanent_pacing
+    type: TREATED_BY
+  - from: Heart_Block_3rd
+    to: treatment.permanent_pacing
+    type: TREATED_BY
+  - from: Sinus_Bradycardia
+    to: treatment.permanent_pacing
+    type: TREATED_BY

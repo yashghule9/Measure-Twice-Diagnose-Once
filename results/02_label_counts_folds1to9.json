@@ -1,0 +1,33 @@
+{
+  "n_records_folds1to9": 19601,
+  "counts": {
+    "NORM": {
+      "present_at_all": 8551,
+      "likelihood_ge_50": 8484
+    },
+    "1AVB": {
+      "present_at_all": 714,
+      "likelihood_ge_50": 711
+    },
+    "CLBBB": {
+      "present_at_all": 482,
+      "likelihood_ge_50": 482
+    },
+    "CRBBB": {
+      "present_at_all": 487,
+      "likelihood_ge_50": 486
+    },
+    "AFIB": {
+      "present_at_all": 1362,
+      "likelihood_ge_50": 40
+    },
+    "LNGQT": {
+      "present_at_all": 106,
+      "likelihood_ge_50": 105
+    },
+    "SBRAD": {
+      "present_at_all": 573,
+      "likelihood_ge_50": 0
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "1dAVb_vs_1AVB": {
+    "measurement": "PR_Int_Global",
+    "cutoff_ms": 200,
+    "model_threshold_used": 0.343,
+    "n_missed_total": 234,
+    "n_missed_measurement_missing": 0,
+    "n_missed_measurement_present": 234,
+    "n_missed_crosses_cutoff": 102,
+    "n_correct_negatives_total": 16395,
+    "n_correct_negatives_measurement_missing": 4,
+    "n_correct_negatives_measurement_present": 16391,
+    "n_correct_negatives_crosses_cutoff_RISK": 1181
+  },
+  "RBBB_vs_CRBBB": {
+    "measurement": "QRS_Dur_Global",
+    "cutoff_ms": 120,
+    "model_threshold_used": 0.514,
+    "n_missed_total": 21,
+    "n_missed_measurement_missing": 0,
+    "n_missed_measurement_present": 21,
+    "n_missed_crosses_cutoff": 12,
+    "n_correct_negatives_total": 16825,
+    "n_correct_negatives_measurement_missing": 4,
+    "n_correct_negatives_measurement_present": 16821,
+    "n_correct_negatives_crosses_cutoff_RISK": 1335
+  },
+  "LBBB_vs_CLBBB": {
+    "measurement": "QRS_Dur_Global",
+    "cutoff_ms": 120,
+    "model_threshold_used": 0.5995,
+    "n_missed_total": 44,
+    "n_missed_measurement_missing": 0,
+    "n_missed_measurement_present": 44,
+    "n_missed_crosses_cutoff": 40,
+    "n_correct_negatives_total": 16923,
+    "n_correct_negatives_measurement_missing": 4,
+    "n_correct_negatives_measurement_present": 16919,
+    "n_correct_negatives_crosses_cutoff_RISK": 1410
+  }
+}

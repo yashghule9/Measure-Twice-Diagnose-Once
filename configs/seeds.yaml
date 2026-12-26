@@ -1,0 +1,4 @@
+# Fixed seeds for reproducibility. Set once, committed, not changed per-run.
+global_seed: 42
+numpy_seed: 42
+torch_seed: 42

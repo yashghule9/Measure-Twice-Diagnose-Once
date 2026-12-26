@@ -1,0 +1,80 @@
+{
+  "n_records_folds1to8": 17418,
+  "12sl": {
+    "total_rows_in_source": 21799,
+    "duplicate_ecg_id": 0,
+    "ids_in_folds1to8_missing_from_source_entirely": 0,
+    "core_column_missingness_folds1to8": {
+      "PR_Int_Global": {
+        "n_missing": 1615,
+        "pct_missing": 9.272
+      },
+      "QRS_Dur_Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      },
+      "QT_Int_Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      },
+      "QT_IntBazett_Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      },
+      "QT_IntFridericia_Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      },
+      "RR_Mean_Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      },
+      "HR__Global": {
+        "n_missing": 0,
+        "pct_missing": 0.0
+      }
+    }
+  },
+  "unig": {
+    "total_rows_in_source": 21795,
+    "duplicate_ecg_id": 0,
+    "ids_in_folds1to8_missing_from_source_entirely": 4,
+    "core_column_missingness_folds1to8": {
+      "PR_Int_Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      },
+      "QRS_Dur_Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      },
+      "QT_Int_Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      },
+      "QT_IntBazett_Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      },
+      "QT_IntFridericia_Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      },
+      "RR_Mean_Global": {
+        "n_missing": 64,
+        "pct_missing": 0.367
+      },
+      "HR__Global": {
+        "n_missing": 4,
+        "pct_missing": 0.023
+      }
+    }
+  },
+  "ecgdeli": {
+    "total_rows_in_source": 21799,
+    "duplicate_ecg_id": 0,
+    "ids_in_folds1to8_missing_from_source_entirely": 0
+  },
+  "chosen_main_source": "unig",
+  "choice_rule": "lower total missing-cell count across CORE_GLOBAL_COLUMNS on folds 1-8"
+}

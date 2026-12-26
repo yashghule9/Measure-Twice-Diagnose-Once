@@ -1,0 +1,41 @@
+{
+  "step3_error_counts": {
+    "1dAVb_vs_1AVB": {
+      "threshold": 0.343,
+      "TP": 400,
+      "FN": 234,
+      "FP": 389,
+      "TN": 16395,
+      "FP_measurement_below_cutoff": 57,
+      "FP_measurement_above_cutoff": 332,
+      "FP_measurement_missing": 0
+    },
+    "RBBB_vs_CRBBB": {
+      "threshold": 0.514,
+      "TP": 411,
+      "FN": 21,
+      "FP": 161,
+      "TN": 16825,
+      "FP_measurement_below_cutoff": 8,
+      "FP_measurement_above_cutoff": 153,
+      "FP_measurement_missing": 0
+    },
+    "LBBB_vs_CLBBB": {
+      "threshold": 0.5995,
+      "TP": 384,
+      "FN": 44,
+      "FP": 67,
+      "TN": 16923,
+      "FP_measurement_below_cutoff": 0,
+      "FP_measurement_above_cutoff": 67,
+      "FP_measurement_missing": 0
+    }
+  },
+  "step5_label_check": {
+    "n_records_with_PR_over_200ms": 1815,
+    "of_those_not_labeled_1AVB": 1364,
+    "n_records_labeled_1AVB": 634,
+    "of_those_PR_le_200ms_or_missing": 183,
+    "of_those_PR_le_200ms_present": 183
+  }
+}

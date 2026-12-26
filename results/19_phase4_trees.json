@@ -1,0 +1,1952 @@
+{
+  "1AVB": [
+    {
+      "fold": 1,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.0005297058414848,
+          "n_samples": 13877
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.277410683462569,
+          "n_samples": 1353
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.0905849856503866,
+          "n_samples": 13866
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.3317943919041615,
+          "n_samples": 1359
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.0217520875780932,
+          "n_samples": 13857
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.2890774865675354,
+          "n_samples": 1355
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.0483866157939694,
+          "n_samples": 13887
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.3202283532777197,
+          "n_samples": 1342
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.0060712458056753,
+          "n_samples": 13880
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.284191888566396,
+          "n_samples": 1350
+        }
+      ]
+    },
+    {
+      "fold": 6,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.055123993055796,
+          "n_samples": 13881
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.3157555355963,
+          "n_samples": 1352
+        }
+      ]
+    },
+    {
+      "fold": 7,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.069373652487245,
+          "n_samples": 13867
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.3135609150405316,
+          "n_samples": 1363
+        }
+      ]
+    },
+    {
+      "fold": 8,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 205.0,
+          "left": 1,
+          "right": 2
+        },
+        {
+          "node": 1,
+          "leaf": true,
+          "evidence": -1.019985374877565,
+          "n_samples": 13877
+        },
+        {
+          "node": 2,
+          "leaf": true,
+          "evidence": 2.2885869542105834,
+          "n_samples": 1355
+        }
+      ]
+    }
+  ],
+  "CRBBB": [
+    {
+      "fold": 1,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5185000002384186,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7935000061988831,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 131.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -3.480346144223166,
+          "n_samples": 13971
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 1.1487329457371551,
+          "n_samples": 748
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 0.09632051902744,
+          "n_samples": 71
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.999037751314752,
+          "n_samples": 137
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 129.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "HR__Global",
+          "threshold": 85.0,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 1.9430866177677066,
+          "n_samples": 31
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.498799130845644,
+          "n_samples": 22
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 1.0584999918937683,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 4.492531788693278,
+          "n_samples": 182
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.863077792845029,
+          "n_samples": 68
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5294999778270721,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7450000047683716,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.4235000014305115,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -2.088521958616379,
+          "n_samples": 14634
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 2.7413923277871817,
+          "n_samples": 51
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.15771311007773745,
+          "n_samples": 92
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.805908219250342,
+          "n_samples": 146
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "R_Amp_V6",
+          "threshold": 0.9265000224113464,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.8090786248921744,
+          "n_samples": 56
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 2.4545329620868643,
+          "n_samples": 33
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 149.0,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 4.076393394519521,
+          "n_samples": 48
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.3167338430163325,
+          "n_samples": 165
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5185000002384186,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7894999980926514,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 131.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -3.7952307295653886,
+          "n_samples": 13939
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 1.1108207935687107,
+          "n_samples": 762
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 0.029756975141981418,
+          "n_samples": 76
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 5.081036470176373,
+          "n_samples": 136
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.6194999814033508,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 2.3236083881672727,
+          "n_samples": 27
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.7261836348913007,
+          "n_samples": 66
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 139.0,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 3.8614991493093247,
+          "n_samples": 29
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.352418461508088,
+          "n_samples": 177
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5185000002384186,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7935000061988831,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 137.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -3.110794235401659,
+          "n_samples": 14085
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 1.3895130357919037,
+          "n_samples": 644
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 0.07117600255836949,
+          "n_samples": 73
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.999722847083679,
+          "n_samples": 132
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "R_Amp_V6",
+          "threshold": 0.9265000224113464,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.8115891067874887,
+          "n_samples": 54
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 2.6006476331454595,
+          "n_samples": 41
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.9995000064373016,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 4.636072289408521,
+          "n_samples": 136
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.971073356140861,
+          "n_samples": 64
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5294999778270721,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7450000047683716,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.4235000014305115,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -1.9680181421484693,
+          "n_samples": 14636
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 2.7640993085871295,
+          "n_samples": 57
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.03200000151991844,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.2632700499100441,
+          "n_samples": 102
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.944098579641469,
+          "n_samples": 140
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.6194999814033508,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 1.9638074905758562,
+          "n_samples": 24
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.72571399665423,
+          "n_samples": 68
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "PR_Int_Global",
+          "threshold": 145.0,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 3.987009313932816,
+          "n_samples": 36
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.285110963017246,
+          "n_samples": 167
+        }
+      ]
+    },
+    {
+      "fold": 6,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.443000003695488,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7450000047683716,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.6114999949932098,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -2.513547328306455,
+          "n_samples": 14512
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 1.9613070686784961,
+          "n_samples": 141
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.1840924407931371,
+          "n_samples": 94
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.9231377905568054,
+          "n_samples": 147
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.6194999814033508,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 1.6291732336558815,
+          "n_samples": 50
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.666055160916921,
+          "n_samples": 68
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.2644999921321869,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 5.128335429014734,
+          "n_samples": 200
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 3.579043783927292,
+          "n_samples": 21
+        }
+      ]
+    },
+    {
+      "fold": 7,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5185000002384186,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7894999980926514,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.4235000014305115,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -1.9698675210789434,
+          "n_samples": 14663
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 2.7522648509401266,
+          "n_samples": 54
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.6489325307220288,
+          "n_samples": 74
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 5.036831438431494,
+          "n_samples": 136
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 129.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.03749999962747097,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 1.8359741190659715,
+          "n_samples": 27
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.263090474706117,
+          "n_samples": 23
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.2705000042915344,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 4.910268715123065,
+          "n_samples": 230
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 3.5885128751407454,
+          "n_samples": 23
+        }
+      ]
+    },
+    {
+      "fold": 8,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.5179999768733978,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.7450000047683716,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 131.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -3.794744549826827,
+          "n_samples": 13951
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 1.1808638486635916,
+          "n_samples": 741
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.1267989806172681,
+          "n_samples": 89
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 4.833677566167909,
+          "n_samples": 141
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 129.0,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.06550000235438347,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 1.7715702236690454,
+          "n_samples": 21
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 3.350236477436392,
+          "n_samples": 36
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Rp_Amp_V1",
+          "threshold": 0.8910000026226044,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 4.278455780175821,
+          "n_samples": 140
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.420444343169282,
+          "n_samples": 113
+        }
+      ]
+    }
+  ],
+  "CLBBB": [
+    {
+      "fold": 1,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 133.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.239539791094552,
+          "n_samples": 13673
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.45510540132114147,
+          "n_samples": 284
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 2.948044222806406,
+          "n_samples": 44
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.520024947420457,
+          "n_samples": 169
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.656000018119812,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.442179612132018,
+          "n_samples": 50
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.8274120909515704,
+          "n_samples": 636
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.2944350920591683,
+          "n_samples": 57
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.704970384483231,
+          "n_samples": 317
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.237884278102803,
+          "n_samples": 13683
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.2184752753009376,
+          "n_samples": 260
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 3.088581335737519,
+          "n_samples": 54
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.2751706189774828,
+          "n_samples": 215
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.10649999976158142,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.7170000076293945,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.5762845420826554,
+          "n_samples": 38
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.49469752982150417,
+          "n_samples": 575
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.3249927434761606,
+          "n_samples": 67
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.646375701274012,
+          "n_samples": 333
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.23972741048206,
+          "n_samples": 13659
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.1687141744562524,
+          "n_samples": 272
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010999999940395355,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 3.126225235190046,
+          "n_samples": 58
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.38157245511028864,
+          "n_samples": 221
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.656000018119812,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.756150550497167,
+          "n_samples": 46
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.8605353879710941,
+          "n_samples": 598
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.2089157009679476,
+          "n_samples": 49
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.7704259231292925,
+          "n_samples": 309
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 131.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.236883747036437,
+          "n_samples": 13673
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.5903909891526354,
+          "n_samples": 433
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.013000000268220901,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": -0.061032348035909886,
+          "n_samples": 84
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 3.6194788564075098,
+          "n_samples": 33
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.656000018119812,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.7636486472370883,
+          "n_samples": 44
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 1.0069192882374143,
+          "n_samples": 600
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.2970911361172843,
+          "n_samples": 57
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.69523715267105,
+          "n_samples": 305
+        }
+      ]
+    },
+    {
+      "fold": 5,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 129.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.239027589715045,
+          "n_samples": 13666
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.5443009801256123,
+          "n_samples": 356
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 3.428858768156357,
+          "n_samples": 39
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.4031456623904304,
+          "n_samples": 162
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.020999999716877937,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.1196704904836126,
+          "n_samples": 72
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.7743928131882534,
+          "n_samples": 573
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.2316341908201376,
+          "n_samples": 48
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.6640161801535935,
+          "n_samples": 314
+        }
+      ]
+    },
+    {
+      "fold": 6,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.05767448903765,
+          "n_samples": 13683
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.49992437144434543,
+          "n_samples": 272
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 3.101663938052409,
+          "n_samples": 59
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.3599971261512137,
+          "n_samples": 226
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.009999999776482582,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.4959999918937683,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.6000751586700175,
+          "n_samples": 52
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.8535260055429359,
+          "n_samples": 585
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.3918007451472132,
+          "n_samples": 52
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.753624672503575,
+          "n_samples": 304
+        }
+      ]
+    },
+    {
+      "fold": 7,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.05507993610813,
+          "n_samples": 13682
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.4186080383003751,
+          "n_samples": 268
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 3.184228091224063,
+          "n_samples": 56
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.37624876446123334,
+          "n_samples": 223
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.10649999976158142,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.656000018119812,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.4856493395591475,
+          "n_samples": 40
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.7044602840750798,
+          "n_samples": 573
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.3741194833278114,
+          "n_samples": 64
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.560951358271533,
+          "n_samples": 324
+        }
+      ]
+    },
+    {
+      "fold": 8,
+      "nodes": [
+        {
+          "node": 0,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 135.0,
+          "left": 1,
+          "right": 8
+        },
+        {
+          "node": 1,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 127.0,
+          "left": 2,
+          "right": 5
+        },
+        {
+          "node": 2,
+          "leaf": false,
+          "feature": "QRS_Dur_Global",
+          "threshold": 121.0,
+          "left": 3,
+          "right": 4
+        },
+        {
+          "node": 3,
+          "leaf": true,
+          "evidence": -4.055091547066631,
+          "n_samples": 13684
+        },
+        {
+          "node": 4,
+          "leaf": true,
+          "evidence": 0.29056744343637586,
+          "n_samples": 273
+        },
+        {
+          "node": 5,
+          "leaf": false,
+          "feature": "R_Amp_V1",
+          "threshold": 0.010499999858438969,
+          "left": 6,
+          "right": 7
+        },
+        {
+          "node": 6,
+          "leaf": true,
+          "evidence": 2.9577165079186494,
+          "n_samples": 56
+        },
+        {
+          "node": 7,
+          "leaf": true,
+          "evidence": 0.5174774775460624,
+          "n_samples": 219
+        },
+        {
+          "node": 8,
+          "leaf": false,
+          "feature": "S_Amp_V6",
+          "threshold": -0.07750000059604645,
+          "left": 9,
+          "right": 12
+        },
+        {
+          "node": 9,
+          "leaf": false,
+          "feature": "S_Amp_V1",
+          "threshold": -1.656000018119812,
+          "left": 10,
+          "right": 11
+        },
+        {
+          "node": 10,
+          "leaf": true,
+          "evidence": 3.6342795604630598,
+          "n_samples": 45
+        },
+        {
+          "node": 11,
+          "leaf": true,
+          "evidence": 0.820009837754298,
+          "n_samples": 587
+        },
+        {
+          "node": 12,
+          "leaf": false,
+          "feature": "Q_Amp_V6",
+          "threshold": -0.02199999988079071,
+          "left": 13,
+          "right": 14
+        },
+        {
+          "node": 13,
+          "leaf": true,
+          "evidence": 1.1313079032774205,
+          "n_samples": 53
+        },
+        {
+          "node": 14,
+          "leaf": true,
+          "evidence": 5.700710865406881,
+          "n_samples": 315
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+# Knowledge graph nodes — Module M2.1.
+# Node `id` values reuse the namespaced ids from knowledge_base/README.md's frontmatter
+# scheme, so KG nodes and KB documents share one id space. `type` must be one of:
+# Finding | Syndrome | Disease | Investigation | Treatment | Symptom | RiskFactor | RiskScore
+#
+# Referential integrity (checked by knowledge_graph/kg_builder.py, not by hand):
+#   - Disease nodes must resolve via knowledge_base.loader.load_disease()
+#   - Investigation/Treatment/Symptom/RiskScore nodes must resolve via load_document()
+#     on the matching file in investigations/, treatments/, symptoms/, risk_scores/
+#   - Finding nodes must exist in ontology/labels.csv (read-only cross-check, same
+#     source the KB loader itself already trusts)
+#
+# Coverage note: 17 diseases with populated knowledge_base/diseases/ folders as of
+# 2026-07-18 (5 from the original guideline-extraction pass + 12 added from
+# user-supplied VA/SCD 2006 and Bradycardia 2018 PDFs). Grows alongside the knowledge base.
+
+nodes:
+  # Diseases — ACS / pericardial
+  - id: STEMI
+    type: Disease
+  - id: NSTEMI
+    type: Disease
+  - id: AF
+    type: Disease
+  - id: Atrial_Flutter
+    type: Disease
+  - id: Pericarditis
+    type: Disease
+
+  # Diseases — ventricular arrhythmia / SCD (added 2026-07-18, source: acc_aha_esc_va_scd_2006)
+  - id: VT
+    type: Disease
+  - id: VF
+    type: Disease
+  - id: PVC
+    type: Disease
+  - id: Long_QT
+    type: Disease
+  - id: Brugada
+    type: Disease
+
+  # Diseases — bradycardia / conduction (added 2026-07-18, source: acc_aha_hrs_bradycardia_2018)
+  - id: Sinus_Bradycardia
+    type: Disease
+  - id: Heart_Block_1st
+    type: Disease
+  - id: Heart_Block_2nd_MobitzI
+    type: Disease
+  - id: Heart_Block_2nd_MobitzII
+    type: Disease
+  - id: Heart_Block_3rd
+    type: Disease
+  - id: LBBB
+    type: Disease
+  - id: RBBB
+    type: Disease
+
+  # Findings (ontology/labels.csv label_ids — CNN/ontology-detectable, not patient-reported)
+  - id: ST_Elevation
+    type: Finding
+  - id: ST_Depression
+    type: Finding
+  - id: TWI
+    type: Finding
+  - id: Irregular_RR
+    type: Finding
+  - id: Wide_QRS
+    type: Finding
+
+  # SVT is classifier-emittable and previously had no node, so any recording it
+  # dominated expanded to zero candidates (docs/FINDING_kg_label_coverage.md). Typed
+  # Finding rather than Disease because the graph builder requires a knowledge-base
+  # document for a Disease node and SVT has none; Finding only requires membership in
+  # ontology/labels.csv. It earns its place by carrying outgoing SUGGESTS edges.
+  #
+  # NSR and LVH were briefly added here too and then removed. Neither participated in
+  # traversal (no edges), retrieval (no knowledge-base chunks) or differential
+  # generation (Finding nodes cannot be candidates), so they were inert — and NSR
+  # additionally shifted `label_role` from "absent" to "finding", moving it into the
+  # finding-recall denominator and changing evaluation numbers without improving any
+  # reasoning. A node with no edges does not close a coverage gap; an edge does.
+  - id: SVT
+    type: Finding
+
+  # Symptoms (patient-reportable — candidates for the adaptive interview, M7.x)
+  - id: symptom.chest_pain
+    type: Symptom
+  - id: symptom.positional_pain
+    type: Symptom
+  - id: symptom.syncope
+    type: Symptom
+  - id: symptom.palpitations
+    type: Symptom
+
+  # Investigations
+  - id: investigation.troponin
+    type: Investigation
+  - id: investigation.echocardiography
+    type: Investigation
+
+  # Risk scores
+  - id: risk_score.CHA2DS2_VASc
+    type: RiskScore
+
+  # Treatments
+  - id: treatment.PCI
+    type: Treatment
+  - id: treatment.NSAIDs_colchicine
+    type: Treatment
+  - id: treatment.ICD
+    type: Treatment
+  - id: treatment.permanent_pacing
+    type: Treatment

@@ -1,0 +1,36 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798303105.121060    8792 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798303109.976299    8792 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798303112.369160    8792 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\14_scale_sweep.py:52: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}")
+Loading model...
+folds 1-8: 17418 records
+1000/17418
+2000/17418
+3000/17418
+4000/17418
+5000/17418
+6000/17418
+7000/17418
+8000/17418
+9000/17418
+10000/17418
+11000/17418
+12000/17418
+13000/17418
+14000/17418
+15000/17418
+16000/17418
+17000/17418
+17418/17418
+factor=1.0: {'1dAVb': {'auroc': 0.9609206078795187, 'auprc': 0.5214148360683372}, 'RBBB': {'auroc': 0.9969847172617101, 'auprc': 0.8484841387265124}, 'LBBB': {'auroc': 0.9977921317102418, 'auprc': 0.9086720265786051}, 'SB': {'auroc': 0.9622494431941884, 'auprc': 0.7060024669736602}, 'AF': {'auroc': 0.9938524488888261, 'auprc': 0.9262873240385725}, 'ST': {'auroc': 0.9935928508031099, 'auprc': 0.8863809079184651}}
+factor=1.5: {'1dAVb': {'auroc': 0.9641215120003128, 'auprc': 0.5347473281591756}, 'RBBB': {'auroc': 0.9968398539538007, 'auprc': 0.842252090496924}, 'LBBB': {'auroc': 0.9978131721243392, 'auprc': 0.9177692312402008}, 'SB': {'auroc': 0.9637401455915467, 'auprc': 0.718462919405103}, 'AF': {'auroc': 0.9957041632671695, 'auprc': 0.9486268744538238}, 'ST': {'auroc': 0.9945095765519718, 'auprc': 0.8969384076074465}}
+factor=2.05: {'1dAVb': {'auroc': 0.9635777689733049, 'auprc': 0.5324796695385718}, 'RBBB': {'auroc': 0.9963160020670617, 'auprc': 0.810802959678991}, 'LBBB': {'auroc': 0.9977598147343407, 'auprc': 0.9238786793097811}, 'SB': {'auroc': 0.9635217106338669, 'auprc': 0.7230429413914289}, 'AF': {'auroc': 0.9957837488230942, 'auprc': 0.9521187824658429}, 'ST': {'auroc': 0.9948243906829825, 'auprc': 0.8989213943892373}}
+factor=3.0: {'1dAVb': {'auroc': 0.9611930432468355, 'auprc': 0.5183880244499245}, 'RBBB': {'auroc': 0.9951512356581238, 'auprc': 0.750865213255326}, 'LBBB': {'auroc': 0.9975608246742174, 'auprc': 0.9247679418634878}, 'SB': {'auroc': 0.961808622859381, 'auprc': 0.7240491712659944}, 'AF': {'auroc': 0.9953728285231371, 'auprc': 0.948584203370121}, 'ST': {'auroc': 0.9948691706683511, 'auprc': 0.8989869454681555}}
+factor=5.0: {'1dAVb': {'auroc': 0.95282150568515, 'auprc': 0.4715316834854546}, 'RBBB': {'auroc': 0.992566318231572, 'auprc': 0.6696106947240734}, 'LBBB': {'auroc': 0.9969901206317076, 'auprc': 0.9124775639546575}, 'SB': {'auroc': 0.9556950001981019, 'auprc': 0.7169989254476787}, 'AF': {'auroc': 0.9941249861094672, 'auprc': 0.9360647267115401}, 'ST': {'auroc': 0.9943356929797531, 'auprc': 0.8892666604181477}}
+Wrote results/14_scale_sweep.json

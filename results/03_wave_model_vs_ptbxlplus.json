@@ -1,0 +1,273 @@
+{
+  "n_records_folds1to8": 17418,
+  "overall": {
+    "PR": {
+      "n_total": 17418,
+      "n_both_present": 17414,
+      "failure_rate_pct": 0.02,
+      "bias_ms": 12.36,
+      "mae_ms": 24.18,
+      "median_ae_ms": 19.0
+    },
+    "QRS": {
+      "n_total": 17418,
+      "n_both_present": 17414,
+      "failure_rate_pct": 0.02,
+      "bias_ms": 26.33,
+      "mae_ms": 26.54,
+      "median_ae_ms": 26.0
+    },
+    "QT": {
+      "n_total": 17418,
+      "n_both_present": 17414,
+      "failure_rate_pct": 0.02,
+      "bias_ms": 18.49,
+      "mae_ms": 21.26,
+      "median_ae_ms": 19.0
+    },
+    "QTc_Bazett": {
+      "n_total": 17418,
+      "n_both_present": 17414,
+      "failure_rate_pct": 0.02,
+      "bias_ms": 25.21,
+      "mae_ms": 27.63,
+      "median_ae_ms": 22.99
+    },
+    "RR": {
+      "n_total": 17418,
+      "n_both_present": 17354,
+      "failure_rate_pct": 0.37,
+      "bias_ms": -7.42,
+      "mae_ms": 15.86,
+      "median_ae_ms": 4.0
+    }
+  },
+  "per_diagnosis": {
+    "NORM": {
+      "n_records": 7596,
+      "measurements": {
+        "PR": {
+          "n_total": 7596,
+          "n_both_present": 7596,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 18.81,
+          "mae_ms": 20.08,
+          "median_ae_ms": 18.0
+        },
+        "QRS": {
+          "n_total": 7596,
+          "n_both_present": 7596,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 26.39,
+          "mae_ms": 26.41,
+          "median_ae_ms": 26.0
+        },
+        "QT": {
+          "n_total": 7596,
+          "n_both_present": 7596,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 16.21,
+          "mae_ms": 16.84,
+          "median_ae_ms": 16.0
+        },
+        "QTc_Bazett": {
+          "n_total": 7596,
+          "n_both_present": 7596,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 20.16,
+          "mae_ms": 20.64,
+          "median_ae_ms": 19.47
+        },
+        "RR": {
+          "n_total": 7596,
+          "n_both_present": 7596,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -2.67,
+          "mae_ms": 10.24,
+          "median_ae_ms": 4.0
+        }
+      }
+    },
+    "1AVB": {
+      "n_records": 634,
+      "measurements": {
+        "PR": {
+          "n_total": 634,
+          "n_both_present": 634,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -18.48,
+          "mae_ms": 30.63,
+          "median_ae_ms": 14.0
+        },
+        "QRS": {
+          "n_total": 634,
+          "n_both_present": 634,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 28.12,
+          "mae_ms": 28.5,
+          "median_ae_ms": 28.0
+        },
+        "QT": {
+          "n_total": 634,
+          "n_both_present": 634,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 22.3,
+          "mae_ms": 24.76,
+          "median_ae_ms": 22.0
+        },
+        "QTc_Bazett": {
+          "n_total": 634,
+          "n_both_present": 634,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 37.32,
+          "mae_ms": 39.84,
+          "median_ae_ms": 27.85
+        },
+        "RR": {
+          "n_total": 634,
+          "n_both_present": 634,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -15.58,
+          "mae_ms": 21.1,
+          "median_ae_ms": 2.0
+        }
+      }
+    },
+    "CLBBB": {
+      "n_records": 428,
+      "measurements": {
+        "PR": {
+          "n_total": 428,
+          "n_both_present": 428,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -1.36,
+          "mae_ms": 29.4,
+          "median_ae_ms": 17.0
+        },
+        "QRS": {
+          "n_total": 428,
+          "n_both_present": 428,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 37.56,
+          "mae_ms": 37.66,
+          "median_ae_ms": 37.0
+        },
+        "QT": {
+          "n_total": 428,
+          "n_both_present": 428,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 33.18,
+          "mae_ms": 34.86,
+          "median_ae_ms": 34.0
+        },
+        "QTc_Bazett": {
+          "n_total": 428,
+          "n_both_present": 428,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 40.95,
+          "mae_ms": 42.27,
+          "median_ae_ms": 40.43
+        },
+        "RR": {
+          "n_total": 428,
+          "n_both_present": 427,
+          "failure_rate_pct": 0.23,
+          "bias_ms": -5.48,
+          "mae_ms": 12.91,
+          "median_ae_ms": 3.0
+        }
+      }
+    },
+    "CRBBB": {
+      "n_records": 432,
+      "measurements": {
+        "PR": {
+          "n_total": 432,
+          "n_both_present": 432,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -0.04,
+          "mae_ms": 29.3,
+          "median_ae_ms": 18.0
+        },
+        "QRS": {
+          "n_total": 432,
+          "n_both_present": 432,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 27.1,
+          "mae_ms": 28.33,
+          "median_ae_ms": 26.0
+        },
+        "QT": {
+          "n_total": 432,
+          "n_both_present": 432,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 22.25,
+          "mae_ms": 25.29,
+          "median_ae_ms": 22.0
+        },
+        "QTc_Bazett": {
+          "n_total": 432,
+          "n_both_present": 432,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 36.5,
+          "mae_ms": 39.23,
+          "median_ae_ms": 28.99
+        },
+        "RR": {
+          "n_total": 432,
+          "n_both_present": 431,
+          "failure_rate_pct": 0.23,
+          "bias_ms": -19.43,
+          "mae_ms": 26.72,
+          "median_ae_ms": 3.0
+        }
+      }
+    },
+    "AFIB": {
+      "n_records": 1211,
+      "measurements": {
+        "PR": {
+          "n_total": 1211,
+          "n_both_present": 1211,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -32.64,
+          "mae_ms": 57.41,
+          "median_ae_ms": 52.0
+        },
+        "QRS": {
+          "n_total": 1211,
+          "n_both_present": 1211,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 29.27,
+          "mae_ms": 29.5,
+          "median_ae_ms": 30.0
+        },
+        "QT": {
+          "n_total": 1211,
+          "n_both_present": 1211,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 19.99,
+          "mae_ms": 25.32,
+          "median_ae_ms": 23.0
+        },
+        "QTc_Bazett": {
+          "n_total": 1211,
+          "n_both_present": 1211,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 35.69,
+          "mae_ms": 40.67,
+          "median_ae_ms": 35.98
+        },
+        "RR": {
+          "n_total": 1211,
+          "n_both_present": 1211,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -30.42,
+          "mae_ms": 43.95,
+          "median_ae_ms": 26.0
+        }
+      }
+    }
+  },
+  "n_exceptions_during_prediction": 0
+}

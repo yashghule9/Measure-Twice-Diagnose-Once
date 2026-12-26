@@ -1,0 +1,34 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798300675.678291   22048 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798300680.908856   22048 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798300684.422583   22048 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\10_run_ribeiro_folds1to9.py:49: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}")
+Loading model...
+folds 1-9: 19601 records
+starting fresh
+1000/19601
+2000/19601
+3000/19601
+4000/19601
+5000/19601
+6000/19601
+7000/19601
+8000/19601
+9000/19601
+10000/19601
+11000/19601
+12000/19601
+13000/19601
+14000/19601
+15000/19601
+16000/19601
+17000/19601
+18000/19601
+19000/19601
+19601/19601
+done, wrote results/10_ribeiro_predictions_folds1to9.csv

@@ -1,0 +1,39 @@
+{
+  "1dAVb_vs_1AVB": {
+    "n_positives": 634,
+    "n_total": 17418,
+    "auroc": 0.9635926171237141,
+    "auprc": 0.5324789814294609,
+    "best_f1": 0.5621925509486999,
+    "best_threshold": 0.343
+  },
+  "RBBB_vs_CRBBB": {
+    "n_positives": 432,
+    "n_total": 17418,
+    "auroc": 0.9963160020670617,
+    "auprc": 0.8108029596789911,
+    "best_f1": 0.8187250996015937,
+    "best_threshold": 0.514
+  },
+  "LBBB_vs_CLBBB": {
+    "n_positives": 428,
+    "n_total": 17418,
+    "auroc": 0.9977597459748175,
+    "auprc": 0.9238785610163669,
+    "best_f1": 0.8737201365187713,
+    "best_threshold": 0.5995
+  },
+  "RBBB_output_vs_IRBBB": {
+    "n_irbbb_only": 894,
+    "n_crbbb_only": 432,
+    "n_neither": 16092,
+    "n_both_crbbb_and_irbbb": 0,
+    "mean_rbbb_prob_irbbb_only": 0.12910841834451903,
+    "mean_rbbb_prob_crbbb_only": 0.7276854074074074,
+    "mean_rbbb_prob_neither": 0.0029755152249565002,
+    "crbbb_chosen_threshold": 0.514,
+    "pct_irbbb_only_above_crbbb_threshold": 14.317673378076062,
+    "pct_crbbb_only_above_crbbb_threshold": 95.13888888888889,
+    "pct_neither_above_crbbb_threshold": 0.20507084265473527
+  }
+}

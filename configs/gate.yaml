@@ -1,0 +1,48 @@
+# Go/no-go gate for Phase 4 (rule-learning). Committed before any rule is
+# scored against fold 9/10. See PAPER_NOTES.md, 2026-12-26 entry, for the
+# full reasoning (why fold 9 is folded into the frozen final test, and why
+# this does not make G1's already-known result circular).
+date_committed: "2026-12-26"
+reason: >
+  Fold 9 alone has too few positive cases per diagnosis to be a reliable
+  one-shot pilot test. From results/02_label_counts_folds1to9.json (folds
+  1-9 combined, computed before fold 9 was locked) minus results/11's
+  folds-1-8-only counts: fold 9 alone has 714-634=80 1AVB, 487-432=55
+  CRBBB, 482-428=54 CLBBB cases, out of about 2,183 records. Folding fold 9
+  together with fold 10 (another ~2,180 records at similar prevalence)
+  roughly doubles the positive-case counts for the final test, giving
+  numbers a single scoring pass can trust.
+
+go_no_go_test: cross-validation on folds 1-8 only
+  # The same leave-one-fold-out, patient-safe CV already used in
+  # reports/08 and reports/09 - never folds 9 or 10.
+
+pass_mark:
+  # All three must hold, per diagnosis, for the learned-rules combiner (C)
+  # vs the neural-score-only baseline (A0), evaluated on the folds-1-8 CV:
+  - net_interval_above_zero: true
+    # The patient-level 95% bootstrap interval of NET (fixed - broken)
+    # must not include zero.
+  - fixed_to_broken_ratio_at_least: 2.0
+    # At least 2 cases fixed for every 1 broken (point estimate).
+  - macro_f1_beats_shuffled_fraction: 0.95
+    # Macro F1 (averaged across 1AVB/CRBBB/CLBBB) must beat at least 95 of
+    # 100 runs where the rule's inputs are shuffled (label-permutation null),
+    # i.e. a permutation-test p-value < 0.05.
+
+final_test:
+  folds: [9, 10]
+  scored_once: true
+  report_each_fold_separately: true
+  note: >
+    Fold 9 is locked in code (src/data/folds.py, Fold9LockedError) as of
+    this date, same mechanism as fold 10. Both require an explicit
+    allow_fold9=True / allow_fold10=True to read, so the final scoring
+    pass is a deliberate, visible act, not an accident.
+
+known_before_gate_committed: >
+  G1 (neural score + PR/QRS duration/heart rate) results on folds 1-8 were
+  already computed and reported (reports/08, reports/09) before this gate
+  was written. This gate's pass mark governs Phase 4's LEARNED rules (C),
+  not G1/G2/H, which are reference comparisons already in hand. Recorded
+  here so this is never later presented as blind.

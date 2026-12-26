@@ -1,0 +1,21 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\03a_run_wave_model_folds1to8.py:69: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(path)
+device: cuda
+records to process: 17418
+resuming after 11017 already-written rows; 6401 left
+500/6401  errors=0  elapsed=1.6min  eta=18.6min
+1000/6401  errors=0  elapsed=3.4min  eta=18.3min
+1500/6401  errors=0  elapsed=5.2min  eta=17.1min
+2000/6401  errors=0  elapsed=7.0min  eta=15.4min
+2500/6401  errors=0  elapsed=8.9min  eta=13.9min
+3000/6401  errors=0  elapsed=10.7min  eta=12.1min
+3500/6401  errors=0  elapsed=13.5min  eta=11.2min
+4000/6401  errors=0  elapsed=15.4min  eta=9.3min
+4500/6401  errors=0  elapsed=17.5min  eta=7.4min
+5000/6401  errors=0  elapsed=21.1min  eta=5.9min
+5500/6401  errors=0  elapsed=26.1min  eta=4.3min
+6000/6401  errors=0  elapsed=30.8min  eta=2.1min
+done. total_errors=0  total_time=35.0min
+wrote results\03_wave_model_predictions_folds1to8.csv

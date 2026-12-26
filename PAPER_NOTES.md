@@ -1,0 +1,241 @@
+# Paper notes — design decisions, with reasons and dates
+
+Append-only log. Each entry: date, decision, reason.
+
+## 2026-12-26
+
+- **New paper, not a repair of the old draft.** Parth's decision. The old paper's
+  Chapman-Shaoxing evaluation numbers have unrecoverable train/test provenance
+  (0-byte split files — see `reports/00_lightv2_verification.md`) and its safety
+  claim was already found by the original project to be unsupportable. Reusing any
+  of its results would carry that contamination into a new claim.
+
+- **Main classifier is a new 1D ResNet trained only on PTB-XL**, with out-of-fold
+  predictions for folds 1-8 (Phase 3 of the build plan). Reason: it is the only
+  classifier whose training data we can prove, by construction, excludes PTB-XL
+  and Chapman. **Superseded below (same date) by the Ribeiro-pretrained-model
+  decision.**
+
+- **Main classifier changed to the pretrained Ribeiro et al. 2020 model**
+  (`antonior92/automatic-ecg-diagnosis`, MIT licence), used as-is, not
+  retrained. Parth's decision, overriding the ResNet-from-scratch plan above.
+  Reason: its training data (2,322,513 Brazilian TNMG/CODE-study ECGs) is
+  CONFIRMED by the peer-reviewed paper itself to exclude PTB-XL and Chapman —
+  a stronger provenance guarantee than a from-scratch run would add, at zero
+  training cost. See `reports/04_ribeiro_model_verification.md`. Reproduced
+  its published Table 2 metrics on the authors' own 827-ECG CODE-test set
+  before using it further (within ~0.02-0.03 F1 on every class; see
+  `reports/05_ribeiro_reproduction.md`), per Parth's explicit gate. The
+  `ResNet1d` architecture already built (`src/neural/resnet1d.py`) is kept for
+  Phase 7's second, deliberately-weaker standard model trained on PTB-XL from
+  scratch, per the build plan — not deleted, just no longer the main pilot
+  classifier.
+
+- **Signal-scale resolved empirically, not from the docs.** The Ribeiro
+  model's README/Zenodo pages contradict themselves ("scale 1e-4V" vs
+  "multiply V by 1000"). Tested both interpretations against the 827-ECG
+  CODE-test set: feeding `ecg_tracings.hdf5` unchanged (×1) reproduces
+  published Table 2; multiplying by 1000 collapses the model (near-zero
+  specificity on every class). Verdict: the HDF5 file is already in the
+  model's expected scale for the CODE-test file itself — feed it unscaled.
+
+- **PTB-XL's own conversion factor is ×2.05 from mV, not ×1 and not ×10.**
+  The docs' literal "1e-4V" claim (factor 10 from mV) is wrong, not only
+  internally inconsistent: tested on all 17,418 folds-1-8 records, factor
+  10 visibly degrades AUROC on every class (mean 0.957 vs 0.985), especially
+  LBBB and SB. The ×2.05 factor was first derived from matching median
+  per-lead peak-to-peak amplitude between PTB-XL (confirmed mV) and the
+  CODE-test HDF5 (253 fully-unpadded records), then independently confirmed
+  as the best-AUROC choice among 1.0, 2.05, 10.0 on real PTB-XL labels
+  (1dAVb/RBBB/LBBB/SB/AF/ST vs 1AVB/CRBBB/CLBBB/SBRAD/AFIB/STACH). See
+  `reports/06_unit_padding_and_scale.md`.
+
+- **Padding rule for PTB-XL: 48 zero samples at the start, 48 at the end**
+  (4000 resampled samples to 4096). Confirmed from the CODE-test HDF5 data
+  itself (826 of 827 records pad symmetrically; the 4000-sample bucket is
+  exactly 48/48), not only from the README's prose description.
+
+- **Lead order correction:** the model's lead order is
+  DI,DII,DIII,AVL,AVF,AVR,V1-V6, re-read directly from both READMEs.
+  `reports/05_ribeiro_reproduction.md` briefly recorded this wrong
+  (AVR,AVL,AVF swapped) before any PTB-XL conversion code was written;
+  caught and fixed same-day, logged here for the record.
+
+- **F1 gap vs published Table 2 explained, not hand-waved.** Compared our
+  CODE-test predictions to the authors' own dnn.csv row by row
+  (scripts/08_gap_check.py): agreement is 824-827 of 827 per class (over
+  99.6%, exact for LBBB). For RBBB/LBBB our probabilities are perfectly
+  separable by a shared threshold with dnn.csv (functionally identical
+  model). For 1dAVb/SB/AF/ST, a small number of records (1-3 of 827 per
+  class) are not reproducible by any single threshold, meaning our
+  probabilities are not bit-identical to theirs there; because these
+  classes have the fewest true positives, a single flip visibly moves F1.
+  Root cause of those few differences: **unknown** (candidates: TF/Keras
+  version difference from 2020, or the float64 upcast h5py does on read vs
+  the docs' stated 32-bit float — neither confirmed). Reported as unknown
+  rather than guessed at, per Parth's instruction.
+
+- **LightV2 (old classifier) excluded from this project.** Reason: its training
+  data provenance could not be CONFIRMED by any artifact (see Step 1 verification)
+  — only asserted in code comments and docs. Parth's rule: documented claims alone
+  do not pass. It will never be tested on Chapman either way (that corpus is
+  reserved for the new ResNet's external test).
+
+- **Three checked assets reused as-is, unedited:** the 35-node ontology
+  (`ECGenius-Ontology-CDSS/ontology/labels.csv`), the 79 guideline chunks
+  (`ECGenius-Ontology-CDSS/ecgenius_v2/rag/index/meta.json` and the markdown they
+  come from), and the wave (P/QRS/T) model
+  (`ecgenius-specialist-experts/ecgenius-wp5`). Copies live in `kb/`.
+
+- **`ontology/rules.csv` and `rules_v2.csv` are reference only, not validated.**
+  No cardiologist has reviewed them. They may inform what cut-offs to compare
+  learned rules against in Phase 4, but no claim of clinical approval is made
+  anywhere in this project until Parth confirms a reviewer.
+
+- **Main measurement source is Uni-G, not 12SL.** Reason (build plan task 2.6,
+  decided on folds 1-8 only, before fold 9 was ever read): 12SL is missing
+  `PR_Int_Global` on 9.27% of folds-1-8 records (1,615/17,418) — almost
+  certainly rhythms where 12SL declines to report a PR interval (e.g. AFIB,
+  where PR is not clinically valid) — while Uni-G's worst column misses only
+  0.37% (`RR_Mean_Global`) and most columns miss 0.02% (4 records entirely
+  absent from Uni-G's output). See `results/02_measurement_source_missingness.json`.
+  12SL and ECGDeli are kept for the later robustness check (build plan task
+  7.3), not discarded.
+
+- Headroom check shows real signal but a flat measurement cutoff would do
+  more harm than good on its own. On folds 1-8, at each class's own
+  best-F1 model threshold: for 1AVB, 102/234 missed cases have PR>=200ms,
+  but so do 1,181/16,395 correct negatives (about 11.6 false alarms per
+  recovered case). CRBBB: 12 recoverable vs 1,335 new FPs (about 111:1).
+  CLBBB: 40/44 missed cases cross QRS>=120ms (91%, the strongest signal of
+  the three) but still 1,410 correct negatives also cross it (about 35:1).
+  Reported plainly per the project's "report bad results too" rule. This is
+  the concrete argument for Phase 4 needing a real combiner, not a flat
+  cutoff rule layered on top of the model. See
+  reports/07_ptbxl_folds1to9_results.md.
+
+- PTB-XL folds 1-9 run complete, fold 9 saved unscored. The Ribeiro model
+  (unretrained) ran on all 19,601 folds-1-9 records with 0 errors. AUROC
+  0.964/0.996/0.998 for 1dAVb/RBBB/LBBB on folds 1-8 (AUPRC/F1 lower, as
+  expected at 2.5-3.6% prevalence: 0.533/0.562, 0.811/0.819, 0.924/0.874).
+  Fold 9's 2,183 predictions are saved in
+  results/10_ribeiro_predictions_folds1to9.csv but not scored anywhere -
+  reserved for the Phase 5 pilot. Fold 10 never requested.
+
+- Lead order re-proven directly from the signals (Einthoven/Goldberger
+  identities), not from any README text, since the authors' own pages
+  describe the order inconsistently in different places. Confirmed on both
+  the HDF5 and converted PTB-XL: channel 3=AVL, 4=AVF, 5=AVR - the existing
+  code was already correct, nothing changed. See reports/08_rerun_checks.md.
+
+- The 2.05 scale factor is an empirically fitted multiplier, not a claimed
+  physical unit - reframed this way after a finer sweep (1.0/1.5/2.05/3.0/
+  5.0) showed 1.5 scores marginally higher on both mean AUROC and mean
+  AUPRC. Kept at 2.05 anyway, since it was derived independently via
+  amplitude-matching before any PTB-XL label was consulted; switching to
+  whichever factor scores highest against the same labels being evaluated
+  would be tuning to win. The gap between 1.5 and 2.05 is small compared to
+  how both beat the extremes (1.0, 3.0, 5.0), so no conclusion changes.
+
+- G1 (neural score + PR/QRS/HR) genuinely helps for 1AVB and CRBBB in a
+  patient-safe leave-one-fold-out comparison against the neural score
+  alone: fixed clearly outnumbers broken with non-overlapping 95% bootstrap
+  CIs (1AVB: 129 [107,151] fixed vs 60 [45,77] broken; CRBBB: 35 [24,47] vs
+  11 [5,18] broken). For CLBBB the same comparison is weaker and not
+  distinguishable from noise (CIs overlap). **This paragraph's original G2/H
+  conclusion (below) was WRONG due to two bugs - see the corrected entry
+  further down, same date.** ~~Adding V1/V6 wave-shape amplitude features
+  (G2) added exactly zero value beyond G1 in all three diagnoses - reported
+  as a plain negative result. Gradient boosting on the same inputs (H)
+  underperformed plain logistic regression everywhere, and was net HARMFUL
+  (broken > fixed) for both 1AVB and CRBBB - a more complex combiner is not
+  automatically better here.~~ See reports/08_rerun_checks.md (original,
+  now partly superseded) and reports/09_part_a_checks.md (correction).
+
+- 1AVB's PR>200ms clinical cutoff disagrees heavily with PTB-XL's own SCP
+  label: 75.2% of records with measured PR>200ms are NOT labeled 1AVB, and
+  28.9% of labeled-1AVB records have PR<=200ms. Not a missingness issue (0
+  missing). Root cause not fully determined, but AFIB explains 31.0% of the
+  discrepant records (see below) - the remaining 69% is still open.
+
+- **G2 bug found and fixed, H properly tuned - both changed the earlier
+  conclusion.** `core_measurements()` only returns the 7 `*_Global` columns,
+  so G2's V1/V6 features were silently all-NaN/constant, making G2 identical
+  to G1; fixed by loading the full Uni-G file instead. H (gradient boosting)
+  was previously run with one fixed, untuned config; now tuned by a small
+  grid search strictly inside each outer fold's training part. Corrected
+  result: G2 (V1/V6 wave-shape) now shows a real, significant gain for LBBB
+  specifically (NET 27 [11,44], where G1 alone was not distinguishable from
+  noise, NET 7 [-6,21]) - matching the clinical intuition that LBBB is a
+  morphology diagnosis, not just a duration one. Tuned H is now competitive
+  with or better than G1/G2 on every diagnosis, the opposite of the earlier
+  (buggy) finding that it was harmful. See reports/09_part_a_checks.md.
+
+- ECGDeli's PR_Int_Global barely agrees with 12SL or Uni-G (MAE over
+  100ms, agreement on the clinical ">200ms" call around 10%, worse than
+  chance), while 12SL and Uni-G agree closely (9ms MAE, 96% agreement).
+  This independently supports the earlier choice of Uni-G as the main
+  measurement source via a different line of evidence (cross-source
+  consistency, not missingness) and flags ECGDeli's PR column as a likely
+  definitional or measurement problem, not previously known - not
+  investigated further since ECGDeli was already secondary. Of the 1,364
+  records with PR>200ms but no 1AVB label, 423 (31.0%) are AFIB (no true P
+  wave, so an automated "PR interval" there isn't measuring AV conduction)
+  - a real but partial explanation of the label/measurement disagreement.
+
+- **2026-12-26: Gate committed (`configs/gate.yaml`) before any learned
+  rule is scored.** Fold 9 is now locked in code (`src/data/folds.py`,
+  `Fold9LockedError`), same mechanism as fold 10, because fold 9 alone has
+  too few positive cases per diagnosis (80 1AVB, 55 CRBBB, 54 CLBBB out of
+  about 2,183 records) to trust as a one-shot pilot test by itself. Folds 9
+  and 10 together become the frozen final test, scored once, each fold
+  also reported separately. Go/no-go for Phase 4's learned rules uses
+  cross-validation on folds 1-8 only, with the pass mark: NET interval
+  above zero, at least 2 fixed per 1 broken, and macro F1 beating 95 of 100
+  shuffled runs. Recorded explicitly: G1/G2/H's results on folds 1-8 were
+  already known before this gate was written - the gate governs the
+  learned-rules comparison (C) only, and is never to be presented as if it
+  were set blind.
+
+- **2026-12-26: Phase 4 out-of-fold scheme kept as leave-one-fold-out, not
+  the PDF's literal 4 fold-pairs.** The build plan's Phase 3.2 wording (hold
+  out {1,2}/{3,4}/{5,6}/{7,8} in turn) was written for retraining a neural
+  network per fold-pair. This project never retrains a neural network - the
+  Ribeiro model is fixed and pretrained, never trained on PTB-XL - so that
+  rationale doesn't apply. What's actually learned out-of-fold in Phase 4
+  (the small trees, the 2-feature combiner) reuses the same 8-individual-
+  fold leave-one-out scheme as G1/G2/H (`reports/09`), for a fair comparison
+  against those already-reported numbers rather than introducing a second,
+  coarser CV grouping partway through.
+
+- **2026-12-26: Phase 4 gate result is PARTIAL, not GO.** Small decision
+  trees (depth 1 for 1AVB, depth <=3 for CRBBB/CLBBB) learned out-of-fold on
+  folds 1-8, turned into add-one-smoothed leaf evidence (missing measurement
+  -> 0), combined with the neural score via a 2-feature logistic regression
+  (system C, per the build plan's exact formula). Applying the pre-committed
+  gate (`configs/gate.yaml`) to C: **CRBBB passes** all three criteria (NET
+  [5,36], ratio 2.17). **1AVB fails** both the NET-above-zero and the ratio
+  criterion (NET [-34, 0.02], ratio 0.68). **CLBBB's NET is positive** ([2,
+  36]) **but its ratio (1.80) falls short of the required 2.0.** The macro-F1-
+  beats-shuffled criterion passes (100/100). Per the build plan's own
+  decision table, meeting the pass mark for one of three diagnoses is the
+  PARTIAL outcome ("the paper becomes 'where measured evidence helps.' Parth
+  decides"), not GO or STOP. Reported without softening in
+  `reports/10_phase4_rules.md`.
+
+- **2026-12-26: G (plain logistic regression on the neural score plus raw
+  measurements, already built for `reports/09`) beats C on every one of the
+  three diagnoses** (NET 76 vs 21 for 1AVB, 41 vs 21 for CRBBB, 27 vs 20 for
+  CLBBB), and matches or beats H in most cases too. The build plan says
+  outright: "If G or H matches or beats C: the rules add explanation, not
+  extra accuracy. The paper must say so." Recording that this is exactly
+  what happened here, plainly, per that instruction - not treated as a
+  reason to adjust C's design to try to win, which would violate "do not
+  tune to win."
+
+- The two "knowledge graphs" in the old repo are kept separate, not merged.
+  `ontology/labels.csv` (35 nodes: 1 root + 5 categories + 22 diagnoses + 7
+  patterns) is canonical for *labels*. `ecgenius_v2/knowledge_base/relationships/`
+  (`nodes.yaml`/`edges.yaml`, Disease/Finding/Symptom/... types) is the source for
+  *relationships* (SUGGESTS/DIFFERENTIATES_FROM/etc). Both copied into `kb/` as
+  separate files.

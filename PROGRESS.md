@@ -1,0 +1,104 @@
+# Progress checklist
+
+Ticked as work is completed. See the build-plan PDF for full task text; this
+tracks the version actually being followed (overridden in places by Parth's
+explicit instructions — see `PAPER_NOTES.md`).
+
+## Phase 0 — Look before building
+- [x] 0.1 Inventory of code, models, KB files, saved predictions (delivered in chat)
+- [x] 0.2 7 ECG pattern nodes, node/edge types, 35-node count confirmed
+- [x] 0.3 "palpitations" node location found (second graph, not the 35-node ontology)
+- [x] 0.4 Classifier training-data check — see Step 1 below
+- [x] 0.5 New repository created (this one), `.gitignore`, `CLAUDE.md`, `PROGRESS.md`
+
+## Step 1 — Verify LightV2 (read-only)
+- [x] Starting/"ft" weights traced as far as git history allows
+- [x] Combined-dataset (CinC2020/21) exposure checked
+- [x] Exact class names for 1AVB / LBBB-equivalent / RBBB confirmed
+- [x] Complete-vs-incomplete RBBB separation checked
+- [x] `ptbxl_mapping.py` SUPERSEDED reason confirmed from its own docstring
+- [x] Original Chapman split recovery attempted
+- [x] Verdict: **DOCUMENTED ONLY, not CONFIRMED** → LightV2 excluded (Parth's rule)
+- See `reports/00_lightv2_verification.md`
+
+## Phase 2 — Prepare the data
+- [x] 2.1 Download PTB-XL 1.0.3 + PTB-XL+ 1.0.1 (size/space reported; PTB-XL+ extraction
+      corrupted by a race I caused, redone and verified by checksum)
+- [x] 2.2 Real column names for PR/QRS/QT/QTc/RR confirmed from `feature_description.csv`
+      and the actual CSV headers (12SL and Uni-G both use canonical "Global" names)
+- [x] 2.3 Join on ECG id, check duplicates/lost rows — 0 duplicates in any source;
+      Uni-G missing 4/21,799 records entirely, 12SL/ECGDeli have all rows
+- [x] 2.4 Positive label definition (scp_codes present; likelihood ≥50 side check) —
+      found rhythm codes (AFIB, SBRAD) are recorded at likelihood 0 almost always
+- [x] 2.5 Counts per diagnosis, folds 1-9 (`results/02_label_counts_folds1to9.json`)
+- [x] 2.6 Chose Uni-G as main measurement source (12SL missing PR on 9.27% of
+      folds 1-8; Uni-G's worst column misses 0.37%) — `results/02_measurement_source_missingness.json`
+- [x] 2.7 Automated tests: no patient in two folds (0/18,869), fold 10 locked,
+      banned-column guard — 7/7 tests passing
+- [x] Lead name/order/units/sampling-rate confirmed from a sample wfdb header
+      (500 Hz, 12 leads, mV, standard order) — matched by name, not position
+- [x] Wave model run on folds 1-8, compared with Uni-G (overall + per diagnosis) —
+      resumed after an interrupted first run, completed; see `reports/03_wave_model_vs_ptbxlplus.md`
+
+## Step 3 — Record paper problems
+- [x] `reports/01_paper_problems.md` written
+
+## Decision: main classifier changed to pretrained Ribeiro et al. 2020 model
+(overrides the ResNet-from-scratch plan below — see `PAPER_NOTES.md`)
+- [x] Training-data exclusion of PTB-XL/Chapman CONFIRMED from the paper itself
+- [x] Exact version/checksum recorded for model + CODE-test set (both MD5-verified)
+- [x] Reproduced published Table 2 on the 827-ECG CODE-test set (within ~0.02-0.03
+      F1 per class) — `reports/05_ribeiro_reproduction.md`
+- [x] Signal-scale ambiguity resolved empirically: feed HDF5/PTB-XL signal
+      unscaled (x1), not x1000 - x1000 collapses the model
+- [x] Convert PTB-XL to model input format (resample 400Hz, pad 48/48, lead
+      order by name, scale x2.05) - src/neural/ribeiro_convert.py, 12 tests
+      passing, 5-ECG visual check - results/06_conversion_check_plot.png
+- [x] Run model on PTB-XL folds 1-9 (no retraining), fold 10 locked - 19,601
+      records, 0 errors - results/10_ribeiro_predictions_folds1to9.csv
+- [x] Best-F1 cut-offs set on folds 1-8 only (1dAVb/RBBB/LBBB) -
+      results/11_fold1to8_metrics.json
+- [x] RBBB vs PTB-XL CRBBB/IRBBB mapping reported - RBBB output tracks
+      complete block specifically (95% CRBBB vs 14% IRBBB flagged)
+- [x] Headroom check (PR>=200/QRS>=120 vs model misses and correct negatives)
+      - reports/07_ptbxl_folds1to9_results.md, results/12_headroom_check.json
+
+## Re-checks before rules (Parth's follow-up, folds 1-8 only)
+- [x] Lead order proven from signals (Einthoven/Goldberger identities) - confirmed correct
+- [x] Scale reframed as empirical factor, swept at 1.0/1.5/2.05/3.0/5.0 - kept 2.05
+- [x] Error counts (TP/FN/FP/TN) per diagnosis, FP vs measurement cutoff
+- [x] Combiner comparison A0/G1/G2/H, patient-safe CV, bootstrap CIs, fixed/broken vs A0
+- [x] Label check: 1AVB vs PR over 200ms disagreement (75.2% / 28.9%)
+- See reports/08_rerun_checks.md
+
+## Phase 3 - Neural baseline (superseded by the Ribeiro-model decision above;
+ResNet1d kept in `src/neural/` for Phase 7's second model, not deleted)
+- [ ] Not applicable for the pilot classifier anymore
+
+## Test-plan change before any rule result was seen (Parth's instruction, 2026-12-26)
+- [x] Go/no-go changed from the fold-9 pilot to cross-validation on folds 1-8
+- [x] Pass mark committed: net interval above zero, fixed:broken >= 2.0,
+      macro F1 beats 95/100 shuffled runs - `configs/gate.yaml`
+- [x] Fold 9 locked in code same as fold 10 (`Fold9LockedError`,
+      `src/data/folds.py`) - final test is folds 9+10 together, scored once,
+      each fold also reported separately
+- [x] Reason + "G1 already known" disclosure recorded in `PAPER_NOTES.md`
+
+## Phase 4 - Build the rules (folds 1-8 only, fold 9/10 untouched)
+- [x] Small decision tree per diagnosis, out-of-fold, depth 1 (1AVB) / <=3
+      (CRBBB, CLBBB), min 20 records/leaf - `scripts/19_phase4_rules.py`
+- [x] Leaf evidence = add-one-smoothed log-odds; missing measurement -> 0
+- [x] Learned cut-offs matched to 79 guideline chunks, compared, not adjusted
+- [x] Eight systems (A0/B/C/D/E/F/G/H) compared, all three diagnoses, CLBBB
+      kept in every table - `reports/10_phase4_rules.md`
+- [x] `rules/rules.md` written in plain English for a cardiologist
+- [x] Gate applied to C (main system) on folds 1-8 CV - **PARTIAL**: only
+      CRBBB passes all three criteria; 1AVB and CLBBB fail the fixed:broken
+      ratio (1AVB also fails the NET-above-zero criterion). Macro F1 beats
+      100/100 shuffled runs. G (plain LR on raw measurements) beats C on
+      every diagnosis - reported plainly per the PDF's own instruction.
+- See `reports/10_phase4_rules.md`, `results/19_phase4_rules.json`
+
+## Later phases
+- [ ] Phase 5 (was the fold-9 pilot; now folded into the gate above), STOP
+      gate decision (PARTIAL - awaiting Parth), Phase 6+ — not started
