@@ -99,6 +99,23 @@ ResNet1d kept in `src/neural/` for Phase 7's second model, not deleted)
       every diagnosis - reported plainly per the PDF's own instruction.
 - See `reports/10_phase4_rules.md`, `results/19_phase4_rules.json`
 
+## Redesign - system E, ontology-guided graded evidence (folds 1-8 only)
+(Parth's one approved redesign after C failed and G won; `configs/gate_v2.yaml`
+committed before running, per PAPER_NOTES.md)
+- [x] Design pre-registered before running: measurement sets taken verbatim
+      from `kb/ontology/labels.csv`, reference = median of disease-negative
+      folds-1-8 records, missing measurement forced to exactly zero evidence
+- [x] E vs A0, E vs G, E vs E-wrong, E-shuffled (100 repeats), C kept in
+      every table - `scripts/20_system_e.py`
+- [x] Gate v2 result: E vs A0 improves on C (2/3 diagnoses pass instead of
+      1) but still fails overall (1AVB fails outright; pooled ratio 1.72 <
+      2.0). E vs G fails everywhere the pre-committed 0.01 slack is checked
+      (E loses to G on AUPRC for all three diagnoses). `overall_pass_vs_A0
+      = False`, `overall_pass_vs_G = False`.
+- [x] Per the pre-commitment: no third design follows. See
+      `reports/11_system_e.md`, `results/20_system_e.json`.
+
 ## Later phases
-- [ ] Phase 5 (was the fold-9 pilot; now folded into the gate above), STOP
-      gate decision (PARTIAL - awaiting Parth), Phase 6+ — not started
+- [ ] Phase 5 (was the fold-9 pilot; now folded into the gates above), STOP
+      gate decision (neither C nor E clears the bar vs G - awaiting Parth),
+      Phase 6+ — not started

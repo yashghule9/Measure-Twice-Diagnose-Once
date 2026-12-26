@@ -1,0 +1,136 @@
+=== 1AVB: E features = ['logit_neural', 'PR_Int_Global_deviation', 'PR_Int_Global_missing'] ===
+  logit_neural             raw-unit coefficient (log-odds per unit): +0.67528
+  PR_Int_Global_deviation  raw-unit coefficient (log-odds per unit): +0.00119
+  PR_Int_Global_missing    raw-unit coefficient (log-odds per unit): -5.02309
+  reference values: {'PR_Int_Global': 158.0}
+=== CRBBB: E features = ['logit_neural', 'QRS_Dur_Global_deviation', 'R_Amp_V1_deviation', 'S_Amp_V1_deviation', 'Rp_Amp_V1_deviation', 'S_Amp_V6_deviation', 'QRS_Dur_Global_missing', 'R_Amp_V1_missing', 'S_Amp_V1_missing', 'Rp_Amp_V1_missing', 'S_Amp_V6_missing'] ===
+  logit_neural             raw-unit coefficient (log-odds per unit): +1.00242
+  QRS_Dur_Global_deviation raw-unit coefficient (log-odds per unit): +0.02517
+  R_Amp_V1_deviation       raw-unit coefficient (log-odds per unit): +1.21472
+  S_Amp_V1_deviation       raw-unit coefficient (log-odds per unit): +1.82649
+  Rp_Amp_V1_deviation      raw-unit coefficient (log-odds per unit): +1.29145
+  S_Amp_V6_deviation       raw-unit coefficient (log-odds per unit): -0.74163
+  QRS_Dur_Global_missing   raw-unit coefficient (log-odds per unit): -10.94789
+  R_Amp_V1_missing         raw-unit coefficient (log-odds per unit): +0.53709
+  S_Amp_V1_missing         raw-unit coefficient (log-odds per unit): +0.53709
+  Rp_Amp_V1_missing        raw-unit coefficient (log-odds per unit): +0.53709
+  S_Amp_V6_missing         raw-unit coefficient (log-odds per unit): -10.63158
+  reference values: {'QRS_Dur_Global': 96.0, 'R_Amp_V1': 0.126, 'S_Amp_V1': -0.777, 'Rp_Amp_V1': 0.0, 'S_Amp_V6': 0.0}
+=== CLBBB: E features = ['logit_neural', 'QRS_Dur_Global_deviation', 'R_Amp_V1_deviation', 'R_Amp_V6_deviation', 'QRS_Dur_Global_missing', 'R_Amp_V1_missing', 'R_Amp_V6_missing'] ===
+  logit_neural             raw-unit coefficient (log-odds per unit): +1.34043
+  QRS_Dur_Global_deviation raw-unit coefficient (log-odds per unit): +0.04531
+  R_Amp_V1_deviation       raw-unit coefficient (log-odds per unit): -2.22758
+  R_Amp_V6_deviation       raw-unit coefficient (log-odds per unit): -0.16612
+  QRS_Dur_Global_missing   raw-unit coefficient (log-odds per unit): +6.15471
+  R_Amp_V1_missing         raw-unit coefficient (log-odds per unit): -2.86635
+  R_Amp_V6_missing         raw-unit coefficient (log-odds per unit): -1.78255
+  reference values: {'QRS_Dur_Global': 96.0, 'R_Amp_V1': 0.13, 'R_Amp_V6': 1.049}
+1AVB: E-shuffled done (100 repeats)
+CRBBB: E-shuffled done (100 repeats)
+CLBBB: E-shuffled done (100 repeats)
+1AVB A0: F1=0.5497 sens=0.6057 prec=0.5033 AUPRC=0.5266 NET=0 [0.0, 0.0]
+1AVB E: F1=0.5485 sens=0.6025 prec=0.5033 AUPRC=0.5282 NET=0 [-16.0, 14.0]
+1AVB G: F1=0.6061 sens=0.6735 prec=0.5510 AUPRC=0.5737 NET=74 [38.0, 109.0]
+1AVB E_wrong: F1=0.5675 sens=0.6498 prec=0.5037 AUPRC=0.5434 NET=1 [-22.0, 24.0]
+CRBBB A0: F1=0.8072 sens=0.9306 prec=0.7128 AUPRC=0.8052 NET=0 [0.0, 0.0]
+CRBBB E: F1=0.8314 sens=0.9074 prec=0.7671 AUPRC=0.8513 NET=33 [13.975000000000001, 53.02499999999998]
+CRBBB G: F1=0.8384 sens=0.9005 prec=0.7843 AUPRC=0.8589 NET=42 [20.0, 64.04999999999995]
+CRBBB E_wrong: F1=0.8282 sens=0.9259 prec=0.7491 AUPRC=0.8546 NET=26 [10.0, 42.0]
+CLBBB A0: F1=0.8595 sens=0.8645 prec=0.8545 AUPRC=0.9222 NET=0 [0.0, 0.0]
+CLBBB E: F1=0.8830 sens=0.8902 prec=0.8759 AUPRC=0.9332 NET=20 [5.0, 35.0]
+CLBBB G: F1=0.9006 sens=0.9206 prec=0.8814 AUPRC=0.9392 NET=34 [16.0, 53.0]
+CLBBB E_wrong: F1=0.8728 sens=0.8738 prec=0.8718 AUPRC=0.9214 NET=12 [3.0, 22.0]
+
+Wrote results/20_system_e.json
+{
+  "per_diagnosis": {
+    "1AVB": {
+      "net_interval_above_zero": false,
+      "net_95ci": [
+        -16.0,
+        14.0
+      ],
+      "fixed_total": 30,
+      "broken_total": 30,
+      "ratio": 1.0,
+      "ratio_ok": false,
+      "auprc_diff_vs_G": {
+        "point": -0.04552584921915437,
+        "ci95": [
+          -0.07482526079196034,
+          -0.016829983425921496
+        ]
+      },
+      "auprc_diff_vs_G_ok": false
+    },
+    "CRBBB": {
+      "net_interval_above_zero": true,
+      "net_95ci": [
+        13.975000000000001,
+        53.02499999999998
+      ],
+      "fixed_total": 61,
+      "broken_total": 28,
+      "ratio": 2.1785714285714284,
+      "ratio_ok": true,
+      "auprc_diff_vs_G": {
+        "point": -0.007589074193065315,
+        "ci95": [
+          -0.01863401203503476,
+          0.001957585163835988
+        ]
+      },
+      "auprc_diff_vs_G_ok": false
+    },
+    "CLBBB": {
+      "net_interval_above_zero": true,
+      "net_95ci": [
+        5.0,
+        35.0
+      ],
+      "fixed_total": 36,
+      "broken_total": 16,
+      "ratio": 2.25,
+      "ratio_ok": true,
+      "auprc_diff_vs_G": {
+        "point": -0.0059941592841684654,
+        "ci95": [
+          -0.01881226097258002,
+          0.0066827185133905
+        ]
+      },
+      "auprc_diff_vs_G_ok": false
+    }
+  },
+  "pooled": {
+    "net_95ci": [
+      23.0,
+      81.0
+    ],
+    "net_above_zero": true,
+    "fixed_total": 127,
+    "broken_total": 74,
+    "ratio": 1.7162162162162162,
+    "ratio_ok": false,
+    "macro_f1_E": 0.7542707161020425,
+    "shuffle_runs_beaten": 100,
+    "macro_f1_pass": true,
+    "auprc_diff_vs_G": {
+      "point": -0.019875473355424663,
+      "ci95": [
+        -0.03133945057026462,
+        -0.008655938707190674
+      ]
+    },
+    "auprc_diff_vs_G_ok": false,
+    "auprc_diff_vs_Ewrong": {
+      "point": -0.0021615498335976905,
+      "ci95": [
+        -0.01186787242783451,
+        0.007070760611850198
+      ]
+    }
+  },
+  "overall_pass_vs_A0": false,
+  "overall_pass_vs_G": false
+}

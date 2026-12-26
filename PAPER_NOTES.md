@@ -260,6 +260,26 @@ Append-only log. Each entry: date, decision, reason.
   E-wrong is reported with its interval, no threshold set. Folds 9 and 10
   remain locked throughout - this redesign only touches folds 1-8.
 
+- **2026-12-26: System E result - neither pass mark cleared, as committed in
+  `configs/gate_v2.yaml`.** E vs A0: CRBBB and CLBBB both now pass
+  (net-above-zero and ratio≥2 - an improvement over C, which only passed for
+  CRBBB), but 1AVB still fails outright (ratio 1.00) and the pooled ratio
+  (1.72) falls short of 2.0, so "every diagnosis and pooled" is not met. E
+  vs G: E loses on AUPRC for all three diagnoses once the bootstrap interval
+  is checked against the pre-committed 0.01 slack, not just the point
+  estimate (1AVB clearly, −0.046; CRBBB and CLBBB narrowly, lower CI bound
+  just past −0.01 in both cases). E vs E-wrong: only for CLBBB is the
+  correct ontology link significantly better than a deliberately wrong one
+  (interval fully above zero); for 1AVB and CRBBB the interval crosses zero.
+  Per the pre-commitment, **no third design follows this one.** Full numbers
+  and the raw fixed/broken sign-check Parth asked for: `reports/11_system_e.md`.
+  Honest bottom line carried forward: across C (trees) and E (ontology-
+  filtered linear model), neither beats G (a plain logistic regression on
+  all raw measurements, no ontology filter) on accuracy in this pilot - the
+  case for either design, if there is one, remains explanatory
+  (`rules/rules.md`, E's per-measurement log-odds-vs-reference numbers), not
+  accuracy.
+
 - The two "knowledge graphs" in the old repo are kept separate, not merged.
   `ontology/labels.csv` (35 nodes: 1 root + 5 categories + 22 diagnoses + 7
   patterns) is canonical for *labels*. `ecgenius_v2/knowledge_base/relationships/`
