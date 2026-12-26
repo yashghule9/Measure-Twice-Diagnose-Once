@@ -233,6 +233,33 @@ Append-only log. Each entry: date, decision, reason.
   reason to adjust C's design to try to win, which would violate "do not
   tune to win."
 
+- **2026-12-26: PARTIAL accepted by Parth. One redesign approved, committed
+  before running (`configs/gate_v2.yaml`), and no second redesign will
+  follow it if this also fails.** Chosen specifically *after* seeing C fail
+  the gate and G beat C on every diagnosis - recorded here so this is never
+  later presented as if it were chosen blind. New system E,
+  "ontology-guided graded evidence": logistic regression on the neural score
+  plus only the continuous measurements `kb/ontology/labels.csv` actually
+  links to that diagnosis in its own description text (1AVB: PR interval
+  only; CRBBB: QRS duration + V1 R/S/R' amplitude + V6 S amplitude; CLBBB:
+  QRS duration + V1 R amplitude + V6 R amplitude) - not re-derived from
+  whatever scored best in Phase 4. Each measurement's contribution is
+  reported in log-odds against a fixed reference value (the median of that
+  measurement among non-missing, disease-negative folds-1-8 records,
+  computed once). A missing measurement's own term is forced to exactly
+  zero (multiplied by (1-missing_flag), not merely given a small learned
+  coefficient); a separate missing-flag term is still in the model and
+  reported separately, since the fact of missingness can itself carry
+  information distinct from the measurement's value. Compared against A0,
+  C (kept in every table), G (all measurements, no ontology filter),
+  E-wrong (rotated to a different diagnosis's linked measurements), and
+  E-shuffled (100 label-shuffled refits). Pass marks (per diagnosis and
+  pooled, full detail in `configs/gate_v2.yaml`): E vs A0 uses the same
+  three criteria as the original gate; E vs G requires AUPRC not worse by
+  more than 0.01 (lower bound of the difference's 95% interval); E vs
+  E-wrong is reported with its interval, no threshold set. Folds 9 and 10
+  remain locked throughout - this redesign only touches folds 1-8.
+
 - The two "knowledge graphs" in the old repo are kept separate, not merged.
   `ontology/labels.csv` (35 nodes: 1 root + 5 categories + 22 diagnoses + 7
   patterns) is canonical for *labels*. `ecgenius_v2/knowledge_base/relationships/`

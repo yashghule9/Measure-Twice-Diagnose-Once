@@ -1,0 +1,95 @@
+date_committed: "2026-12-26"
+reason: >
+  configs/gate.yaml's system C (small decision tree -> single evidence scalar
+  -> 2-feature combiner) failed the gate overall (PARTIAL: only CRBBB passed
+  all three criteria; 1AVB failed outright, ratio 0.68; CLBBB's NET was
+  positive but its ratio, 1.80, fell short of 2.0). G (plain logistic
+  regression on the neural score plus the raw measurements, no tree, no
+  single-evidence bottleneck) beat C on every diagnosis
+  (reports/10_phase4_rules.md). Parth approved ONE redesign in response:
+  system E, "ontology-guided graded evidence" - logistic regression on the
+  neural score plus only the continuous measurements the ontology links to
+  that diagnosis, each shown as a log-odds contribution against a fixed
+  reference value. This file and the PAPER_NOTES.md entry beside it are
+  committed before system E is run. No third design will be tried: if E
+  also fails, the project reports PARTIAL (or STOP, per the original
+  decision table) with C, G and E all shown, not a fourth attempt.
+
+system_E_design:
+  description: >
+    Logistic regression on [logit(neural_score), one term per ontology-linked
+    measurement]. Each measurement's term is
+    coef_i * (raw_value_i - reference_i) * (1 - missing_flag_i)
+    - forced to exactly zero when that measurement is missing for the record,
+    not merely close to zero. A separate missing_flag_i term is also in the
+    model (the model may still learn that missingness itself carries
+    information - e.g. about device or recording conditions - but that is
+    reported separately from, and never substituted for, the measurement's
+    own evidence).
+  reference_value_definition: >
+    For each measurement, the median value among NEGATIVE-class (disease-
+    absent), non-missing records in folds 1-8 (the full training pool, fixed
+    once before any per-fold model fitting - not refit per outer fold, so the
+    same reference number is used everywhere a contribution is reported).
+  ontology_linked_measurements_per_diagnosis: >
+    Taken directly from kb/ontology/labels.csv's free-text description field
+    for each diagnosis (not re-derived from what scored well in Phase 4):
+      1AVB (Heart_Block_1st, "PR interval >200ms"): PR_Int_Global only.
+      CRBBB (RBBB, "QRS >120ms with RSR prime pattern in V1-V2 and wide S in
+        V6"): QRS_Dur_Global, R_Amp_V1, S_Amp_V1, Rp_Amp_V1, S_Amp_V6.
+      CLBBB (LBBB, "QRS >120ms with broad notched R in V5-V6 and negative
+        V1"): QRS_Dur_Global, R_Amp_V1, R_Amp_V6.
+    No other measurement from the 9-column candidate set used in Phase 4 is
+    given to E for a given diagnosis, even if it scored well there - this is
+    the whole point of "ontology-guided" (only what the KB actually links).
+  cross_validation: >
+    Same leave-one-fold-out (8 outer folds) scheme as A0/C/G/H, with the
+    identical nested inner-GroupKFold threshold selection used throughout
+    Phase 4 (never selects a threshold by looking at the exact sample it
+    will be judged against).
+
+comparison_arms:
+  - A0: neural score alone (unchanged from Phase 4)
+  - C:  Phase 4's failed tree-and-evidence system (kept in every table)
+  - E:  the new ontology-guided system described above
+  - G:  logistic regression on neural score + ALL raw measurements (unchanged
+        from Phase 4/reports/09 - no ontology filtering)
+  - E-wrong: same as E, but using a DIFFERENT diagnosis's ontology-linked
+        measurement set (rotation: 1AVB scored with CRBBB's set, CRBBB with
+        CLBBB's set, CLBBB with 1AVB's set) - deliberately wrong links
+  - E-shuffled: same as E, but the combiner's logistic regression is fit on
+        shuffled labels, repeated 100 times (same role as D in Phase 4: the
+        null distribution for the macro-F1 test, and reported in the table)
+
+pass_mark:
+  E_vs_A0:
+    - net_interval_above_zero: true          # per diagnosis AND pooled
+    - fixed_to_broken_ratio_at_least: 2.0     # per diagnosis AND pooled
+    - macro_f1_beats_shuffled_fraction: 0.95  # E vs E-shuffled, 100 runs
+  E_vs_G:
+    - auprc_not_worse_by_more_than: 0.01
+      definition: >
+        lower bound of the 95% bootstrap interval of (AUPRC_E - AUPRC_G)
+        must be >= -0.01, per diagnosis AND pooled (macro-averaged across
+        diagnoses using the same bootstrap draws).
+  E_vs_E_wrong:
+    - report_only: true
+      definition: >
+        (AUPRC_E - AUPRC_E_wrong) with its 95% bootstrap interval, per
+        diagnosis and pooled - no pass/fail threshold set for this one,
+        reported for the reader to judge whether the SPECIFIC ontology link
+        (not just having a second number) is doing the work.
+
+pooling_method: >
+  "Pooled" = summing each diagnosis's per-bootstrap-draw NET (and averaging
+  AUPRC-differences, matching the macro-F1 pooling already used for Phase
+  4's gate) using the SAME 1000 patient-level bootstrap draws across all
+  three diagnoses, then taking the 2.5/97.5 percentiles of the pooled array -
+  not three separate intervals compared by eye, and not a naive sum of three
+  independent point estimates' raw counts without a joint interval.
+
+final_test: >
+  Unchanged from configs/gate.yaml: folds 9 and 10 together, scored once,
+  after a GO decision and Parth's written go-ahead. This redesign changes
+  nothing about the fold 9/10 lock - both remain locked in code throughout
+  system E's development and evaluation.
