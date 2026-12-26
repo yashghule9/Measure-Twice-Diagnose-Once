@@ -115,7 +115,29 @@ committed before running, per PAPER_NOTES.md)
 - [x] Per the pre-commitment: no third design follows. See
       `reports/11_system_e.md`, `results/20_system_e.json`.
 
+## Result accepted - paper reframed, no third design (2026-12-27)
+Parth: PARTIAL (C) and system E's result both accepted. No third rule or
+ontology design will be tried. Paper is now a comparison of ways to add ECG
+measurements to a neural classifier; C and E stay in every table.
+- [x] One unified table, A0/C/E/G/H, folds 1-8, all diagnoses + pooled, same
+      joint bootstrap throughout (not three stitched-together intervals) -
+      `reports/12_unified_table.md`, `results/21_unified_table.json`. G wins
+      everywhere; even G does not clear a pooled 2-to-1 ratio (1.81); C's
+      pooled NET crosses zero once computed with a proper joint interval.
+- [x] G's exact inputs after the V1/V6 fix stated plainly (19 features:
+      logit(neural) + 9 raw measurements, each with its own missing flag)
+- [x] Wave-model-vs-Uni-G report finished by diagnosis - all 7 tracked
+      diagnoses (added SBRAD, LNGQT) - `reports/03_wave_model_vs_ptbxlplus.md`
+- [x] Second classifier (standard 1D ResNet) proposed, not trained - design,
+      settings, and GPU time (~3.5-4.5h, benchmarked on this machine's GPU)
+      - `reports/13_resnet_proposal.md`. Waiting for Parth's OK to train.
+- [x] `final_test_plan.md` drafted, not run - G vs A0 is the main comparison,
+      H/C/E secondary; folds 9+10 once, then Chapman frozen; success/failure
+      stated in advance.
+- [x] `PAPER_NOTES.md` updated with every design tried, including failures,
+      in one index table.
+
 ## Later phases
-- [ ] Phase 5 (was the fold-9 pilot; now folded into the gates above), STOP
-      gate decision (neither C nor E clears the bar vs G - awaiting Parth),
-      Phase 6+ — not started
+- [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
+      folds 9/10 still locked), second classifier training (proposed, not
+      started - awaiting Parth's OK), Phase 6+ — not started

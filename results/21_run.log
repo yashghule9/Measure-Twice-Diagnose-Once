@@ -1,0 +1,32 @@
+=== 1AVB ===
+  C done
+  E done
+  G done
+  H done
+  A0: F1=0.5497 sens=0.6057 prec=0.5033 AUPRC=0.5266 NET=0 [0.0, 0.0]
+  C: F1=0.5505 sens=0.6230 prec=0.4931 AUPRC=0.5303 NET=-16 [-34.0, 0.024999999999977263]
+  E: F1=0.5485 sens=0.6025 prec=0.5033 AUPRC=0.5282 NET=0 [-16.0, 14.0]
+  G: F1=0.6061 sens=0.6735 prec=0.5510 AUPRC=0.5737 NET=74 [38.0, 109.0]
+  H: F1=0.6077 sens=0.6719 prec=0.5547 AUPRC=0.5704 NET=79 [46.975, 112.0]
+=== CRBBB ===
+  C done
+  E done
+  G done
+  H done
+  A0: F1=0.8072 sens=0.9306 prec=0.7128 AUPRC=0.8052 NET=0 [0.0, 0.0]
+  C: F1=0.8271 sens=0.9468 prec=0.7343 AUPRC=0.8189 NET=21 [5.0, 36.0]
+  E: F1=0.8314 sens=0.9074 prec=0.7671 AUPRC=0.8513 NET=33 [13.975000000000001, 53.02499999999998]
+  G: F1=0.8384 sens=0.9005 prec=0.7843 AUPRC=0.8589 NET=42 [20.0, 64.04999999999995]
+  H: F1=0.8162 sens=0.8843 prec=0.7579 AUPRC=0.8798 NET=20 [-1.0, 39.0]
+=== CLBBB ===
+  C done
+  E done
+  G done
+  H done
+  A0: F1=0.8595 sens=0.8645 prec=0.8545 AUPRC=0.9222 NET=0 [0.0, 0.0]
+  C: F1=0.8846 sens=0.9042 prec=0.8658 AUPRC=0.9308 NET=20 [2.0, 36.02499999999998]
+  E: F1=0.8830 sens=0.8902 prec=0.8759 AUPRC=0.9332 NET=20 [5.0, 35.0]
+  G: F1=0.9006 sens=0.9206 prec=0.8814 AUPRC=0.9392 NET=34 [16.0, 53.0]
+  H: F1=0.8848 sens=0.8972 prec=0.8727 AUPRC=0.9387 NET=21 [4.975000000000001, 38.0]
+
+Wrote results/21_unified_table.json

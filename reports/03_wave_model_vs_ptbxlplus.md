@@ -35,6 +35,9 @@ every record, not just on average.
 
 ## Per diagnosis
 
+All seven diagnoses this project tracks (`ECG_Build_Plan_and_Checklist.pdf`'s
+pilot + Phase-7 + exploratory lists), not just the three pilot diagnoses:
+
 | Diagnosis | n | PR bias / MAE | QRS bias / MAE | QT bias / MAE | QTc bias / MAE | RR bias / MAE |
 |---|---|---|---|---|---|---|
 | NORM | 7,596 | +18.8 / 20.1 ms | +26.4 / 26.4 ms | +16.2 / 16.8 ms | +20.2 / 20.6 ms | -2.7 / 10.2 ms |
@@ -42,9 +45,29 @@ every record, not just on average.
 | CLBBB | 428 | -1.4 / 29.4 ms | +37.6 / 37.7 ms | +33.2 / 34.9 ms | +41.0 / 42.3 ms | -5.5 / 12.9 ms |
 | CRBBB | 432 | -0.04 / 29.3 ms | +27.1 / 28.3 ms | +22.3 / 25.3 ms | +36.5 / 39.2 ms | -19.4 / 26.7 ms |
 | AFIB | 1,211 | -32.6 / 57.4 ms | +29.3 / 29.5 ms | +20.0 / 25.3 ms | +35.7 / 40.7 ms | -30.4 / 44.0 ms |
+| SBRAD | 509 | +19.7 / 23.6 ms | +26.2 / 26.6 ms | +6.3 / 20.9 ms | +15.0 / 23.4 ms | -35.0 / 47.4 ms |
+| LNGQT | 94 | +9.0 / 25.3 ms | +24.4 / 24.4 ms | +11.3 / 28.2 ms | +15.9 / 31.9 ms | +0.4 / 5.5 ms |
 
 Failure rate is 0% for every diagnosis group except a handful of RR misses
 in CLBBB/CRBBB (0.23%) — not a meaningful difference.
+
+**SBRAD has the largest RR disagreement in the whole table (MAE 47.4 ms,
+worse than AFIB's 44.0 ms)**, which is at first glance surprising — AFIB's
+RR is irregular by definition, SBRAD's is not. The likely explanation is the
+opposite kind of ambiguity: sinus bradycardia's slow rate means a genuinely
+longer gap between beats, which gives two independent beat-detectors more
+raw time over which to disagree about exactly where an R wave sits, even
+though the rhythm itself is regular. Not investigated further here — flagged
+as a measurement-method risk for Phase 7's SBRAD rule design, same as
+CLBBB/CRBBB's QRS bias was flagged for Phase 4.
+
+**LNGQT (n=94, exploratory only per the build plan — too few cases for a
+pilot diagnosis) has the smallest RR disagreement of any group (MAE 5.5 ms)**
+and a QTc bias in the middle of the table's range — consistent with these
+being mostly regular, otherwise unremarkable rhythms where only the QT
+interval itself is prolonged, so there is less for the two pipelines to
+disagree about elsewhere. The small n means none of LNGQT's numbers here
+should be treated as precise.
 
 **AFIB's PR disagreement (MAE 57.4 ms, the worst number in this whole
 table) is expected, not a wave-model problem**: atrial fibrillation has no

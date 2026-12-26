@@ -267,6 +267,96 @@
           "median_ae_ms": 26.0
         }
       }
+    },
+    "SBRAD": {
+      "n_records": 509,
+      "measurements": {
+        "PR": {
+          "n_total": 509,
+          "n_both_present": 509,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 19.69,
+          "mae_ms": 23.61,
+          "median_ae_ms": 20.0
+        },
+        "QRS": {
+          "n_total": 509,
+          "n_both_present": 509,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 26.19,
+          "mae_ms": 26.55,
+          "median_ae_ms": 26.0
+        },
+        "QT": {
+          "n_total": 509,
+          "n_both_present": 509,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 6.28,
+          "mae_ms": 20.88,
+          "median_ae_ms": 15.0
+        },
+        "QTc_Bazett": {
+          "n_total": 509,
+          "n_both_present": 509,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 15.01,
+          "mae_ms": 23.45,
+          "median_ae_ms": 16.66
+        },
+        "RR": {
+          "n_total": 509,
+          "n_both_present": 509,
+          "failure_rate_pct": 0.0,
+          "bias_ms": -34.95,
+          "mae_ms": 47.43,
+          "median_ae_ms": 9.0
+        }
+      }
+    },
+    "LNGQT": {
+      "n_records": 94,
+      "measurements": {
+        "PR": {
+          "n_total": 94,
+          "n_both_present": 94,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 9.01,
+          "mae_ms": 25.33,
+          "median_ae_ms": 20.0
+        },
+        "QRS": {
+          "n_total": 94,
+          "n_both_present": 94,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 24.43,
+          "mae_ms": 24.43,
+          "median_ae_ms": 24.0
+        },
+        "QT": {
+          "n_total": 94,
+          "n_both_present": 94,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 11.33,
+          "mae_ms": 28.22,
+          "median_ae_ms": 22.0
+        },
+        "QTc_Bazett": {
+          "n_total": 94,
+          "n_both_present": 94,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 15.89,
+          "mae_ms": 31.93,
+          "median_ae_ms": 26.73
+        },
+        "RR": {
+          "n_total": 94,
+          "n_both_present": 94,
+          "failure_rate_pct": 0.0,
+          "bias_ms": 0.41,
+          "mae_ms": 5.5,
+          "median_ae_ms": 2.0
+        }
+      }
     }
   },
   "n_exceptions_during_prediction": 0

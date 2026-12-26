@@ -36,7 +36,7 @@ MEASUREMENT_PAIRS = [
     ("rr_ms", "RR_Mean_Global", "RR"),
 ]
 
-DIAGNOSES = ["NORM", "1AVB", "CLBBB", "CRBBB", "AFIB"]
+DIAGNOSES = ["NORM", "1AVB", "CLBBB", "CRBBB", "AFIB", "SBRAD", "LNGQT"]
 
 
 def compute_stats(pred: pd.Series, ref: pd.Series) -> dict:

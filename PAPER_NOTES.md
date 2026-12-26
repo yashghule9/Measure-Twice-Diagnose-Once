@@ -280,6 +280,75 @@ Append-only log. Each entry: date, decision, reason.
   (`rules/rules.md`, E's per-measurement log-odds-vs-reference numbers), not
   accuracy.
 
+## 2026-12-27
+
+- **PARTIAL (system C) accepted, system E's result also accepted, no third
+  rule/ontology design will be tried. The paper's framing changes:** it is
+  now a comparison of ways to add ECG measurements to a neural classifier,
+  not a single proposed method - Parth's decision, recorded verbatim because
+  it changes what the paper claims to contribute. C and E stay in every
+  results table as tested methods that did not beat G, not removed for
+  looking worse.
+
+- **Every design tried on folds 1-8, with its outcome, in one place** (the
+  numbered reports have the full numbers; this is the index):
+
+  | Design | What it is | Verdict |
+  |---|---|---|
+  | A0 | LR on the neural score alone | Baseline every comparison is measured against |
+  | B | Phase 4 tree's evidence alone, no neural | Fails badly - much worse than A0 everywhere (pooled NET −786, `reports/10`) |
+  | **C** | Small tree evidence + neural, 2-feature LR ("the rules") | **PARTIAL then downgraded**: passed the folds-1-8 gate for CRBBB only (`reports/10`); its pooled NET interval, computed correctly with a joint bootstrap, crosses zero (`reports/12`) - weaker than first reported |
+  | D | C refit on shuffled labels (null control) | Behaves like noise, as a null should (`reports/10`) |
+  | Phase-4 "E" (wrong-rule control, not to be confused with system E below) | C applied to a *different* diagnosis's rule | Near-A0/noise for CRBBB/CLBBB, consistent with C not just adding arbitrary noise (`reports/10`) |
+  | F | Neural + fixed published cut-off (no learning) | Small, inconsistent effect, close to neutral (`reports/10`) |
+  | **System E** (ontology-guided graded evidence - the one approved redesign) | LR on neural + only the measurements `kb/ontology/labels.csv` links to that diagnosis, each shown as log-odds vs a fixed reference | **Improved on C but still failed**: 2/3 diagnoses now pass vs A0 (CRBBB, CLBBB), 1AVB still fails, pooled ratio 1.72<2.0; loses to G on AUPRC for all three diagnoses at the pre-committed 0.01 slack (`reports/11`) |
+  | E-wrong | System E with a rotated (wrong) ontology link | Only for CLBBB is E significantly better than this; not for 1AVB/CRBBB (`reports/11`) |
+  | E-shuffled (100 repeats) | System E refit on shuffled labels | Beats null 100/100 - the direction is real even where the magnitude isn't enough (`reports/11`) |
+  | **G** | LR on neural + all 9 raw measurements (PR/QRS/HR/V1/V6 shape), no ontology/tree filter | **Best design tried** - highest or tied-highest F1/AUPRC/NET on every diagnosis and pooled (`reports/12`); not beaten by anything else tested |
+  | H | Gradient boosting, same inputs as G, tuned inside each training fold | Competitive with G - best raw AUPRC on CRBBB/CLBBB, but its own NET interval is shakier (crosses zero for CRBBB, `reports/12`) |
+
+  **Even G, the winner, does not clear a pooled 2-to-1 fixed:broken ratio**
+  (1.81) - its NET interval is clearly positive everywhere, but "clearly
+  helps on net" and "helps at least 2-to-1" are different bars, and no
+  design tested clears both, pooled, at once. 1AVB is the hardest diagnosis
+  for every design without exception.
+
+- **Wave-model-vs-Uni-G report finished by diagnosis** - all seven tracked
+  diagnoses now reported (added SBRAD, LNGQT to the existing NORM/1AVB/
+  CLBBB/CRBBB/AFIB rows), not just the three pilot diagnoses
+  (`reports/03_wave_model_vs_ptbxlplus.md`). SBRAD shows the single largest
+  RR disagreement in the table (47.4ms MAE, larger than AFIB's), a genuine
+  and only partly-understood finding, not investigated further - flagged as
+  a risk for Phase 7's SBRAD rule design the same way CLBBB/CRBBB's QRS
+  bias was flagged for Phase 4.
+
+- **Second classifier proposed, not trained** - a standard 1D ResNet
+  (`src/neural/resnet1d.py`, already built, unchanged) on raw PTB-XL signal,
+  3 output heads (1AVB/CRBBB/CLBBB only, to stay directly comparable to the
+  Ribeiro-model results), standard AdamW/ReduceLROnPlateau/pos_weight
+  settings, batch size 64 (confirmed to fit this machine's 6GB GPU with
+  room to spare - benchmarked directly, not estimated). **Design decision:**
+  uses the build plan's original 4-fold-pair out-of-fold scheme (hold out
+  {1,2}/{3,4}/{5,6}/{7,8} in turn), not Phase 4's 8-fold leave-one-out -
+  because this is the one place in the project where a neural network is
+  actually retrained per split, which is exactly what that scheme was
+  written for. Expected GPU time ~3.5-4.5 hours on this machine, measured
+  from a real benchmark run, not a spec-sheet guess. **Waiting for Parth's
+  OK before training anything** (`reports/13_resnet_proposal.md`).
+
+- **`final_test_plan.md` drafted, not run.** Main comparison is G vs A0; H/C/E
+  are secondary and not given a second pass/fail chance (they already failed
+  their own folds-1-8 gates). Folds 9+10 scored together once, each fold
+  also reported separately; every system is refit one final time on all of
+  folds 1-8 first (never per-outer-fold) with hyperparameters fixed in
+  advance - no threshold or weight is touched after folds 9/10 are unlocked.
+  Success/failure stated in advance: a diagnosis is confirmed if NET is
+  clearly positive, ratio≥2, and AUPRC-diff is clearly positive, all three;
+  overall success needs ≥2 of 3 confirmed and not just 1AVB alone (the
+  diagnosis already known weakest everywhere). Chapman-Shaoxing follows,
+  frozen, external-test-only, after folds 9+10 - CLAUDE.md's standing rule,
+  unchanged.
+
 - The two "knowledge graphs" in the old repo are kept separate, not merged.
   `ontology/labels.csv` (35 nodes: 1 root + 5 categories + 22 diagnoses + 7
   patterns) is canonical for *labels*. `ecgenius_v2/knowledge_base/relationships/`
