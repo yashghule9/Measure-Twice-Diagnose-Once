@@ -187,12 +187,18 @@ any run (commit before training, per project discipline).
       normal beats) — wave model unchanged, extra-beat problem reported as
       a limitation: HR disagrees from Uni-G by >20% in 1.92% of folds-1-8
       records overall, up to 7.47% in SBRAD
-      (`results/28_hr_disagreement_and_tool_bias.json`). Same file: the
-      wave model's QRS bias is close against Uni-G (+26ms) and 12SL
-      (+28ms) but reversed against ECGDeli (−37ms); PR bias agrees closely
-      between Uni-G/12SL (+12ms both) but differs by ~100ms from ECGDeli —
-      pointing at ECGDeli's own convention, not the wave model, as the
-      outlier.
+      (`results/28_hr_disagreement_and_tool_bias.json`). Same file, **wording
+      corrected**: Uni-G and 12SL agree closely with each other on QRS
+      (within 2ms), and the wave model reads QRS wider than *both* of them
+      by a similar amount (+26ms vs Uni-G, +28ms vs 12SL) — the wave model
+      is biased against both independent tools, not just against Uni-G.
+      ECGDeli disagrees by yet more in the same direction (−37ms) — a
+      *separate* disagreement, not evidence that excuses the wave model's
+      own bias against Uni-G/12SL. PR: Uni-G/12SL agree closely (+12.4ms,
+      +11.8ms), so the wave model's ~12ms PR bias is likewise real against
+      both; ECGDeli's ~100ms PR disagreement is most likely its own
+      different definition (e.g. PQ segment), not a comment on the wave
+      model.
 - [x] `final_test_plan.md` revised: main success criterion is now pooled
       NET(G vs A0) 95% interval above zero (G already clears this on folds
       1-8: 150 [103, 196]); the 2-to-1 ratio is stated as the earlier gate's
@@ -205,6 +211,38 @@ any run (commit before training, per project discipline).
       (both tests), bias/spread root cause, SBRAD beat-plotting finding, and
       why H beat G in `reports/09` but not in `reports/12`.
 
+Parth's next instruction (folds 9/10/Chapman still not unlocked):
+- [x] Direct comparisons G vs C/E/H, folds 1-8, both classifiers
+      (`scripts/30_direct_comparisons.py`, `results/30_direct_comparisons.json`).
+      On Ribeiro, G clearly beats C and E (NET/AUPRC-diff intervals both
+      above zero); G vs H is tied (crosses zero both ways) - "simple is
+      best" holds against C/E, not against H. On the ResNet, none of G vs
+      C/E/H clears zero on NET.
+- [x] `final_test_plan.md` extended: main test restated plainly (Ribeiro, G
+      vs A0, pooled NET, folds 9+10); direct-comparisons table added;
+      "Expected precision" section added (grounded in the dress rehearsal's
+      own numbers, not a guess); Chapman section states Ribeiro+G-lite is
+      the main external test, ResNet+G-lite also reported with no gain
+      expected (folds-1-8 result already crosses zero); "what counts as a
+      real bug after the freeze" section added, with the before/after-fix
+      dual-reporting rule.
+- [x] Dress rehearsal: `scripts/31_final_test.py --mode rehearsal` runs the
+      exact final-test script, folds 1-6 fit / 7,8 pretend-test (inside the
+      already-unlocked range). Checked row counts, zero patient overlap,
+      label counts, missingness, threshold sanity, output tables - all
+      correct (`results/31_final_test_rehearsal.json`). Labeled a software
+      test throughout, not a result.
+- [x] Freeze package written in `final_test_plan.md`: commit, both model
+      sha256 checksums, G/G-lite's exact inputs, pinned package versions,
+      the one real-run command. **Three real gaps found and flagged, not
+      hidden**: Ribeiro has no fold-10 predictions yet (small known script
+      edit, not done), the ResNet has no folds-9/10 predictions at all (new
+      inference script, not written), and H's "modal of 8 runs" freezing
+      rule can't be followed because those runs' hyperparameters were never
+      saved (a stand-in is used in the rehearsal, needs Parth's OK before
+      real use). `frozen-v1` tag **not created** - waiting for GO.
+
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
-      folds 9/10 still locked), Phase 6+ — not started
+      folds 9/10 still locked, the real run also waits on the 3 gaps above
+      and Parth's GO), Phase 6+ — not started

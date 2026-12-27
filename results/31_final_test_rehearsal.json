@@ -1,0 +1,905 @@
+{
+  "mode": "rehearsal",
+  "note": "REHEARSAL - folds 1-6 fit / 7,8 pretend-test. Software test only, not a result.",
+  "ribeiro": {
+    "per_diagnosis": {
+      "1AVB": {
+        "A0": {
+          "F1": 0.5609756097560976,
+          "sensitivity": 0.575,
+          "precision": 0.5476190476190477,
+          "AUPRC": 0.5342251083391611
+        },
+        "C": {
+          "F1": 0.5614035087719298,
+          "sensitivity": 0.6,
+          "precision": 0.5274725274725275,
+          "AUPRC": 0.5366060200584079,
+          "fixed_total": 8,
+          "broken_total": 14,
+          "net_point": -6,
+          "net_95ci": [
+            -15.0,
+            2.0
+          ],
+          "auprc_diff_point": 0.0023809117192467033,
+          "auprc_diff_95ci": [
+            -0.0042999885939209535,
+            0.009920757762737353
+          ]
+        },
+        "E": {
+          "F1": 0.562874251497006,
+          "sensitivity": 0.5875,
+          "precision": 0.5402298850574713,
+          "AUPRC": 0.5350517568780713,
+          "fixed_total": 2,
+          "broken_total": 4,
+          "net_point": -2,
+          "net_95ci": [
+            -7.0,
+            3.0
+          ],
+          "auprc_diff_point": 0.0008266485389101241,
+          "auprc_diff_95ci": [
+            -0.0021121405109845366,
+            0.003768156308055187
+          ]
+        },
+        "G": {
+          "F1": 0.603988603988604,
+          "sensitivity": 0.6625,
+          "precision": 0.5549738219895288,
+          "AUPRC": 0.5832504476719336,
+          "fixed_total": 47,
+          "broken_total": 42,
+          "net_point": 5,
+          "net_95ci": [
+            -14.0,
+            23.0
+          ],
+          "auprc_diff_point": 0.04902533933277242,
+          "auprc_diff_95ci": [
+            -0.006033555761426231,
+            0.1052214317898777
+          ]
+        },
+        "H": {
+          "F1": 0.576,
+          "sensitivity": 0.675,
+          "precision": 0.5023255813953489,
+          "AUPRC": 0.5772385713085617,
+          "fixed_total": 40,
+          "broken_total": 55,
+          "net_point": -15,
+          "net_95ci": [
+            -34.025,
+            3.0
+          ],
+          "auprc_diff_point": 0.04301346296940056,
+          "auprc_diff_95ci": [
+            -0.02254475461897424,
+            0.10795298568619424
+          ]
+        },
+        "G_lite_wave": {
+          "F1": 0.5888888888888889,
+          "sensitivity": 0.6625,
+          "precision": 0.53,
+          "AUPRC": 0.534942289652996,
+          "fixed_total": 33,
+          "broken_total": 37,
+          "net_point": -4,
+          "net_95ci": [
+            -20.0,
+            11.0
+          ],
+          "auprc_diff_point": 0.0007171813138348027,
+          "auprc_diff_95ci": [
+            -0.05627722745781582,
+            0.05411253261652551
+          ]
+        }
+      },
+      "CRBBB": {
+        "A0": {
+          "F1": 0.8032786885245902,
+          "sensitivity": 0.9074074074074074,
+          "precision": 0.7205882352941176,
+          "AUPRC": 0.7628436581690159
+        },
+        "C": {
+          "F1": 0.85,
+          "sensitivity": 0.9444444444444444,
+          "precision": 0.7727272727272727,
+          "AUPRC": 0.8144618533621796,
+          "fixed_total": 15,
+          "broken_total": 3,
+          "net_point": 12,
+          "net_95ci": [
+            3.0,
+            21.0
+          ],
+          "auprc_diff_point": 0.051618195193163685,
+          "auprc_diff_95ci": [
+            0.0043349437509579095,
+            0.11340234555990994
+          ]
+        },
+        "E": {
+          "F1": 0.8487394957983193,
+          "sensitivity": 0.9351851851851852,
+          "precision": 0.7769230769230769,
+          "AUPRC": 0.8844574055915779,
+          "fixed_total": 15,
+          "broken_total": 3,
+          "net_point": 12,
+          "net_95ci": [
+            4.0,
+            21.0
+          ],
+          "auprc_diff_point": 0.12161374742256204,
+          "auprc_diff_95ci": [
+            0.053907516463902926,
+            0.18369985977735623
+          ]
+        },
+        "G": {
+          "F1": 0.851063829787234,
+          "sensitivity": 0.9259259259259259,
+          "precision": 0.7874015748031497,
+          "AUPRC": 0.8927706167076742,
+          "fixed_total": 17,
+          "broken_total": 4,
+          "net_point": 13,
+          "net_95ci": [
+            4.0,
+            23.0
+          ],
+          "auprc_diff_point": 0.12992695853865832,
+          "auprc_diff_95ci": [
+            0.06076729956893054,
+            0.19608544279991266
+          ]
+        },
+        "H": {
+          "F1": 0.8099173553719008,
+          "sensitivity": 0.9074074074074074,
+          "precision": 0.7313432835820896,
+          "AUPRC": 0.866976162444862,
+          "fixed_total": 11,
+          "broken_total": 9,
+          "net_point": 2,
+          "net_95ci": [
+            -6.0,
+            11.0
+          ],
+          "auprc_diff_point": 0.10413250427584608,
+          "auprc_diff_95ci": [
+            0.024838006332010557,
+            0.17656069835516597
+          ]
+        },
+        "G_lite_wave": {
+          "F1": 0.8298755186721992,
+          "sensitivity": 0.9259259259259259,
+          "precision": 0.7518796992481203,
+          "AUPRC": 0.8449586715276024,
+          "fixed_total": 10,
+          "broken_total": 3,
+          "net_point": 7,
+          "net_95ci": [
+            0.0,
+            14.024999999999977
+          ],
+          "auprc_diff_point": 0.08211501335858651,
+          "auprc_diff_95ci": [
+            0.0005427659145390306,
+            0.14654782407166034
+          ]
+        }
+      },
+      "CLBBB": {
+        "A0": {
+          "F1": 0.8378378378378378,
+          "sensitivity": 0.8611111111111112,
+          "precision": 0.8157894736842105,
+          "AUPRC": 0.9009435510165219
+        },
+        "C": {
+          "F1": 0.8940092165898618,
+          "sensitivity": 0.8981481481481481,
+          "precision": 0.8899082568807339,
+          "AUPRC": 0.9224450797259207,
+          "fixed_total": 20,
+          "broken_total": 7,
+          "net_point": 13,
+          "net_95ci": [
+            2.0,
+            25.0
+          ],
+          "auprc_diff_point": 0.02150152870939881,
+          "auprc_diff_95ci": [
+            -0.00039870725550596176,
+            0.04815465357501668
+          ]
+        },
+        "E": {
+          "F1": 0.8807339449541285,
+          "sensitivity": 0.8888888888888888,
+          "precision": 0.8727272727272727,
+          "AUPRC": 0.9134616042898845,
+          "fixed_total": 12,
+          "broken_total": 2,
+          "net_point": 10,
+          "net_95ci": [
+            3.0,
+            18.0
+          ],
+          "auprc_diff_point": 0.01251805327336264,
+          "auprc_diff_95ci": [
+            -0.01454325183333057,
+            0.03796379259045136
+          ]
+        },
+        "G": {
+          "F1": 0.8968609865470852,
+          "sensitivity": 0.9259259259259259,
+          "precision": 0.8695652173913043,
+          "AUPRC": 0.9357876901475098,
+          "fixed_total": 18,
+          "broken_total": 5,
+          "net_point": 13,
+          "net_95ci": [
+            3.0,
+            24.0
+          ],
+          "auprc_diff_point": 0.03484413913098794,
+          "auprc_diff_95ci": [
+            0.0063543093417978485,
+            0.06790360221502668
+          ]
+        },
+        "H": {
+          "F1": 0.8744186046511628,
+          "sensitivity": 0.8703703703703703,
+          "precision": 0.8785046728971962,
+          "AUPRC": 0.9325218459219999,
+          "fixed_total": 13,
+          "broken_total": 4,
+          "net_point": 9,
+          "net_95ci": [
+            0.0,
+            18.0
+          ],
+          "auprc_diff_point": 0.03157829490547803,
+          "auprc_diff_95ci": [
+            -0.005310887626365,
+            0.07027745728505731
+          ]
+        },
+        "G_lite_wave": {
+          "F1": 0.8761061946902655,
+          "sensitivity": 0.9166666666666666,
+          "precision": 0.8389830508474576,
+          "AUPRC": 0.9256548645977061,
+          "fixed_total": 13,
+          "broken_total": 5,
+          "net_point": 8,
+          "net_95ci": [
+            -1.0,
+            16.0
+          ],
+          "auprc_diff_point": 0.02471131358118417,
+          "auprc_diff_95ci": [
+            -0.010502665287765958,
+            0.056015421922192214
+          ]
+        }
+      }
+    },
+    "thresholds": {
+      "1AVB": {
+        "G_lite_wave": 0.30467597055396956,
+        "A0": 0.21548674746160312,
+        "C": 0.3495856256640202,
+        "E": 0.3545162407782528,
+        "G": 0.3149543374682794,
+        "H": 0.24669921248788962
+      },
+      "CRBBB": {
+        "G_lite_wave": 0.45089321803726523,
+        "A0": 0.3279314887197899,
+        "C": 0.40840172876584524,
+        "E": 0.43591268622843404,
+        "G": 0.49733908782997127,
+        "H": 0.25102175090069684
+      },
+      "CLBBB": {
+        "G_lite_wave": 0.48050230604679706,
+        "A0": 0.4644880676750341,
+        "C": 0.45948686408360706,
+        "E": 0.5206818284758061,
+        "G": 0.5088084959350162,
+        "H": 0.5696694175565661
+      }
+    },
+    "H_params": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 60
+      }
+    },
+    "pooled": {
+      "C": {
+        "fixed_total": 43,
+        "broken_total": 24,
+        "net_point": 19,
+        "net_95ci": [
+          2.0,
+          36.02499999999998
+        ],
+        "auprc_diff_point": 0.025473919760205774,
+        "auprc_diff_95ci": [
+          0.006746967546913561,
+          0.04704485706214523
+        ]
+      },
+      "E": {
+        "fixed_total": 29,
+        "broken_total": 9,
+        "net_point": 20,
+        "net_95ci": [
+          8.0,
+          33.02499999999998
+        ],
+        "auprc_diff_point": 0.04293369867022935,
+        "auprc_diff_95ci": [
+          0.020953173603001026,
+          0.06768648564006782
+        ]
+      },
+      "G": {
+        "fixed_total": 82,
+        "broken_total": 51,
+        "net_point": 31,
+        "net_95ci": [
+          6.0,
+          54.0
+        ],
+        "auprc_diff_point": 0.0693857829444752,
+        "auprc_diff_95ci": [
+          0.038290463411325734,
+          0.10058687523681682
+        ]
+      },
+      "H": {
+        "fixed_total": 64,
+        "broken_total": 68,
+        "net_point": -4,
+        "net_95ci": [
+          -27.0,
+          18.0
+        ],
+        "auprc_diff_point": 0.05714991698681567,
+        "auprc_diff_95ci": [
+          0.023837101922561714,
+          0.09316808797609764
+        ]
+      },
+      "G_lite_wave": {
+        "fixed_total": 56,
+        "broken_total": 45,
+        "net_point": 11,
+        "net_95ci": [
+          -9.0,
+          31.0
+        ],
+        "auprc_diff_point": 0.032736973051785516,
+        "auprc_diff_95ci": [
+          -0.0020851655996591014,
+          0.0647870394972988
+        ]
+      }
+    }
+  },
+  "resnet": {
+    "per_diagnosis": {
+      "1AVB": {
+        "A0": {
+          "F1": 0.53,
+          "sensitivity": 0.6625,
+          "precision": 0.44166666666666665,
+          "AUPRC": 0.5264439043247222
+        },
+        "C": {
+          "F1": 0.5645161290322581,
+          "sensitivity": 0.65625,
+          "precision": 0.49528301886792453,
+          "AUPRC": 0.5499092751461071,
+          "fixed_total": 41,
+          "broken_total": 15,
+          "net_point": 26,
+          "net_95ci": [
+            11.0,
+            40.0
+          ],
+          "auprc_diff_point": 0.02346537082138489,
+          "auprc_diff_95ci": [
+            -0.00689260147340002,
+            0.05486643386034412
+          ]
+        },
+        "E": {
+          "F1": 0.5409429280397022,
+          "sensitivity": 0.68125,
+          "precision": 0.448559670781893,
+          "AUPRC": 0.5437002061828867,
+          "fixed_total": 17,
+          "broken_total": 14,
+          "net_point": 3,
+          "net_95ci": [
+            -8.0,
+            14.0
+          ],
+          "auprc_diff_point": 0.017256301858164513,
+          "auprc_diff_95ci": [
+            -0.009676721861446531,
+            0.04474840140555381
+          ]
+        },
+        "G": {
+          "F1": 0.5491183879093199,
+          "sensitivity": 0.68125,
+          "precision": 0.459915611814346,
+          "AUPRC": 0.54121422115661,
+          "fixed_total": 28,
+          "broken_total": 19,
+          "net_point": 9,
+          "net_95ci": [
+            -5.0,
+            23.0
+          ],
+          "auprc_diff_point": 0.014770316831887786,
+          "auprc_diff_95ci": [
+            -0.016124946105403284,
+            0.045455416934030574
+          ]
+        },
+        "H": {
+          "F1": 0.5441176470588235,
+          "sensitivity": 0.69375,
+          "precision": 0.4475806451612903,
+          "AUPRC": 0.5366083593150607,
+          "fixed_total": 18,
+          "broken_total": 16,
+          "net_point": 2,
+          "net_95ci": [
+            -10.0,
+            14.024999999999977
+          ],
+          "auprc_diff_point": 0.010164454990338467,
+          "auprc_diff_95ci": [
+            -0.04830715746815828,
+            0.06301986043106998
+          ]
+        }
+      },
+      "CRBBB": {
+        "A0": {
+          "F1": 0.8583333333333333,
+          "sensitivity": 0.9537037037037037,
+          "precision": 0.7803030303030303,
+          "AUPRC": 0.8999444185672655
+        },
+        "C": {
+          "F1": 0.8471615720524017,
+          "sensitivity": 0.8981481481481481,
+          "precision": 0.8016528925619835,
+          "AUPRC": 0.9041969620099571,
+          "fixed_total": 6,
+          "broken_total": 7,
+          "net_point": -1,
+          "net_95ci": [
+            -8.0,
+            6.0
+          ],
+          "auprc_diff_point": 0.004252543442691659,
+          "auprc_diff_95ci": [
+            -0.012044051940583436,
+            0.02417756892198501
+          ]
+        },
+        "E": {
+          "F1": 0.864406779661017,
+          "sensitivity": 0.9444444444444444,
+          "precision": 0.796875,
+          "AUPRC": 0.8762503122850291,
+          "fixed_total": 6,
+          "broken_total": 4,
+          "net_point": 2,
+          "net_95ci": [
+            -5.0,
+            9.0
+          ],
+          "auprc_diff_point": -0.023694106282236338,
+          "auprc_diff_95ci": [
+            -0.07288746639658615,
+            0.025919794322837187
+          ]
+        },
+        "G": {
+          "F1": 0.8619246861924686,
+          "sensitivity": 0.9537037037037037,
+          "precision": 0.7862595419847328,
+          "AUPRC": 0.8792381789517562,
+          "fixed_total": 6,
+          "broken_total": 5,
+          "net_point": 1,
+          "net_95ci": [
+            -6.0,
+            8.0
+          ],
+          "auprc_diff_point": -0.020706239615509325,
+          "auprc_diff_95ci": [
+            -0.07098296123798738,
+            0.0268030298501164
+          ]
+        },
+        "H": {
+          "F1": 0.8444444444444444,
+          "sensitivity": 0.8796296296296297,
+          "precision": 0.811965811965812,
+          "AUPRC": 0.9000438195681284,
+          "fixed_total": 8,
+          "broken_total": 9,
+          "net_point": -1,
+          "net_95ci": [
+            -9.024999999999999,
+            7.0
+          ],
+          "auprc_diff_point": 9.940100086291981e-05,
+          "auprc_diff_95ci": [
+            -0.03532950833169937,
+            0.032628984547477154
+          ]
+        }
+      },
+      "CLBBB": {
+        "A0": {
+          "F1": 0.8859649122807017,
+          "sensitivity": 0.9351851851851852,
+          "precision": 0.8416666666666667,
+          "AUPRC": 0.9095087703209616
+        },
+        "C": {
+          "F1": 0.8820960698689956,
+          "sensitivity": 0.9351851851851852,
+          "precision": 0.8347107438016529,
+          "AUPRC": 0.9428253379278878,
+          "fixed_total": 7,
+          "broken_total": 8,
+          "net_point": -1,
+          "net_95ci": [
+            -8.0,
+            8.0
+          ],
+          "auprc_diff_point": 0.03331656760692625,
+          "auprc_diff_95ci": [
+            -0.0006746097750400914,
+            0.07576937552977718
+          ]
+        },
+        "E": {
+          "F1": 0.8793103448275862,
+          "sensitivity": 0.9444444444444444,
+          "precision": 0.8225806451612904,
+          "AUPRC": 0.9143099416832693,
+          "fixed_total": 1,
+          "broken_total": 3,
+          "net_point": -2,
+          "net_95ci": [
+            -6.0,
+            2.0
+          ],
+          "auprc_diff_point": 0.004801171362307732,
+          "auprc_diff_95ci": [
+            -0.011312708962301085,
+            0.024769167697065508
+          ]
+        },
+        "G": {
+          "F1": 0.8928571428571429,
+          "sensitivity": 0.9259259259259259,
+          "precision": 0.8620689655172413,
+          "AUPRC": 0.9449597654703312,
+          "fixed_total": 4,
+          "broken_total": 2,
+          "net_point": 2,
+          "net_95ci": [
+            -3.0,
+            7.0
+          ],
+          "auprc_diff_point": 0.03545099514936967,
+          "auprc_diff_95ci": [
+            0.006572179438682907,
+            0.07663933782070503
+          ]
+        },
+        "H": {
+          "F1": 0.88,
+          "sensitivity": 0.9166666666666666,
+          "precision": 0.8461538461538461,
+          "AUPRC": 0.9384039147196284,
+          "fixed_total": 5,
+          "broken_total": 6,
+          "net_point": -1,
+          "net_95ci": [
+            -7.0,
+            5.0
+          ],
+          "auprc_diff_point": 0.028895144398666806,
+          "auprc_diff_95ci": [
+            -0.022808029174859794,
+            0.08695861145624237
+          ]
+        }
+      }
+    },
+    "thresholds": {
+      "1AVB": {
+        "A0": 0.38749494825268266,
+        "C": 0.31992469124456496,
+        "E": 0.26976005842655115,
+        "G": 0.2665940385496078,
+        "H": 0.2494024902800549
+      },
+      "CRBBB": {
+        "A0": 0.5536778359941302,
+        "C": 0.43273986180137636,
+        "E": 0.44599999999879725,
+        "G": 0.4,
+        "H": 0.44471020609080175
+      },
+      "CLBBB": {
+        "A0": 0.7490471971081741,
+        "C": 0.37503583256522893,
+        "E": 0.41571405850446236,
+        "G": 0.5857277792490059,
+        "H": 0.4932660362993406
+      }
+    },
+    "H_params": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 60
+      }
+    },
+    "pooled": {
+      "C": {
+        "fixed_total": 54,
+        "broken_total": 30,
+        "net_point": 24,
+        "net_95ci": [
+          6.0,
+          41.02499999999998
+        ],
+        "auprc_diff_point": 0.02047699060538376,
+        "auprc_diff_95ci": [
+          0.0036633931340378048,
+          0.03946797953724664
+        ]
+      },
+      "E": {
+        "fixed_total": 24,
+        "broken_total": 21,
+        "net_point": 3,
+        "net_95ci": [
+          -11.0,
+          16.0
+        ],
+        "auprc_diff_point": 0.0007328978822310004,
+        "auprc_diff_95ci": [
+          -0.019612140252170954,
+          0.01960042692993396
+        ]
+      },
+      "G": {
+        "fixed_total": 38,
+        "broken_total": 26,
+        "net_point": 12,
+        "net_95ci": [
+          -5.0,
+          28.0
+        ],
+        "auprc_diff_point": 0.010629305166373327,
+        "auprc_diff_95ci": [
+          -0.012788447487847469,
+          0.03376886063959171
+        ]
+      },
+      "H": {
+        "fixed_total": 31,
+        "broken_total": 31,
+        "net_point": 0,
+        "net_95ci": [
+          -16.025,
+          17.0
+        ],
+        "auprc_diff_point": 0.01213357267653135,
+        "auprc_diff_95ci": [
+          -0.016511987271213238,
+          0.041421401901763674
+        ]
+      }
+    }
+  },
+  "sanity_checks": [
+    {
+      "classifier": "ribeiro",
+      "n_fit": 13069,
+      "n_test": 4349,
+      "fit_folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "test_folds": [
+        7,
+        8
+      ],
+      "fit_patients": 11271,
+      "test_patients": 3752,
+      "patient_overlap_fit_test": 0
+    },
+    {
+      "classifier": "ribeiro",
+      "unig_missing_counts_fit": {
+        "PR_Int_Global": 1,
+        "QRS_Dur_Global": 1,
+        "HR__Global": 1,
+        "R_Amp_V1": 6,
+        "S_Amp_V1": 6,
+        "Rp_Amp_V1": 6,
+        "R_Amp_V6": 7,
+        "S_Amp_V6": 7,
+        "Q_Amp_V6": 7
+      },
+      "unig_missing_counts_test": {
+        "PR_Int_Global": 3,
+        "QRS_Dur_Global": 3,
+        "HR__Global": 3,
+        "R_Amp_V1": 3,
+        "S_Amp_V1": 3,
+        "Rp_Amp_V1": 3,
+        "R_Amp_V6": 5,
+        "S_Amp_V6": 5,
+        "Q_Amp_V6": 5
+      }
+    },
+    {
+      "classifier": "ribeiro",
+      "diagnosis": "1AVB",
+      "n_pos_fit": 474,
+      "n_pos_test": 160,
+      "n_fit": 13069,
+      "n_test": 4349
+    },
+    {
+      "classifier": "ribeiro",
+      "diagnosis": "CRBBB",
+      "n_pos_fit": 324,
+      "n_pos_test": 108,
+      "n_fit": 13069,
+      "n_test": 4349
+    },
+    {
+      "classifier": "ribeiro",
+      "diagnosis": "CLBBB",
+      "n_pos_fit": 320,
+      "n_pos_test": 108,
+      "n_fit": 13069,
+      "n_test": 4349
+    },
+    {
+      "classifier": "resnet",
+      "n_fit": 13069,
+      "n_test": 4349,
+      "fit_folds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "test_folds": [
+        7,
+        8
+      ],
+      "fit_patients": 11271,
+      "test_patients": 3752,
+      "patient_overlap_fit_test": 0
+    },
+    {
+      "classifier": "resnet",
+      "unig_missing_counts_fit": {
+        "PR_Int_Global": 1,
+        "QRS_Dur_Global": 1,
+        "HR__Global": 1,
+        "R_Amp_V1": 6,
+        "S_Amp_V1": 6,
+        "Rp_Amp_V1": 6,
+        "R_Amp_V6": 7,
+        "S_Amp_V6": 7,
+        "Q_Amp_V6": 7
+      },
+      "unig_missing_counts_test": {
+        "PR_Int_Global": 3,
+        "QRS_Dur_Global": 3,
+        "HR__Global": 3,
+        "R_Amp_V1": 3,
+        "S_Amp_V1": 3,
+        "Rp_Amp_V1": 3,
+        "R_Amp_V6": 5,
+        "S_Amp_V6": 5,
+        "Q_Amp_V6": 5
+      }
+    },
+    {
+      "classifier": "resnet",
+      "diagnosis": "1AVB",
+      "n_pos_fit": 474,
+      "n_pos_test": 160,
+      "n_fit": 13069,
+      "n_test": 4349
+    },
+    {
+      "classifier": "resnet",
+      "diagnosis": "CRBBB",
+      "n_pos_fit": 324,
+      "n_pos_test": 108,
+      "n_fit": 13069,
+      "n_test": 4349
+    },
+    {
+      "classifier": "resnet",
+      "diagnosis": "CLBBB",
+      "n_pos_fit": 320,
+      "n_pos_test": 108,
+      "n_fit": 13069,
+      "n_test": 4349
+    }
+  ]
+}

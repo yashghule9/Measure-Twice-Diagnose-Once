@@ -1,0 +1,362 @@
+{
+  "ribeiro": {
+    "per_diagnosis": {
+      "1AVB": {
+        "G_vs_C": {
+          "net_point": 90,
+          "net_95ci": [
+            57.0,
+            128.0
+          ],
+          "auprc_diff_point": 0.04344501616154495,
+          "auprc_diff_95ci": [
+            0.013604910961541398,
+            0.07217596108628771
+          ],
+          "fixed_total": 211,
+          "broken_total": 121
+        },
+        "G_vs_E": {
+          "net_point": 74,
+          "net_95ci": [
+            39.0,
+            111.02499999999998
+          ],
+          "auprc_diff_point": 0.04552584921915437,
+          "auprc_diff_95ci": [
+            0.016829983425921485,
+            0.07482526079196034
+          ],
+          "fixed_total": 201,
+          "broken_total": 127
+        },
+        "G_vs_H": {
+          "net_point": -5,
+          "net_95ci": [
+            -29.0,
+            22.0
+          ],
+          "auprc_diff_point": 0.0033027118811441714,
+          "auprc_diff_95ci": [
+            -0.01644797639946504,
+            0.02390048731174056
+          ],
+          "fixed_total": 83,
+          "broken_total": 88
+        }
+      },
+      "CRBBB": {
+        "G_vs_C": {
+          "net_point": 21,
+          "net_95ci": [
+            0.9750000000000014,
+            43.0
+          ],
+          "auprc_diff_point": 0.04003592026575986,
+          "auprc_diff_95ci": [
+            0.0005149577389826743,
+            0.08453689090088008
+          ],
+          "fixed_total": 55,
+          "broken_total": 34
+        },
+        "G_vs_E": {
+          "net_point": 9,
+          "net_95ci": [
+            -2.0,
+            20.0
+          ],
+          "auprc_diff_point": 0.007589074193065315,
+          "auprc_diff_95ci": [
+            -0.0019575851638359925,
+            0.018634012035034755
+          ],
+          "fixed_total": 22,
+          "broken_total": 13
+        },
+        "G_vs_H": {
+          "net_point": 22,
+          "net_95ci": [
+            1.9750000000000014,
+            41.0
+          ],
+          "auprc_diff_point": -0.020838751968243363,
+          "auprc_diff_95ci": [
+            -0.05040542896983565,
+            0.009307465593301081
+          ],
+          "fixed_total": 53,
+          "broken_total": 31
+        }
+      },
+      "CLBBB": {
+        "G_vs_C": {
+          "net_point": 14,
+          "net_95ci": [
+            -1.0249999999999986,
+            32.0
+          ],
+          "auprc_diff_point": 0.008415203106086677,
+          "auprc_diff_95ci": [
+            -0.007140476319370142,
+            0.024528029457918408
+          ],
+          "fixed_total": 36,
+          "broken_total": 22
+        },
+        "G_vs_E": {
+          "net_point": 14,
+          "net_95ci": [
+            -3.0,
+            31.0
+          ],
+          "auprc_diff_point": 0.0059941592841684654,
+          "auprc_diff_95ci": [
+            -0.006682718513390509,
+            0.01881226097258002
+          ],
+          "fixed_total": 36,
+          "broken_total": 22
+        },
+        "G_vs_H": {
+          "net_point": 13,
+          "net_95ci": [
+            -3.0,
+            28.0
+          ],
+          "auprc_diff_point": 0.0005153401211865916,
+          "auprc_diff_95ci": [
+            -0.019025108332508867,
+            0.018257413561834447
+          ],
+          "fixed_total": 36,
+          "broken_total": 23
+        }
+      }
+    },
+    "pooled": {
+      "G_vs_C": {
+        "net_point": 125,
+        "net_95ci": [
+          83.0,
+          169.0
+        ],
+        "auprc_diff_point": 0.031187392299535405,
+        "auprc_diff_95ci": [
+          0.013466600446125196,
+          0.04859368146508017
+        ],
+        "fixed_total": 302,
+        "broken_total": 177
+      },
+      "G_vs_E": {
+        "net_point": 97,
+        "net_95ci": [
+          56.975,
+          137.02499999999998
+        ],
+        "auprc_diff_point": 0.019875473355424663,
+        "auprc_diff_95ci": [
+          0.008655938707190674,
+          0.03133945057026462
+        ],
+        "fixed_total": 259,
+        "broken_total": 162
+      },
+      "G_vs_H": {
+        "net_point": 30,
+        "net_95ci": [
+          -5.0,
+          66.0
+        ],
+        "auprc_diff_point": -0.0049782332530765834,
+        "auprc_diff_95ci": [
+          -0.017954333959170125,
+          0.007618776488970277
+        ],
+        "fixed_total": 172,
+        "broken_total": 142
+      }
+    }
+  },
+  "resnet": {
+    "per_diagnosis": {
+      "1AVB": {
+        "G_vs_C": {
+          "net_point": -40,
+          "net_95ci": [
+            -68.025,
+            -10.0
+          ],
+          "auprc_diff_point": 0.0024446088949094946,
+          "auprc_diff_95ci": [
+            -0.010897751792866058,
+            0.016403066978408973
+          ],
+          "fixed_total": 84,
+          "broken_total": 124
+        },
+        "G_vs_E": {
+          "net_point": -6,
+          "net_95ci": [
+            -26.0,
+            15.0
+          ],
+          "auprc_diff_point": 0.0034716859492209817,
+          "auprc_diff_95ci": [
+            -0.003402203256715669,
+            0.01070125434729167
+          ],
+          "fixed_total": 49,
+          "broken_total": 55
+        },
+        "G_vs_H": {
+          "net_point": -1,
+          "net_95ci": [
+            -24.0,
+            22.0
+          ],
+          "auprc_diff_point": 0.01140306976399097,
+          "auprc_diff_95ci": [
+            -0.008033553747599273,
+            0.033655194534228945
+          ],
+          "fixed_total": 76,
+          "broken_total": 77
+        }
+      },
+      "CRBBB": {
+        "G_vs_C": {
+          "net_point": 19,
+          "net_95ci": [
+            4.0,
+            34.0
+          ],
+          "auprc_diff_point": -0.014032682546792796,
+          "auprc_diff_95ci": [
+            -0.0437179012824017,
+            0.016999755451902854
+          ],
+          "fixed_total": 39,
+          "broken_total": 20
+        },
+        "G_vs_E": {
+          "net_point": 1,
+          "net_95ci": [
+            -9.0,
+            12.0
+          ],
+          "auprc_diff_point": 0.0016628741671554925,
+          "auprc_diff_95ci": [
+            -0.004482625152164077,
+            0.008006767653905957
+          ],
+          "fixed_total": 16,
+          "broken_total": 15
+        },
+        "G_vs_H": {
+          "net_point": 6,
+          "net_95ci": [
+            -7.0,
+            19.0
+          ],
+          "auprc_diff_point": -0.01581805193166297,
+          "auprc_diff_95ci": [
+            -0.049038941945450394,
+            0.017553764981921374
+          ],
+          "fixed_total": 25,
+          "broken_total": 19
+        }
+      },
+      "CLBBB": {
+        "G_vs_C": {
+          "net_point": 18,
+          "net_95ci": [
+            2.0,
+            34.0
+          ],
+          "auprc_diff_point": -0.0028080173553581833,
+          "auprc_diff_95ci": [
+            -0.01399654036546957,
+            0.007247301095214353
+          ],
+          "fixed_total": 38,
+          "broken_total": 20
+        },
+        "G_vs_E": {
+          "net_point": 13,
+          "net_95ci": [
+            0.0,
+            26.0
+          ],
+          "auprc_diff_point": 0.018368997208369486,
+          "auprc_diff_95ci": [
+            0.004745883471146734,
+            0.03342774338627173
+          ],
+          "fixed_total": 26,
+          "broken_total": 13
+        },
+        "G_vs_H": {
+          "net_point": 8,
+          "net_95ci": [
+            -6.0,
+            21.0
+          ],
+          "auprc_diff_point": -0.0030461155426442232,
+          "auprc_diff_95ci": [
+            -0.016140568776827284,
+            0.007291794202241793
+          ],
+          "fixed_total": 25,
+          "broken_total": 17
+        }
+      }
+    },
+    "pooled": {
+      "G_vs_C": {
+        "net_point": -3,
+        "net_95ci": [
+          -40.025,
+          34.0
+        ],
+        "auprc_diff_point": -0.004247551657544547,
+        "auprc_diff_95ci": [
+          -0.01576294857043931,
+          0.007106334096138252
+        ],
+        "fixed_total": 161,
+        "broken_total": 164
+      },
+      "G_vs_E": {
+        "net_point": 8,
+        "net_95ci": [
+          -20.025,
+          35.0
+        ],
+        "auprc_diff_point": 0.007763794952790301,
+        "auprc_diff_95ci": [
+          0.0024235387814975076,
+          0.013676626278583272
+        ],
+        "fixed_total": 91,
+        "broken_total": 83
+      },
+      "G_vs_H": {
+        "net_point": 13,
+        "net_95ci": [
+          -20.0,
+          43.0
+        ],
+        "auprc_diff_point": -0.0020260630908225993,
+        "auprc_diff_95ci": [
+          -0.015154050654278717,
+          0.010470148753489169
+        ],
+        "fixed_total": 126,
+        "broken_total": 113
+      }
+    }
+  }
+}

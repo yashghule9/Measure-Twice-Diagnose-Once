@@ -10,6 +10,14 @@ them. This plan only takes effect after Parth gives written go-ahead.
 
 ## What is being tested, and what is not
 
+**Main test, stated plainly: Ribeiro, G against A0, pooled NET, folds 9 and
+10 combined.** This is the one number the final test is scored against.
+**Everything else in this plan is secondary, and is reported whatever the
+result is** - the ResNet, H, C, E, G-lite(wave model), fold 9 and fold 10
+reported separately, the 10 saved example records - none of it is withheld,
+reframed, or re-run if it looks weak. "Secondary" means not gating pass/
+fail, not means optional to report.
+
 **Main comparison: G against A0.** Per the accepted result
 (`reports/11_system_e.md`, `reports/12_unified_table.md`), G - a plain
 logistic regression on the neural score plus all raw measurements - is the
@@ -60,6 +68,33 @@ This freezing step itself only touches folds 1-8 and can be done, and its
 code committed, **before** folds 9/10 are unlocked - exactly the "Finish
 tasks... using folds 1 to 8 only. Then freeze the code and settings" order
 PDF 7.5 describes.
+
+## Direct comparisons: G against C, E and H (folds 1-8, both classifiers)
+
+The tables so far only ever compared each system to A0 (no measurements).
+This section asks the more direct question: is G actually better than the
+other measurement-based designs, not just better than no measurements at
+all? Same leave-one-fold-out nested CV, same 1000-draw patient-level
+bootstrap, same already-fitted systems - only the reference point changes
+from A0 to C/E/H (`scripts/30_direct_comparisons.py`,
+`results/30_direct_comparisons.json`). Pooled, folds 1-8:
+
+| Comparison | Ribeiro: NET [95% CI] | Ribeiro: AUPRC diff [95% CI] | ResNet: NET [95% CI] | ResNet: AUPRC diff [95% CI] |
+|---|---|---|---|---|
+| G vs C | **125 [83, 169]** | **+0.031 [0.013, 0.049]** | −3 [−40, 34] | −0.004 [−0.016, 0.007] |
+| G vs E | **97 [57, 137]** | **+0.020 [0.009, 0.031]** | 8 [−20, 35] | **+0.008 [0.002, 0.014]** |
+| G vs H | 30 [−5, 66] | −0.005 [−0.018, 0.008] | 13 [−20, 43] | −0.002 [−0.015, 0.010] |
+
+**"Simple is best" only where these intervals actually support it.** On
+Ribeiro, G is clearly, convincingly better than both C and E - both the
+NET and AUPRC-diff intervals sit entirely above zero. G vs H on Ribeiro is
+**not** distinguishable from zero on either measure - the two are
+statistically tied here, so "G beats H" is not a claim this data supports,
+only "G is not worse than H, and is simpler." On the ResNet, none of the
+three comparisons clears zero on NET; only G vs E's AUPRC difference does,
+narrowly. So on the ResNet, "simple is best" is not yet supported by a
+direct pairwise comparison either - consistent with the weaker, noisier
+picture the ResNet shows throughout this plan's background section above.
 
 ## The one-shot test
 
@@ -113,6 +148,30 @@ unlocked. If a bug is found during scoring, the fix is made, the whole
 freeze-and-score procedure is redone from folds 1-8, and that is recorded as
 a new attempt with its own date - not patched quietly inside the first one.
 
+### What counts as a real bug after the freeze
+
+**A real bug** is a mistake in the code that makes it do something other
+than what this plan says - a wrong column read, a fold leaking into the
+wrong split, a threshold taken from the wrong place, a crash, a row
+silently dropped, patient ids colliding across fit/test. Anything the
+dress rehearsal below is built to catch (row counts, patient overlap,
+missingness counts, threshold sanity) falls in this category if it shows
+up for real. Fixing one of these is mandatory, not optional, and does not
+need a second go-ahead - it is restoring the plan, not changing it.
+
+**Not a real bug:** a result this plan didn't expect or didn't want - a
+crossing-zero interval, G losing to H on some slice, the ResNet
+disagreeing with Ribeiro, Chapman showing no gain. None of these are fixed
+by changing code; they are the test working as intended and are reported
+as stated in "Report bad results too" (CLAUDE.md).
+
+**Both versions are reported if a real bug is found and fixed after
+folds 9/10 are already unlocked** - the before-fix numbers (labeled as
+having had the bug) and the after-fix numbers (labeled as the corrected,
+final result), not just the fixed one with the earlier one erased. This
+makes a fix visible as a fix, not as a second, unexplained attempt at the
+same test.
+
 ## Success and failure, stated in advance
 
 **Main success criterion: pooled NET of G vs A0 has a 95% interval entirely
@@ -158,7 +217,42 @@ go in the same table, described plainly (e.g. "C again underperforms G,
 consistent with folds 1-8"), since they already failed their own gates and
 this test is not a second chance for them.
 
+## Expected precision - stated in advance
+
+A crossing-zero interval on the ResNet or G-lite specifically should not be
+mistaken for a real reversal, for the reason given below.
+
+Folds 9+10 combined are about **4,381 records** (fold 9: 2,183; fold 10:
+2,198) - roughly a quarter the size of the 17,418-record folds-1-8 pool
+every CV number elsewhere in this plan is drawn from. A narrower test set
+gives a wider bootstrap interval for the exact same underlying effect,
+nothing more. This is not a guess: the dress rehearsal below
+(`results/31_final_test_rehearsal.json`) tests exactly this, on a
+same-sized slice (4,349 records, folds 7+8) drawn from the same population
+where the full-folds-1-8 numbers are already known. Pooled G NET there is
+31 [6, 54] - still above zero, but far narrower and closer to crossing it
+than the full-data 150 [103, 196] - and the ResNet's pooled G NET on that
+same slice is 12 [−5, 28], crossing zero, even though its full-folds-1-8
+number (53 [21, 85]) does not. **Expect the same pattern on the real folds
+9+10 test**: the ResNet's and G-lite(wave model)'s intervals may include
+zero there even if the underlying effect is the same size as on folds 1-8,
+simply because the test set is smaller - a crossing-zero interval for
+either of those two specifically is not, by itself, evidence the effect
+reversed or disappeared, and will be reported with this caveat attached,
+not treated as a fresh negative finding.
+
 ## Then: Chapman-Shaoxing, everything frozen
+
+**Main external test: Ribeiro + G-lite(wave model).** This is the one
+Chapman result this plan is built to produce - same-tool-fit, unchanged,
+per the decision rule below. **ResNet + G-lite(wave model) is also
+reported on Chapman, for completeness, same spirit as everywhere else in
+this plan - but no gain is expected from it.** On folds 1-8, G-lite(wave
+model)'s pooled NET on the ResNet is 0 [−26, 28] (`results/29_resnet_comparison.json`)
+- it includes zero there already, unlike on Ribeiro (79 [41, 119]). Running
+it on Chapman anyway is honest reporting, not a second chance dressed up as
+a second main test: a null or negative ResNet+G-lite Chapman result is the
+expected outcome stated in advance, not a new failure to explain away.
 
 **Which version of G reaches Chapman, and why.** The wave model (WP5) that
 this project already has produces only PR, QRS and a derivable heart rate -
@@ -204,15 +298,25 @@ on Uni-G's scale cannot survive, which is why 1AVB's cross-source NET (−140)
 is far worse than CRBBB's or CLBBB's. A second check
 (`results/28_hr_disagreement_and_tool_bias.json`, report-only, the wave
 model is not corrected or retrained) compared the wave model's PR/QRS
-against 12SL and ECGDeli too: QRS's bias is consistent in direction and
-close in size against Uni-G (+26 ms) and 12SL (+28 ms), but reversed
-against ECGDeli (−37 ms) - pointing at ECGDeli measuring QRS longer than
-the other two tools agree with each other on, not at the wave model being
-uniquely biased. PR tells the same story more starkly: Uni-G and 12SL agree
-closely (+12.4 ms, +11.8 ms) while ECGDeli disagrees by roughly 100 ms,
-consistent with ECGDeli's `PR_Int_Global` measuring a different quantity
-under the same column name (e.g. the PQ segment, not the full PR interval)
-rather than a real measurement disagreement.
+against 12SL and ECGDeli too. **Corrected conclusion: the wave model is
+biased against both Uni-G and 12SL, not just against Uni-G alone, and
+ECGDeli's disagreement does not explain that away.** Uni-G and 12SL agree
+closely with each other on QRS (within 2 ms of each other), and the wave
+model reads QRS wider than *both* of them, by a similar amount for each
+(+26 ms vs Uni-G, +28 ms vs 12SL) - this is the wave model carrying a real,
+consistent QRS bias against two independent tools that agree with each
+other, not an artifact of Uni-G specifically. ECGDeli disagrees with the
+wave model by yet more, in the same direction (−37 ms, i.e. ECGDeli's own
+QRS reads wider still than the wave model's) - this is a *separate, third*
+disagreement, not evidence that the wave model's own bias against Uni-G/
+12SL is somehow an ECGDeli artifact; the two findings sit side by side, the
+second does not cancel the first. PR shows the same pattern at smaller
+scale: Uni-G and 12SL agree closely on PR (+12.4 ms, +11.8 ms wave-minus-
+each, within 1 ms of each other), so the wave model's ~12 ms PR bias is
+real and consistent against both. ECGDeli disagrees by roughly 100 ms,
+most likely because ECGDeli's `PR_Int_Global` measures a different
+quantity under the same column name (e.g. the PQ segment, not the full PR
+interval) - its own separate problem, not a comment on the wave model.
 
 **Extra-beat problem - reported as a limitation, not corrected.** A
 proposed per-beat quality check (flag detections far smaller than a
@@ -260,6 +364,102 @@ Only after the folds-9+10 test is scored and reported:
    rule. It does not feed back into any design choice, cut-off, or rule,
    regardless of what it shows. A bad Chapman result is reported as a
    generalization failure, not as a reason to retune anything retroactively.
+
+## Dress rehearsal (software test, not a result)
+
+`scripts/31_final_test.py --mode rehearsal` runs the **exact** final-test
+script end to end, with folds 1-6 as the fit folds and folds 7, 8 as a
+pretend test (both inside the already-unlocked 1-8 range - no lock
+touched). Output: `results/31_final_test_rehearsal.json`, never cited as a
+finding. It checked:
+
+- **Row counts**: 13,069 fit / 4,349 test records - matches folds 1-6 and
+  7+8's known sizes exactly.
+- **Patient overlap**: 0 patients shared between the fit and test sets
+  (11,271 fit patients, 3,752 test patients) - the exact check the real
+  freeze must also pass.
+- **Labels**: positive counts per diagnosis in both fit and test are within
+  the expected range for each fold's known prevalence (e.g. 1AVB: 474
+  fit / 160 test).
+- **Missing values**: Uni-G's per-column missing counts in both fit and
+  test are tiny and consistent with the full-data numbers already reported
+  (`results/02_measurement_source_missingness.json`) - nothing broke when
+  the data was re-sliced into this fit/test split.
+- **Cut-offs**: every system's frozen decision threshold (chosen once, by a
+  nested search strictly inside the fit folds) came back inside (0, 1), in
+  a plausible range (0.22-0.57) - no degenerate always-0/always-1 threshold.
+- **Output tables**: the same pooled NET/AUPRC-diff table the real test
+  will produce rendered correctly, with the expected-precision effect
+  already visible (pooled G NET 31 [6, 54] on Ribeiro vs the full-data 150
+  [103, 196]; 12 [−5, 28], crossing zero, on the ResNet) - this is the
+  basis for the "Expected precision" section above, not a separate guess.
+
+**This is a software test. None of its numbers are a result** - the fit/
+test split (1-6 / 7,8) is not folds 9/10, and is never to be reported as
+if it were.
+
+## Freeze package
+
+Everything needed to run the real final test once, and to show afterward
+exactly what ran:
+
+- **Commit**: this plan and `scripts/31_final_test.py` are committed
+  together; the commit hash is in `git log` for this file at the time of
+  this revision (not restated here as a literal string, since restating a
+  hash inside the file it names would go stale the moment the file changes
+  again - `git log --oneline -- final_test_plan.md` finds it).
+- **Model checksums** (sha256, computed directly, not copied from any
+  release page):
+  - Ribeiro model (`data/raw/ribeiro_model_extracted/model/model.hdf5`,
+    25,826,560 bytes): `93232c0dcecf2ac62cfa17758b86beb6bbf1fff36a4fb228f383b03af181a661`
+  - ResNet final model (`checkpoints/resnet/final.pt`, 222,311,579 bytes):
+    `11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba`
+- **Cut-offs**: **not fixed yet** - the real freeze (folds 1-8 combined)
+  has not been run; only the rehearsal's folds-1-6 thresholds exist so far
+  (`results/31_final_test_rehearsal.json`'s `thresholds` block). The real
+  thresholds are produced by, and committed alongside, the real run itself
+  (`results/31_final_test_real.json`), not chosen in advance of it.
+- **Inputs**: G = `["logit(neural_prob)"] + [PR_Int_Global, QRS_Dur_Global,
+  HR__Global, R_Amp_V1, S_Amp_V1, Rp_Amp_V1, R_Amp_V6, S_Amp_V6, Q_Amp_V6]`,
+  each with its own `_missing` flag (19 features total, from Uni-G).
+  G-lite(wave model) = `["logit(neural_prob)", PR_Int_Global, QRS_Dur_Global,
+  HR__Global]` with their `_missing` flags (7 features), from
+  `results/03_wave_model_predictions_folds1to8.csv`'s `pr_ms`/`qrs_ms`/
+  `60000/rr_ms`. A0's input is `logit(neural_prob)` alone.
+- **Package versions** (this machine, pinned, not re-resolved):
+  torch 2.9.1+cu126, scikit-learn 1.7.1, pandas 2.3.1, numpy 2.3.1, scipy
+  1.15.3, wfdb 5.18.0.
+- **The one command**: `python scripts/31_final_test.py --mode real
+  --i-have-go-ahead`.
+
+  **Two prerequisites this command does not itself satisfy, flagged
+  plainly rather than glossed over:**
+  1. The Ribeiro prediction CSV it reads
+     (`results/10_ribeiro_predictions_folds1to9.csv`) covers only folds
+     1-9 - fold 10 has never been run through the (frozen, unretrained)
+     Ribeiro model, because fold 10 has never been unlocked. Generating
+     those predictions for the first time is itself part of "unlock folds
+     9/10" (step 1 of the one-shot test above) - it needs a small, already
+     party-written extension of `scripts/10_run_ribeiro_folds1to9.py` (pass
+     `allow_fold10=True` and add fold 10 to its fold list), not a new
+     design.
+  2. The ResNet OOF predictions CSV
+     (`results/23_resnet_oof_predictions_folds1to8.csv`) covers only folds
+     1-8, by construction (it is out-of-fold on the CV splits, which never
+     touch 9/10). Scoring the ResNet on folds 9+10 needs a **new inference
+     script**, not yet written, that loads `checkpoints/resnet/final.pt`
+     (with its saved `mean`/`std` normalization) and runs it on folds
+     9+10's raw signals once. This script does not exist yet and must be
+     written and reviewed before `--mode real` can include the ResNet.
+  3. **H's frozen hyperparameters are a known open item**, not yet
+     reconciled with the "Freezing procedure" table above: that table says
+     H uses the modal hyperparameter combination from the 8 original
+     per-fold grid searches, but those searches' `best_params_` were never
+     saved to disk (only their predictions). `scripts/31_final_test.py`
+     substitutes a fresh nested grid search strictly inside the fit folds
+     as a stand-in, used in the rehearsal above - Parth should confirm
+     this substitution before `--mode real` is run, or ask for the modal
+     value to be recovered/recorded first.
 
 ## What this plan deliberately does not include
 

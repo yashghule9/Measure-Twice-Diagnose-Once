@@ -562,3 +562,92 @@ Append-only log. Each entry: date, decision, reason.
   −13 [−30, 4], CRBBB 12 [−1, 25], CLBBB 1 [−13, 16] - all three include
   zero. G-lite's correction effect is not confirmed to be real on the
   ResNet specifically, even though it is on Ribeiro.
+
+- **2026-12-27: corrected the wave-model-bias conclusion - the
+  "2026-12-27: wave-model PR/QRS bias checked against 12SL and ECGDeli
+  too" entry above (same date, further up) is WRONG in its conclusion,
+  not in its numbers.** Parth's correction: Uni-G and 12SL agree closely
+  with each other on QRS (within 2 ms: wave-minus-Uni-G +26.33 ms,
+  wave-minus-12SL +28.37 ms), and the wave model reads QRS wider than
+  *both* of them by a similar amount. That is the wave model carrying a
+  real, consistent bias against two independent tools that agree with
+  each other - not an artifact of picking Uni-G specifically. ECGDeli
+  disagrees with the wave model by yet more, in the same direction
+  (wave-minus-ECGDeli −36.77 ms, i.e. ECGDeli reads QRS even wider than
+  the wave model does) - a *separate, additional* disagreement. It does
+  not mean "ECGDeli is the outlier, not the wave model" - that was the
+  wrong conclusion. Both are true at once: the wave model is biased
+  against Uni-G/12SL, and ECGDeli disagrees with everyone by more still.
+  PR shows the same pattern at smaller scale: Uni-G/12SL agree closely
+  with each other (+12.36 ms, +11.79 ms wave-minus-each), so the wave
+  model's ~12 ms PR bias against both is real too; ECGDeli's ~104 ms PR
+  disagreement is still most likely its own separate definitional issue
+  (e.g. the PQ segment under the same column name), not something that
+  excuses the wave model's own, smaller, real bias. `final_test_plan.md`
+  and `PROGRESS.md` corrected to say this plainly; the earlier entry is
+  not deleted, only marked superseded in its conclusion here, per this
+  file's append-only convention.
+
+- **2026-12-27: direct comparisons, G against C, E and H, folds 1-8, both
+  classifiers - "simple is best" only holds where the interval actually
+  supports it.** `scripts/30_direct_comparisons.py` /
+  `results/30_direct_comparisons.json`. Same fitted systems as every other
+  table, only the reference point moves from A0 to C/E/H. On Ribeiro: G
+  clearly beats C (NET 125 [83, 169], AUPRC diff +0.031 [0.013, 0.049]) and
+  clearly beats E (NET 97 [57, 137], AUPRC diff +0.020 [0.009, 0.031]) -
+  both intervals entirely above zero. G vs H is **not** distinguishable
+  from zero on Ribeiro (NET 30 [−5, 66], AUPRC diff −0.005 [−0.018, 0.008])
+  - the two are statistically tied, so "G beats H" is not supported, only
+  "G is not worse than H, and is simpler." On the ResNet, none of G vs C/E/H
+  clears zero on NET (−3 [−40, 34], 8 [−20, 35], 13 [−20, 43]); only G vs
+  E's AUPRC difference does, narrowly (+0.008 [0.002, 0.014]). Conclusion
+  stated at the strength the data actually supports: G is the simplest
+  design that is clearly, not just nominally, ahead of C and E on Ribeiro;
+  it is not shown to beat H on either classifier, and nothing is shown to
+  beat anything on the ResNet by this measure.
+
+- **2026-12-27: dress rehearsal run - the exact final-test script, folds
+  1-6 fit / 7,8 pretend-test, labeled a software test, not a result.**
+  `scripts/31_final_test.py --mode rehearsal` /
+  `results/31_final_test_rehearsal.json`. Checked and confirmed: row
+  counts match the known fold sizes exactly (13,069 fit / 4,349 test);
+  zero patient overlap between fit and test (11,271 vs 3,752 patients);
+  per-diagnosis positive counts in range; Uni-G missingness counts tiny
+  and consistent with the full-data numbers; every frozen threshold landed
+  inside (0,1) in a plausible range (0.22-0.57); the pooled output table
+  rendered correctly. Also surfaced the expected-precision effect directly,
+  not just in theory: pooled G NET on this ~4,349-record slice is 31
+  [6, 54] on Ribeiro (vs 150 [103, 196] on the full 17,418-record folds
+  1-8) and 12 [−5, 28] on the ResNet (crossing zero, vs 53 [21, 85] on the
+  full data) - same underlying effect, far wider interval, purely from the
+  smaller test set. This number is the basis for `final_test_plan.md`'s
+  new "Expected precision" section, not a separate guess.
+
+- **2026-12-27: freeze package assembled, GO not yet given - three real
+  gaps found and flagged, not silently worked around.** `final_test_plan.md`'s
+  new "Freeze package" section. (1) The Ribeiro prediction CSV
+  (`results/10_ribeiro_predictions_folds1to9.csv`) has never included fold
+  10 - generating those predictions is itself part of unlocking folds
+  9/10, needs a small, already-identified edit to
+  `scripts/10_run_ribeiro_folds1to9.py` (add fold 10, pass
+  `allow_fold10=True`), not written yet. (2) The ResNet has no predictions
+  for folds 9/10 at all (its existing CSV is out-of-fold on folds 1-8 only,
+  by construction) - scoring it on the real final test needs a **new**
+  inference script loading `checkpoints/resnet/final.pt` with its saved
+  normalization, not yet written. (3) H's frozen hyperparameters are an
+  open item: the "Freezing procedure" table's rule (modal value of the 8
+  original per-fold grid searches) can't actually be followed, because
+  those searches' `best_params_` were never saved to disk, only their
+  predictions - `scripts/31_final_test.py` substitutes a fresh nested grid
+  search inside the fit folds instead, used in the rehearsal above, and
+  this substitution needs Parth's confirmation (or the original modal
+  value recovered) before `--mode real` is used for real. Model checksums
+  (sha256, computed directly): Ribeiro `model.hdf5` =
+  `93232c0dcecf2ac62cfa17758b86beb6bbf1fff36a4fb228f383b03af181a661`;
+  ResNet `checkpoints/resnet/final.pt` =
+  `11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba`.
+  Package versions pinned from this machine: torch 2.9.1+cu126,
+  scikit-learn 1.7.1, pandas 2.3.1, numpy 2.3.1, scipy 1.15.3, wfdb 5.18.0.
+  The one command, once gaps 1-3 are closed and Parth says GO:
+  `python scripts/31_final_test.py --mode real --i-have-go-ahead`. The
+  `frozen-v1` git tag is explicitly **not** created - waiting on GO.
