@@ -28,8 +28,8 @@ import torch
 from ecgenius.measure.pipeline import load_model, measure_record
 
 from src.data.chapman_loader import (
-    CHAPMAN_LEAD_ORDER, ChapmanRecordError, list_record_ids, load_condition_names,
-    read_record, wave_model_input,
+    CHAPMAN_LEAD_ORDER, ChapmanRecordError, chapman_dir_default, list_record_ids,
+    load_condition_names, read_record, wave_model_input,
 )
 
 CHECKPOINT = Path(r"C:\Users\physi\ecgenius-specialist-experts\ecgenius-wp5\results\resunet_ludb_best.pt")
@@ -37,15 +37,16 @@ N_SAMPLE = 5
 
 
 def main():
-    record_ids = list_record_ids()
-    print(f"data/raw/chapman/records has {len(record_ids)} records")
+    chapman_dir = chapman_dir_default()
+    record_ids = list_record_ids(chapman_dir)
+    print(f"{chapman_dir} has {len(record_ids)} records")
 
     rng = random.Random(42)
     sample = sorted(rng.sample(record_ids, N_SAMPLE))
     print(f"sampled (seed 42): {sample}")
 
     condition_names = load_condition_names()
-    print(f"condition_names_snomed.csv: {len(condition_names)} acronyms")
+    print(f"condition names file: {len(condition_names)} acronyms")
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     model = load_model(CHECKPOINT, device=device)
@@ -64,7 +65,7 @@ def main():
               f"lead_order matches CHAPMAN_LEAD_ORDER (loader already enforced this)")
         print(f"  age={rec['age']}, sex={rec['sex']}, dx_codes={rec['dx_codes']}")
         known = [c for c in rec["dx_codes"] if c in set(condition_names["Snomed_CT"])]
-        print(f"  {len(known)}/{len(rec['dx_codes'])} Dx codes found in condition_names_snomed.csv")
+        print(f"  {len(known)}/{len(rec['dx_codes'])} Dx codes found in condition-names file")
 
         p_signal, fs, lead_names_lower = wave_model_input(rec)
         try:

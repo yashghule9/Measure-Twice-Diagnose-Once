@@ -1092,3 +1092,128 @@ Append-only log. Each entry: date, decision, reason.
     `git status` did not show it. Fixed by anchoring to `/data/`; all of
     `src/data/*.py` is now committed (`86959ff`). No code in those files
     was changed - this is a version-control gap closed, not a logic fix.
+
+- **Not GO on the 4,447-record subset; switched to the full PhysioNet
+  `ecg-arrhythmia` 1.0.0 release (professor's fourth review), tagged
+  `chapman-ready-v2`.** This was still a pre-test decision - no Chapman
+  score had been seen. **Reason stated in advance, as instructed: the
+  4,447-record subset's selection within the larger Chapman-Shaoxing/
+  Ningbo collection cannot be verified from anything in this repo or the
+  read-only source it was copied from, and it may have been chosen (by
+  whoever first made that copy) in a way that under-represents positives.**
+  The counts below confirm the concern was reasonable, though not because
+  the subset's rates were wrong - its own ground truth labels are real -
+  but because the full set gives far more positive cases to estimate the
+  main result's precision from.
+  - **Item 1 - label-only positive counts, both sets, labels only, no
+    model involved:**
+
+    | Diagnosis | 4,447-subset (rejected) | Full 45,152-record set |
+    |---|---|---|
+    | 1AVB (270492004) | 128 (2.88%) | 1,140 (2.52%) |
+    | RBBB (59118001) | 55 (1.24%) | 649 (1.44%) |
+    | LBBB (164909002) | 16 (0.36%) | 240 (0.53%) |
+
+    The full set has 9-15x more positive cases per diagnosis in absolute
+    count, despite a similar or slightly lower rate - it is the far
+    better choice for a precise external-test estimate.
+  - **Item 2 - download and checksums.** Exact download size 2,498,709,074
+    bytes (2.33 GB); free disk space before download was 45,106,569,216
+    bytes (42.0 GB) - comfortably enough (download + extracted ~= 7.5 GB).
+    Downloaded from PhysioNet (`physionet.org/content/ecg-arrhythmia/
+    get-zip/1.0.0/`, no login required), extracted to
+    `data/raw/chapman_full/` (45,152 `.hea` + 45,152 `.mat` files,
+    confirmed by exact count). **All 90,759 entries in the official
+    `SHA256SUMS.txt` verified: ok=90,759, mismatched=0, missing=0.**
+  - **Item 3 - exclusion rules, fixed before any record was read for this
+    purpose** (`configs/chapman_exclusion_rules.yaml`, committed in this
+    same commit, before the counts below were produced): include every
+    readable 12-lead/10 s/500 Hz record; exclude (whole record, not just
+    the bad lead) a file that cannot be parsed as WFDB (`unreadable_file`),
+    one whose shape/format does not match the declared convention
+    (`wrong_shape`), one with a flat (zero-range), NaN/Inf, or implausibly
+    large (>20 mV) lead (`flat_or_invalid_lead` - no per-lead drop or
+    fill, since both models need all 12 leads together and there is no
+    established per-lead-drop convention anywhere else in this project),
+    and every record after the first in a group of byte-identical 12-lead
+    signals (`exact_duplicate_signal` - lexicographically first record ID
+    in each group is kept). Counted by running these rules alone, with no
+    model loaded, over the full set (`scripts/47_chapman_exclusion_
+    counts.py`, output `results/47_chapman_exclusion_counts.txt`):
+
+    | Reason | Count | % of 45,152 |
+    |---|---|---|
+    | included | 43,366 | 96.04% |
+    | flat_or_invalid_lead | 1,697 | 3.76% |
+    | exact_duplicate_signal | 87 | 0.19% |
+    | unreadable_file | 2 | 0.00% |
+    | wrong_shape | 0 | 0.00% |
+
+    The flat-lead exclusions are almost all a V6 (and other precordial)
+    disconnection/saturation pattern, a known data-quality issue in this
+    release, not a bug in the check. The 2 unreadable files
+    (`JS01052`, `JS23074`) both fail with the same malformed-header
+    pattern (the record line's leading character and the newline before
+    the first signal line are both missing in the raw PhysioNet file) -
+    a real anomaly in the official release, not a loader defect: confirmed
+    the loader raises `ChapmanRecordError` rather than silently misreading
+    either file.
+  - **Item 4 - no patient ID.** Chapman's header (`#Age #Sex #Dx #Rx #Hx
+    #Sx`, same convention in the full release as in the subset) carries no
+    field distinct from the record ID itself. Confidence intervals on the
+    Chapman result are therefore computed **by record**, not by patient -
+    already stated in `final_test_plan.md`'s "Bootstrap without patient
+    IDs" section, re-confirmed here to still hold for the full release's
+    header format.
+  - **Item 5 - expected run time, save-and-resume.**
+    `scripts/46_chapman_measure_and_predict.py` processes records in
+    `CHUNK_SIZE=200` chunks: the wave model is called per record (its own
+    API, ~337 ms/record, not the bottleneck); Ribeiro and the ResNet are
+    batched once per chunk, not called per record - a profiling run found
+    calling Keras's `model.predict()` one record at a time costs ~20.5 s
+    per call versus ~22 ms/record batched, a ~900x difference from per-
+    call retracing overhead, not real compute cost; calling it per record
+    as first written would have made the full run take an estimated
+    7-8 days instead of hours. **Measured rate on the real full run,
+    steady after the first two chunks: 5.8 records/s, giving an expected
+    total run time of about 130 minutes (~2.2 hours)** for all 45,152
+    records (only the 43,366 included records reach the wave model and
+    classifiers; excluded records are skipped by the fast, model-free
+    checks first). Progress is written and flushed to
+    `results/46_chapman_predictions.csv` / `results/46_chapman_
+    exclusions.csv` after every chunk, and a restart skips every record
+    already present in either file - confirmed correct (including exact-
+    duplicate detection, which is rebuilt from the predictions file's own
+    `signal_sha256` column, not kept only in memory) with a crash-mid-
+    chunk resume test before this run.
+  - **Item 6 - GIT GAP.** The `.gitignore` bug above meant `src/data/*.py`
+    - including `folds.py`, the fold-9/10 lock mechanism itself - was
+    absent from every previously tagged commit (`frozen-v1`, `frozen-
+    v1.1`, `frozen-v1.2`, `chapman-ready`), a real reproducibility gap in
+    those tags that cannot be fixed retroactively (git tags are append-
+    only), only closed going forward. **Re-confirmed with the code now
+    actually committed**: re-ran `freeze --fit-folds 1,2,3,4,5,6` then
+    `score --test-folds 7,8` with the current repository state and
+    compared the resulting score JSON, field by field, against the
+    already-committed `results/31_final_test_score_rehearsal_f1to6.json`
+    - **identical (tag name aside)**. Folds 9 and 10 were not touched.
+  - **Item 7 - final loader, re-tested, checksums unchanged.**
+    `src/data/chapman_loader.py` now defaults to the full set
+    (`data/raw/chapman_full`) and supports its real nested
+    `WFDBRecords/<xx>/<yyy>/*.hea` layout via a cached record-id index,
+    alongside the old flat `records/*.hea` layout (still reachable
+    explicitly, for the item-1 subset comparison only). Re-ran
+    `scripts/44_chapman_loader_test.py` (5-record loader test, including a
+    real wave-model run) and `scripts/45_chapman_scoring_path_test.py`
+    (30 stand-in files built from real folds-7/8 records in genuine
+    Chapman WFDB format) against this final loader - **both still PASS**,
+    exact reproduction of the known folds-7/8 results, corrupted header
+    still caught and listed. **All 15 `frozen-v1.2` input checksums and
+    all 6 frozen joblib artifacts re-verified unchanged.**
+  - All 7 items passed -> **GO**, per the professor's own stated
+    condition. The real measure-and-predict run on the full 45,152-record
+    set started immediately after this commit; its own result (main:
+    Ribeiro + G-lite; secondary: ResNet + G-lite, success rule from
+    `configs/chapman_decision_rule.yaml`) is reported separately, once it
+    finishes, as its own dated entry - not folded into this one, so this
+    entry records only the gate, not the outcome.

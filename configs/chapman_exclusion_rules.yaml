@@ -1,0 +1,84 @@
+# Chapman record-inclusion rules - fixed 2026-12-27, BEFORE the full
+# PhysioNet ecg-arrhythmia 1.0.0 set is read for exclusion counts or any
+# score is computed. Same "numbers fixed first, test happens once"
+# discipline as configs/chapman_decision_rule.yaml and configs/gate.yaml.
+# Professor's instruction (fourth review, item 3): "include every readable
+# 12-lead, 10-second, 500 Hz record. Decide how to handle missing or flat
+# leads, invalid values and exact duplicate signals. List every exclusion
+# with its reason and count."
+
+include_by_default: >
+  Every record that is readable as a WFDB record, has exactly 12 leads,
+  fs == 500, sig_len == 5000 (10 s) is included and scored. This is the
+  full set final_test_plan.md's Chapman section already describes as
+  "no exclusion needed, decided from the label file alone" - this config
+  adds the specific technical exclusions below, which that section did
+  not anticipate because it was written against the smaller, 4,447-record
+  subset and had not yet hit these cases.
+
+exclusions:
+  - reason: unreadable_file
+    rule: >
+      The .hea/.mat pair cannot be parsed by wfdb (corrupt header, missing
+      companion file, any read exception). Excluded, not treated as
+      missing-value-but-present - CLAUDE.md's "missing means unknown" rule
+      applies to a measurement that could not be taken on a real record,
+      not to a file that is not a usable record at all.
+    logged_as: >
+      chapman_exclusions.unreadable_file (list of filenames + the exact
+      exception message, per item 4's "list unreadable files")
+
+  - reason: wrong_shape
+    rule: >
+      Readable, but n_sig != 12, fs != 500, or sig_len != 5000. Not
+      expected (PhysioNet's own page states this is uniform across the
+      dataset) but checked, not assumed - a safety check, same spirit as
+      scripts/31_final_test.py's verify_source_integrity.
+    logged_as: >
+      chapman_exclusions.wrong_shape (list of filenames + the actual
+      fs/sig_len/n_sig found)
+
+  - reason: flat_or_invalid_lead
+    rule: >
+      Any of the 12 leads has zero range (max == min across the full 10 s
+      - a disconnected or saturated electrode) OR contains a NaN/Inf
+      sample OR has any sample whose absolute physical value exceeds 20 mV
+      (a value no real surface ECG reaches - corrupted data, not a real
+      finding). The WHOLE record is excluded, not just that lead: the wave
+      model and the Ribeiro model both take all 12 leads together, and a
+      single bad lead cannot be silently zero-filled or dropped without
+      it being a form of "filled in as normal" (CLAUDE.md's standing
+      rule), and there is no established per-lead-drop convention anywhere
+      else in this project to reuse.
+    logged_as: >
+      chapman_exclusions.flat_or_invalid_lead (list of filenames, which
+      lead(s) triggered it, and which condition - flat, nan_or_inf, or
+      out_of_range)
+
+  - reason: exact_duplicate_signal
+    rule: >
+      Two or more records whose full 12-lead, 5000-sample signal arrays
+      are byte-identical (same patient scanned twice under two record
+      IDs, or a known data-entry duplicate - PhysioNet does not document
+      whether this occurs in this release, so it is checked, not assumed
+      absent). Among an exact-duplicate group, the record with the
+      lexicographically first record ID is kept; every other member of
+      the group is excluded, so no ECG is scored twice.
+    logged_as: >
+      chapman_exclusions.exact_duplicate_signal (list of excluded
+      filenames + which kept record ID they duplicate)
+
+count_and_report: >
+  Every exclusion above is counted and reported by reason, with the full
+  list of affected filenames, in the same run that reads the full dataset
+  - before any label is compared to a prediction and before any score is
+  computed. If the total excluded is large enough to materially change
+  which records are scored, that is reported plainly, not minimized.
+
+not_included: >
+  No record is excluded for a reason not listed above (e.g. "label looks
+  implausible", "measurement looks off", "classifier disagrees with
+  12SL") - this project's standing no-label-leakage and
+  no-tuning-to-win rules (CLAUDE.md) forbid excluding on any basis tied to
+  what a model or rule later says about the record. This list is not
+  revisited after exclusion counts or any score are seen.

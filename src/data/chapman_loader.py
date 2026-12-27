@@ -40,12 +40,38 @@ class ChapmanRecordError(Exception):
 
 
 def chapman_dir_default() -> Path:
-    return Path("data/raw/chapman")
+    """The full 45,152-record PhysioNet ecg-arrhythmia 1.0.0 set (professor's
+    fourth review, 2026-12-27: "Not GO on the 4,447-record set... the
+    subset's selection cannot be verified and it may have few positives").
+    The earlier 4,447-record subset, kept only for the item-1 label-count
+    comparison, lives separately at data/raw/chapman (not used by default
+    any more - pass it explicitly if that specific comparison is needed)."""
+    return Path("data/raw/chapman_full")
+
+
+_INDEX_CACHE: dict = {}
+
+
+def _record_index(chapman_dir: Path) -> dict:
+    """record_id -> its real .hea path. Built once per directory and
+    cached: supports both the flat `records/*.hea` convention (the old
+    4,447-record subset copy) and the real PhysioNet release's nested
+    `WFDBRecords/<xx>/<yyy>/*.hea` layout, without the caller needing to
+    know which one it is looking at."""
+    key = str(chapman_dir)
+    if key not in _INDEX_CACHE:
+        flat_dir = chapman_dir / "records"
+        if flat_dir.is_dir():
+            idx = {p.stem: p for p in flat_dir.glob("*.hea")}
+        else:
+            idx = {p.stem: p for p in chapman_dir.glob("WFDBRecords/**/*.hea")}
+        _INDEX_CACHE[key] = idx
+    return _INDEX_CACHE[key]
 
 
 def list_record_ids(chapman_dir: "str | Path" = None) -> list[str]:
     chapman_dir = Path(chapman_dir) if chapman_dir else chapman_dir_default()
-    return sorted(p.stem for p in (chapman_dir / "records").glob("*.hea"))
+    return sorted(_record_index(chapman_dir).keys())
 
 
 def load_condition_names(chapman_dir: "str | Path" = None) -> pd.DataFrame:
@@ -53,7 +79,16 @@ def load_condition_names(chapman_dir: "str | Path" = None) -> pd.DataFrame:
     integers, kept as strings throughout this loader to avoid any float
     round-tripping)."""
     chapman_dir = Path(chapman_dir) if chapman_dir else chapman_dir_default()
-    df = pd.read_csv(chapman_dir / "condition_names_snomed.csv", dtype=str)
+    # The official release names this ConditionNames_SNOMED-CT.csv; the
+    # earlier 4,447-record subset copy (made before the full release was
+    # fetched) was saved as condition_names_snomed.csv - support both.
+    for fname in ("ConditionNames_SNOMED-CT.csv", "condition_names_snomed.csv"):
+        candidate = chapman_dir / fname
+        if candidate.exists():
+            break
+    else:
+        raise ChapmanRecordError(f"no condition-names file found under {chapman_dir}")
+    df = pd.read_csv(candidate, dtype=str)
     df = df.rename(columns={"Acronym Name": "acronym"}).set_index("acronym")
     return df
 
@@ -65,7 +100,10 @@ def read_record(record_id: str, chapman_dir: "str | Path" = None) -> dict:
     "none needed", so an unreadable file is a loader bug or a corrupt file
     to report, not a record to silently skip)."""
     chapman_dir = Path(chapman_dir) if chapman_dir else chapman_dir_default()
-    path = str(chapman_dir / "records" / record_id)
+    idx = _record_index(chapman_dir)
+    if record_id not in idx:
+        raise ChapmanRecordError(f"{record_id}: not found under {chapman_dir}")
+    path = str(idx[record_id].with_suffix(""))
     try:
         rec = wfdb.rdrecord(path)
     except Exception as e:  # noqa: BLE001 - surfaced as ChapmanRecordError, not swallowed
