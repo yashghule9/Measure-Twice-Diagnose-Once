@@ -747,3 +747,94 @@ Append-only log. Each entry: date, decision, reason.
   entry's Chapman section to **done**; `final_test_plan.md` updated
   accordingly. Folds 9, 10 and Chapman scoring remain untouched; no freeze
   was run, no tag created.
+
+- **2026-12-27: Parth's professor reviewed the plan - 6 more items, folds
+  1-8 only, explicitly no method changes, freeze, tag or unlock.** All 6
+  done; summary of each, with what the result actually showed (not just
+  that it ran):
+
+  1. **Diagnosis-wise tables + "possible harm" flags**
+     (`scripts/36_diagnosis_wise_report.py`,
+     `results/36_diagnosis_wise_report.json`): sensitivity, specificity
+     (newly added - no earlier table had it), precision, F1, AUPRC,
+     fixed/broken/net, macro-F1, and a paired bootstrap 95% CI for the
+     CHANGE from A0 in sensitivity/specificity/precision/F1 (previously
+     only net and AUPRC had CIs) - for A0/C/E/G/H/G-lite(wave), both
+     classifiers, all three diagnoses. **Possible-harm flag** (sensitivity,
+     F1 or net worse than A0 for that diagnosis, independent of the
+     pooled result): clean almost everywhere on Ribeiro/CLBBB, but on
+     Ribeiro/CRBBB, E, G and H are *all* flagged for a sensitivity drop
+     even though their net is positive - net-positive does not mean
+     nothing got worse for anyone. Far more flags on the ResNet
+     throughout, including every system on ResNet/CRBBB. The same
+     specificity/CI/flag fields were added to
+     `scripts/31_final_test.py`'s `score` step itself (confirmed
+     identical NET/AUPRC numbers before and after, in the rehearsal), so
+     the real folds-9/10 run reports this the same way.
+  2. **Measurement agreement** (`scripts/37_measurement_agreement.py`,
+     `results/37_measurement_agreement.json`, Bland-Altman plots in
+     `results/37_bland_altman/`): bias/95%-limits-of-agreement for
+     PR/QRS/HR, wave model vs Uni-G and vs 12SL, overall and by the 7
+     tracked diagnoses; proportional-bias regression confirms the
+     disagreement **grows with the value** for all three quantities,
+     both comparisons (p<0.05 throughout) - not a constant offset.
+     Missing rate: wave model and Uni-G near-zero; 12SL's PR missingness
+     is 9.27% (the same gap that made Uni-G the main source originally).
+     **Impact 1**: 46.4% (vs Uni-G) / 47.4% (vs 12SL) of folds-1-8
+     records cross the 120ms QRS clinical cut-off *only* because of the
+     wave model's own bias - a large, concrete number, not an abstract
+     bias statistic. **Impact 2**: for 1AVB and CRBBB, G-lite(wave)'s net
+     gain falls monotonically as wave-vs-UniG disagreement rises and
+     turns **negative** in the highest-disagreement third for both (CRBBB's
+     high-disagreement interval is the only one of 6 diagnosis x classifier
+     groups in this whole project sitting entirely at or below zero);
+     **CLBBB does not show this pattern** (reported as the honest
+     exception, not smoothed over). Wave model not corrected or retrained.
+  3. **Cardiologist review pack** (`scripts/38_cardiologist_review_pack.py`,
+     `results/38_cardiologist_review/`): 70 records (1AVB: 10 TP/10 FP/10
+     FN/10 unlabelled-unflagged-PR>200ms; CRBBB, CLBBB: 5 TP/5 FP/5 FN
+     each), chosen from G's own folds-1-8 OOF prediction vs the PTB-XL
+     label, fixed seed 42. Rendered as 70 anonymized 12-lead images in one
+     shuffled order, a blank answer form, and a **separate** answer key
+     never meant for the reviewer. **49/70 (70.0%) are PTB-XL
+     `validated_by_human = True`** - the other 30% carry only the
+     standard automated validation; reported as context, per the label
+     rule below, not used to weight anything.
+  4. **Statistics**: re-proved (not re-asserted) patient separation at
+     every split - `scripts/39_patient_separation_check.py` checks all 45
+     fold-pairs among all 10 PTB-XL folds directly and finds 0 sharing any
+     patient; since every CV level in this project (outer, inner,
+     threshold selection) partitions along those same whole-fold
+     boundaries, this one fact covers every level at once. ResNet's own
+     validation-split assertion (already run) cited, not redone.
+     Documented explicitly that the bootstrap, while patient-level and
+     paired with the same draws for every method, **does not capture
+     retraining variation** - it resamples one already-fitted model's
+     predictions, never refits, so every interval in this project is a
+     lower bound on true uncertainty, not the full picture. Added effect
+     sizes with intervals (`scripts/40_effect_sizes.py`,
+     `results/40_effect_sizes.json`, a pure rescaling of
+     already-bootstrapped net - no new fitting or resampling): Ribeiro
+     pooled, G removes 15.9% of A0's own errors (95% CI [10.9, 20.8]),
+     2.87 net per 1,000 ECGs [1.97, 3.75]; smaller effects throughout on
+     the ResNet (G-lite(wave) at exactly 0.0 there). Method-to-method
+     comparisons (G vs C/E/H, etc.) restated explicitly in
+     `final_test_plan.md` as secondary and as **several** comparisons,
+     not one.
+  5. **Label rule**: added to `final_test_plan.md` - the main test scores
+     against the original PTB-XL labels only; the cardiologist pack is
+     reported separately and never changes a label, cut-off, or method.
+  6. **Freeze list confirmed, and one real gap closed**: weights
+     (Ribeiro `model.hdf5`, ResNet `final.pt`), preprocessing
+     (`ribeiro_convert.py`), measurement extraction (`unig_features.csv`,
+     the wave-model CSV, the wave model's own pipeline code), and
+     evaluation code (`scripts/31_final_test.py` itself) were **not** all
+     checksummed before this review - only the output artifacts were.
+     Added an `input_checksums` block to `manifest.json` at freeze time
+     covering all of them (hyperparameters and cut-offs were already
+     covered). Confirmed via the rehearsal that adding this changes no
+     scoring number.
+
+  No method was changed, nothing was fit differently, no freeze was run
+  for real, no tag was created, and folds 9/10/Chapman remain locked -
+  every item above is folds-1-8-only analysis or additive reporting.

@@ -1,0 +1,17 @@
+{
+  "n_records": 70,
+  "n_human_validated": 49,
+  "pct_human_validated": 70.0,
+  "counts_by_diagnosis_category": {
+    "1AVB_true_positive": 10,
+    "1AVB_false_positive": 10,
+    "1AVB_false_negative": 10,
+    "1AVB_unlabelled_unflagged_PR_over_200ms": 10,
+    "CRBBB_true_positive": 5,
+    "CRBBB_false_positive": 5,
+    "CRBBB_false_negative": 5,
+    "CLBBB_true_positive": 5,
+    "CLBBB_false_positive": 5,
+    "CLBBB_false_negative": 5
+  }
+}

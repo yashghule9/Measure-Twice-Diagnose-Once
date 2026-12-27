@@ -89,11 +89,12 @@ def best_f1_threshold(y_true, y_prob):
 
 def confusion_counts(y, pred):
     tp = int(np.sum((pred == 1) & (y == 1))); fp = int(np.sum((pred == 1) & (y == 0)))
-    fn = int(np.sum((pred == 0) & (y == 1)))
+    fn = int(np.sum((pred == 0) & (y == 1))); tn = int(np.sum((pred == 0) & (y == 0)))
     precision = tp / (tp + fp) if (tp + fp) else float("nan")
     sensitivity = tp / (tp + fn) if (tp + fn) else float("nan")
+    specificity = tn / (tn + fp) if (tn + fp) else float("nan")
     f1 = 2 * tp / (2 * tp + fp + fn) if (2 * tp + fp + fn) else float("nan")
-    return dict(F1=f1, sensitivity=sensitivity, precision=precision)
+    return dict(TP=tp, FP=fp, FN=fn, TN=tn, F1=f1, sensitivity=sensitivity, specificity=specificity, precision=precision)
 
 
 def fixed_broken(a0_pred, pred, y):
@@ -219,6 +220,36 @@ def package_versions():
     return {"numpy": np.__version__, "pandas": pd.__version__, "sklearn": sklearn.__version__}
 
 
+def input_checksums():
+    """Checksums of everything the freeze itself does not produce but the
+    score step's numbers still depend on: weights, preprocessing code,
+    measurement-extraction inputs and code, and the evaluation script
+    itself - item 6 of Parth's professor's review ("confirm weights,
+    preprocessing, cut-offs, measurement extraction, hyperparameters and
+    evaluation code are all covered by the freeze and its checksums").
+    Cut-offs and hyperparameters are already covered per-system, in the
+    artifacts and H_best_params below - this covers the rest."""
+    paths = {
+        "ribeiro_model_hdf5": "data/raw/ribeiro_model_extracted/model/model.hdf5",
+        "resnet_final_pt": "checkpoints/resnet/final.pt",
+        "ribeiro_predictions_csv": RIBEIRO_CSV,
+        "resnet_oof_predictions_csv": RESNET_CSV,
+        "wave_model_predictions_csv": WAVE_CSV,
+        "unig_features_csv": f"{PTBXLPLUS_DIR}/features/unig_features.csv",
+        "evaluation_script": __file__,
+        "ribeiro_preprocessing_script": "src/neural/ribeiro_convert.py",
+        "resnet_architecture_script": "src/neural/resnet1d.py",
+        "wave_model_pipeline_script": r"C:\Users\physi\ecgenius-specialist-experts\ecgenius-wp5\src\ecgenius\measure\pipeline.py",
+    }
+    out = {}
+    for name, path in paths.items():
+        try:
+            out[name] = {"path": str(path), "sha256": sha256_file(path)}
+        except FileNotFoundError:
+            out[name] = {"path": str(path), "sha256": None, "note": "file not found at freeze time"}
+    return out
+
+
 def cmd_freeze(args):
     fit_folds = tuple(sorted(int(x) for x in args.fit_folds.split(",")))
     out_dir = FREEZE_DIR / args.tag
@@ -226,6 +257,7 @@ def cmd_freeze(args):
     manifest = {
         "tag": args.tag, "fit_folds": list(fit_folds), "created_at": datetime.now(timezone.utc).isoformat(),
         "git_commit": git_commit(), "package_versions": package_versions(),
+        "input_checksums": input_checksums(),
         "G_exact_inputs": ["logit(neural_prob)"] + sum([[c, f"{c}_missing"] for c in G_COLS], []),
         "glite_exact_inputs": ["logit(neural_prob)"] + sum([[c, f"{c}_missing"] for c in GLITE_COLS], []),
         "H_hyperparameter_note": (
@@ -317,9 +349,16 @@ def cmd_freeze(args):
 
 
 def bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets):
+    """Also computes the diagnosis-wise harm-flag stats added per the
+    professor's review (item 1): a paired bootstrap CI for the CHANGE from
+    A0 in sensitivity/specificity/precision/F1, plus a "possible harm"
+    flag when sensitivity, F1 or net gets worse for this diagnosis, even
+    if the pooled result (computed by the caller) improves."""
     fm, ffa, bm, bfa = fixed_broken(a0_pred, pred, y)
     net_point = (fm + ffa) - (bm + bfa)
+    cm, a0_cm = confusion_counts(y, pred), confusion_counts(y, a0_pred)
     net_boot, auprc_diff_boot = [], []
+    sens_diff_boot, spec_diff_boot, prec_diff_boot, f1_diff_boot = [], [], [], []
     for idx in boot_index_sets:
         yy, prd, a0p = y[idx], pred[idx], a0_pred[idx]
         fmb, ffab, bmb, bfab = fixed_broken(a0p, prd, yy)
@@ -328,12 +367,36 @@ def bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets):
             auprc_diff_boot.append(average_precision_score(yy, prob[idx]) - average_precision_score(yy, a0_prob[idx]))
         else:
             auprc_diff_boot.append(np.nan)
+        cmb, a0cmb = confusion_counts(yy, prd), confusion_counts(yy, a0p)
+        sens_diff_boot.append(cmb["sensitivity"] - a0cmb["sensitivity"])
+        spec_diff_boot.append(cmb["specificity"] - a0cmb["specificity"])
+        prec_diff_boot.append(cmb["precision"] - a0cmb["precision"])
+        f1_diff_boot.append(cmb["F1"] - a0cmb["F1"])
     net_boot = np.array(net_boot); auprc_diff_boot = np.array(auprc_diff_boot)
+
+    def ci95(v):
+        return [float(np.nanpercentile(v, 2.5)), float(np.nanpercentile(v, 97.5))]
+
+    sensitivity_change = cm["sensitivity"] - a0_cm["sensitivity"]
+    f1_change = cm["F1"] - a0_cm["F1"]
+    harm_reasons = []
+    if sensitivity_change < 0:
+        harm_reasons.append(f"sensitivity down {sensitivity_change:+.3f} vs A0")
+    if f1_change < 0:
+        harm_reasons.append(f"F1 down {f1_change:+.3f} vs A0")
+    if net_point < 0:
+        harm_reasons.append(f"net negative ({net_point})")
+
     stats = {
         "fixed_total": fm + ffa, "broken_total": bm + bfa, "net_point": int(net_point),
-        "net_95ci": [float(np.percentile(net_boot, 2.5)), float(np.percentile(net_boot, 97.5))],
+        "net_95ci": ci95(net_boot),
         "auprc_diff_point": float(average_precision_score(y, prob) - average_precision_score(y, a0_prob)),
-        "auprc_diff_95ci": [float(np.nanpercentile(auprc_diff_boot, 2.5)), float(np.nanpercentile(auprc_diff_boot, 97.5))],
+        "auprc_diff_95ci": ci95(auprc_diff_boot),
+        "sensitivity_change_vs_A0": sensitivity_change, "sensitivity_change_95ci": ci95(sens_diff_boot),
+        "specificity_change_vs_A0": cm["specificity"] - a0_cm["specificity"], "specificity_change_95ci": ci95(spec_diff_boot),
+        "precision_change_vs_A0": cm["precision"] - a0_cm["precision"], "precision_change_95ci": ci95(prec_diff_boot),
+        "F1_change_vs_A0": f1_change, "F1_change_95ci": ci95(f1_diff_boot),
+        "possible_harm": len(harm_reasons) > 0, "harm_reasons": harm_reasons,
     }
     return stats, net_boot, auprc_diff_boot
 
@@ -446,7 +509,9 @@ def cmd_score(args):
                 pooled_auprc_diff_boot[sysname].append(auprc_diff_boot)
                 pooled_fixed[sysname] += stats["fixed_total"]
                 pooled_broken[sysname] += stats["broken_total"]
-                print(f"  {name} {sysname}: F1={cm['F1']:.4f} NET={stats['net_point']} {stats['net_95ci']}", flush=True)
+                flag = " [POSSIBLE HARM: " + "; ".join(stats["harm_reasons"]) + "]" if stats["possible_harm"] else ""
+                print(f"  {name} {sysname}: F1={cm['F1']:.4f} spec={cm['specificity']:.4f} "
+                      f"NET={stats['net_point']} {stats['net_95ci']}{flag}", flush=True)
                 if sysname == "G":
                     fixed_idx, broken_idx = select_examples(42, a0_pred, pred, y)
                     for idx, kind in [(i, "fixed") for i in fixed_idx] + [(i, "broken") for i in broken_idx]:
@@ -461,6 +526,7 @@ def cmd_score(args):
             out["per_diagnosis"][name] = diag_out
 
         pooled = {}
+        diag_names = [d[2] for d in DIAGNOSES]
         for sysname in systems_present:
             pooled_net = pooled_net_boot[sysname]
             macro_auprc_diff_boot = np.nanmean(np.array(pooled_auprc_diff_boot[sysname]), axis=0)
@@ -471,7 +537,16 @@ def cmd_score(args):
                 "auprc_diff_point": float(np.nanmean(macro_auprc_diff_boot)),
                 "auprc_diff_95ci": [float(np.nanpercentile(macro_auprc_diff_boot, 2.5)),
                                     float(np.nanpercentile(macro_auprc_diff_boot, 97.5))],
+                "F1_macro": float(np.mean([out["per_diagnosis"][d][sysname]["F1"] for d in diag_names])),
+                "sensitivity_macro": float(np.mean([out["per_diagnosis"][d][sysname]["sensitivity"] for d in diag_names])),
+                "specificity_macro": float(np.mean([out["per_diagnosis"][d][sysname]["specificity"] for d in diag_names])),
+                "any_diagnosis_possible_harm": any(out["per_diagnosis"][d][sysname]["possible_harm"] for d in diag_names),
             }
+        pooled["A0"] = {
+            "F1_macro": float(np.mean([out["per_diagnosis"][d]["A0"]["F1"] for d in diag_names])),
+            "sensitivity_macro": float(np.mean([out["per_diagnosis"][d]["A0"]["sensitivity"] for d in diag_names])),
+            "specificity_macro": float(np.mean([out["per_diagnosis"][d]["A0"]["specificity"] for d in diag_names])),
+        }
         out["pooled"] = pooled
         report[label] = out
 

@@ -296,6 +296,35 @@ still not unlocked, `frozen-v1` still not created):
       0, fs already == the wave model's `TRAINED_FS`. No `#Dx`, no
       measurement, no classifier run - file reading only.
 
+Professor's review, 6 items, folds 1-8 only, no method changes/freeze/
+tag/unlock (2026-12-27):
+- [x] Diagnosis-wise tables (sensitivity/specificity/precision/F1/AUPRC/
+      fixed/broken/net/macro-F1, change-from-A0 CIs) + "possible harm"
+      flag, both classifiers (`scripts/36_diagnosis_wise_report.py`,
+      `results/36_diagnosis_wise_report.json`); same fields added to
+      `scripts/31_final_test.py`'s `score` step, numbers unchanged.
+- [x] Measurement agreement: bias/limits-of-agreement/Bland-Altman/
+      proportional-bias/missing-rate for PR,QRS,HR vs Uni-G and 12SL, plus
+      two impact checks (`scripts/37_measurement_agreement.py`,
+      `results/37_measurement_agreement.json`, plots in
+      `results/37_bland_altman/`). Wave model not corrected/retrained.
+- [x] Cardiologist review pack: 70 anonymized 12-lead images, shuffled,
+      blank answer form, separate answer key
+      (`scripts/38_cardiologist_review_pack.py`,
+      `results/38_cardiologist_review/`). 70% PTB-XL human-validated.
+- [x] Patient separation re-proven directly (0/45 fold pairs share a
+      patient) and bootstrap/effect-size statistics added
+      (`scripts/39_patient_separation_check.py`,
+      `scripts/40_effect_sizes.py`); bootstrap's no-retraining-variation
+      caveat and "several secondary comparisons" wording added to
+      `final_test_plan.md`.
+- [x] Label rule written into `final_test_plan.md`: main test scores
+      PTB-XL labels only, cardiologist pack never changes a label/cutoff/
+      method.
+- [x] Freeze list gap closed: `input_checksums` (weights, preprocessing,
+      measurement-extraction inputs, evaluation code) added to
+      `manifest.json` at freeze time; rehearsal confirms no number changed.
+
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
       folds 9/10 still locked, the real run also waits on the 3 gaps above

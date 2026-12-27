@@ -1,0 +1,1681 @@
+{
+  "ribeiro": {
+    "per_diagnosis": {
+      "1AVB": {
+        "n": 17418,
+        "n_positive": 634,
+        "A0": {
+          "TP": 384,
+          "FP": 379,
+          "FN": 250,
+          "TN": 16405,
+          "F1": 0.5497494631352899,
+          "sensitivity": 0.6056782334384858,
+          "specificity": 0.9774189704480457,
+          "precision": 0.5032765399737876,
+          "AUPRC": 0.5266369271666802
+        },
+        "C": {
+          "TP": 395,
+          "FP": 406,
+          "FN": 239,
+          "TN": 16378,
+          "F1": 0.5505226480836237,
+          "sensitivity": 0.6230283911671924,
+          "specificity": 0.9758102955195425,
+          "precision": 0.49313358302122345,
+          "AUPRC": 0.5302964834027257,
+          "fixed_total": 34,
+          "broken_total": 50,
+          "net_point": -16,
+          "net_95ci": [
+            -34.0,
+            0.024999999999977263
+          ],
+          "sensitivity_change_vs_A0": 0.017350157728706628,
+          "sensitivity_change_95ci": [
+            0.0032185895539932952,
+            0.03235608345902463
+          ],
+          "specificity_change_vs_A0": -0.0016086749285032509,
+          "specificity_change_95ci": [
+            -0.002567578232579018,
+            -0.0007162351176643849
+          ],
+          "precision_change_vs_A0": -0.010142956952564175,
+          "precision_change_95ci": [
+            -0.02146965098796634,
+            0.0002947035645384788
+          ],
+          "F1_change_vs_A0": 0.0007731849483337827,
+          "F1_change_95ci": [
+            -0.009753923927005923,
+            0.010706556994295527
+          ],
+          "AUPRC_change_vs_A0": 0.0036595562360455247,
+          "AUPRC_change_95ci": [
+            -0.0001791659993932631,
+            0.007743621970808729
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "net negative (-16)"
+          ]
+        },
+        "E": {
+          "TP": 382,
+          "FP": 377,
+          "FN": 252,
+          "TN": 16407,
+          "F1": 0.548456568557071,
+          "sensitivity": 0.6025236593059937,
+          "specificity": 0.9775381315538608,
+          "precision": 0.5032938076416338,
+          "AUPRC": 0.5282156503451163,
+          "fixed_total": 30,
+          "broken_total": 30,
+          "net_point": 0,
+          "net_95ci": [
+            -16.0,
+            14.0
+          ],
+          "sensitivity_change_vs_A0": -0.003154574132492094,
+          "sensitivity_change_95ci": [
+            -0.018463743676222555,
+            0.011292155425219887
+          ],
+          "specificity_change_vs_A0": 0.00011916110581511319,
+          "specificity_change_95ci": [
+            -0.0006551392361018287,
+            0.0007764473656888509
+          ],
+          "precision_change_vs_A0": 1.7267667846154744e-05,
+          "precision_change_95ci": [
+            -0.010870387488224323,
+            0.009234832872226949
+          ],
+          "F1_change_vs_A0": -0.001292894578218906,
+          "F1_change_95ci": [
+            -0.012474080856111505,
+            0.008905966898086039
+          ],
+          "AUPRC_change_vs_A0": 0.0015787231784361033,
+          "AUPRC_change_95ci": [
+            -0.0021357841999387534,
+            0.005493056451372904
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.003 vs A0",
+            "F1 down -0.001 vs A0"
+          ]
+        },
+        "G": {
+          "TP": 427,
+          "FP": 348,
+          "FN": 207,
+          "TN": 16436,
+          "F1": 0.6061036195883606,
+          "sensitivity": 0.6735015772870663,
+          "specificity": 0.9792659675881792,
+          "precision": 0.5509677419354839,
+          "AUPRC": 0.5737414995642707,
+          "fixed_total": 203,
+          "broken_total": 129,
+          "net_point": 74,
+          "net_95ci": [
+            38.0,
+            109.0
+          ],
+          "sensitivity_change_vs_A0": 0.06782334384858046,
+          "sensitivity_change_95ci": [
+            0.03570283882783881,
+            0.10188568993015445
+          ],
+          "specificity_change_vs_A0": 0.0018469971401334773,
+          "specificity_change_95ci": [
+            0.00011905617614974828,
+            0.003658394644873164
+          ],
+          "precision_change_vs_A0": 0.047691201961696295,
+          "precision_change_95ci": [
+            0.024224954116055415,
+            0.07139235601882671
+          ],
+          "F1_change_vs_A0": 0.056354156453070625,
+          "F1_change_95ci": [
+            0.03310107174574937,
+            0.07937582453916876
+          ],
+          "AUPRC_change_vs_A0": 0.04710457239759047,
+          "AUPRC_change_95ci": [
+            0.016991741104945616,
+            0.07666555372352937
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "H": {
+          "TP": 426,
+          "FP": 342,
+          "FN": 208,
+          "TN": 16442,
+          "F1": 0.6077032810271041,
+          "sensitivity": 0.6719242902208202,
+          "specificity": 0.9796234509056244,
+          "precision": 0.5546875,
+          "AUPRC": 0.5704387876831265,
+          "fixed_total": 187,
+          "broken_total": 108,
+          "net_point": 79,
+          "net_95ci": [
+            46.975,
+            112.0
+          ],
+          "sensitivity_change_vs_A0": 0.06624605678233442,
+          "sensitivity_change_95ci": [
+            0.03673974909681987,
+            0.09773719042448675
+          ],
+          "specificity_change_vs_A0": 0.002204480457578706,
+          "specificity_change_95ci": [
+            0.0005945303210463909,
+            0.0037585406283577928
+          ],
+          "precision_change_vs_A0": 0.05141096002621237,
+          "precision_change_95ci": [
+            0.03077485606640439,
+            0.07272411204816209
+          ],
+          "F1_change_vs_A0": 0.0579538178918142,
+          "F1_change_95ci": [
+            0.03732585410283407,
+            0.08102771582237174
+          ],
+          "AUPRC_change_vs_A0": 0.0438018605164463,
+          "AUPRC_change_95ci": [
+            0.013132359727912912,
+            0.07471012953461034
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G_lite_wave": {
+          "TP": 433,
+          "FP": 401,
+          "FN": 201,
+          "TN": 16383,
+          "F1": 0.5899182561307902,
+          "sensitivity": 0.6829652996845426,
+          "specificity": 0.9761081982840801,
+          "precision": 0.5191846522781774,
+          "AUPRC": 0.5428357734575844,
+          "fixed_total": 128,
+          "broken_total": 101,
+          "net_point": 27,
+          "net_95ci": [
+            -3.0,
+            56.0
+          ],
+          "sensitivity_change_vs_A0": 0.07728706624605675,
+          "sensitivity_change_95ci": [
+            0.052464098621282804,
+            0.10430838699504585
+          ],
+          "specificity_change_vs_A0": -0.001310772163965579,
+          "specificity_change_95ci": [
+            -0.0028583338295717934,
+            0.00024132043575402363
+          ],
+          "precision_change_vs_A0": 0.01590811230438982,
+          "precision_change_95ci": [
+            -0.0016689106977076553,
+            0.03415559237713406
+          ],
+          "F1_change_vs_A0": 0.040168792995500247,
+          "F1_change_95ci": [
+            0.022211735258880073,
+            0.058174846551320575
+          ],
+          "AUPRC_change_vs_A0": 0.01619884629090418,
+          "AUPRC_change_95ci": [
+            -0.010315800849906203,
+            0.04583602129878803
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        }
+      },
+      "CRBBB": {
+        "n": 17418,
+        "n_positive": 432,
+        "A0": {
+          "TP": 402,
+          "FP": 162,
+          "FN": 30,
+          "TN": 16824,
+          "F1": 0.8072289156626506,
+          "sensitivity": 0.9305555555555556,
+          "specificity": 0.9904627340162486,
+          "precision": 0.7127659574468085,
+          "AUPRC": 0.8051983798505646
+        },
+        "C": {
+          "TP": 409,
+          "FP": 148,
+          "FN": 23,
+          "TN": 16838,
+          "F1": 0.8270980788675429,
+          "sensitivity": 0.9467592592592593,
+          "specificity": 0.991286942187684,
+          "precision": 0.7342908438061041,
+          "AUPRC": 0.8188883423779836,
+          "fixed_total": 39,
+          "broken_total": 18,
+          "net_point": 21,
+          "net_95ci": [
+            5.0,
+            36.0
+          ],
+          "sensitivity_change_vs_A0": 0.01620370370370372,
+          "sensitivity_change_95ci": [
+            -0.004938884293723048,
+            0.03846371882086165
+          ],
+          "specificity_change_vs_A0": 0.0008242081714353588,
+          "specificity_change_95ci": [
+            0.00011714746327876058,
+            0.0015269935147768114
+          ],
+          "precision_change_vs_A0": 0.021524886359295614,
+          "precision_change_95ci": [
+            0.005066638921453384,
+            0.037574667476310684
+          ],
+          "F1_change_vs_A0": 0.019869163204892293,
+          "F1_change_95ci": [
+            0.005026279872239803,
+            0.03427781956567499
+          ],
+          "AUPRC_change_vs_A0": 0.013689962527418942,
+          "AUPRC_change_95ci": [
+            -0.0072650647884913875,
+            0.034781933886375856
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "E": {
+          "TP": 392,
+          "FP": 119,
+          "FN": 40,
+          "TN": 16867,
+          "F1": 0.8313891834570519,
+          "sensitivity": 0.9074074074074074,
+          "specificity": 0.9929942305428,
+          "precision": 0.7671232876712328,
+          "AUPRC": 0.8513351884506781,
+          "fixed_total": 61,
+          "broken_total": 28,
+          "net_point": 33,
+          "net_95ci": [
+            13.975000000000001,
+            53.02499999999998
+          ],
+          "sensitivity_change_vs_A0": -0.02314814814814814,
+          "sensitivity_change_95ci": [
+            -0.04773200757575747,
+            0.0023430382364612997
+          ],
+          "specificity_change_vs_A0": 0.00253149652655138,
+          "specificity_change_95ci": [
+            0.0015818296532453923,
+            0.0035263998050989757
+          ],
+          "precision_change_vs_A0": 0.05435733022442435,
+          "precision_change_95ci": [
+            0.03229523900521796,
+            0.07679101348624641
+          ],
+          "F1_change_vs_A0": 0.02416026779440128,
+          "F1_change_95ci": [
+            0.005960779673954045,
+            0.04361860091723147
+          ],
+          "AUPRC_change_vs_A0": 0.04613680860011349,
+          "AUPRC_change_95ci": [
+            0.006340400311654693,
+            0.08865215293801737
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.023 vs A0"
+          ]
+        },
+        "G": {
+          "TP": 389,
+          "FP": 107,
+          "FN": 43,
+          "TN": 16879,
+          "F1": 0.8383620689655172,
+          "sensitivity": 0.9004629629629629,
+          "specificity": 0.9937006946897445,
+          "precision": 0.7842741935483871,
+          "AUPRC": 0.8589242626437434,
+          "fixed_total": 75,
+          "broken_total": 33,
+          "net_point": 42,
+          "net_95ci": [
+            20.0,
+            64.04999999999995
+          ],
+          "sensitivity_change_vs_A0": -0.03009259259259267,
+          "sensitivity_change_95ci": [
+            -0.05839498072664648,
+            0.0
+          ],
+          "specificity_change_vs_A0": 0.00323796067349591,
+          "specificity_change_95ci": [
+            0.0021849609247239304,
+            0.0043441764487623935
+          ],
+          "precision_change_vs_A0": 0.07150823610157864,
+          "precision_change_95ci": [
+            0.047453489666655975,
+            0.09770691985555553
+          ],
+          "F1_change_vs_A0": 0.03113315330286659,
+          "F1_change_95ci": [
+            0.009913097580966567,
+            0.0544595764021452
+          ],
+          "AUPRC_change_vs_A0": 0.0537258827931788,
+          "AUPRC_change_95ci": [
+            0.009916200245401125,
+            0.10154321665976747
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.030 vs A0"
+          ]
+        },
+        "H": {
+          "TP": 382,
+          "FP": 122,
+          "FN": 50,
+          "TN": 16864,
+          "F1": 0.8162393162393162,
+          "sensitivity": 0.8842592592592593,
+          "specificity": 0.9928176145060639,
+          "precision": 0.7579365079365079,
+          "AUPRC": 0.8797630146119868,
+          "fixed_total": 56,
+          "broken_total": 36,
+          "net_point": 20,
+          "net_95ci": [
+            -1.0,
+            39.0
+          ],
+          "sensitivity_change_vs_A0": -0.04629629629629628,
+          "sensitivity_change_95ci": [
+            -0.07812747753699789,
+            -0.017092134157384812
+          ],
+          "specificity_change_vs_A0": 0.0023548804898152476,
+          "specificity_change_95ci": [
+            0.0015284879441900905,
+            0.003176540719319856
+          ],
+          "precision_change_vs_A0": 0.045170550489699424,
+          "precision_change_95ci": [
+            0.024729598798470233,
+            0.06445065317363739
+          ],
+          "F1_change_vs_A0": 0.009010400576665578,
+          "F1_change_95ci": [
+            -0.013553888603093974,
+            0.02866860482500718
+          ],
+          "AUPRC_change_vs_A0": 0.07456463476142217,
+          "AUPRC_change_95ci": [
+            0.034506782253702906,
+            0.11482442644467133
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.046 vs A0"
+          ]
+        },
+        "G_lite_wave": {
+          "TP": 402,
+          "FP": 143,
+          "FN": 30,
+          "TN": 16843,
+          "F1": 0.8229273285568065,
+          "sensitivity": 0.9305555555555556,
+          "specificity": 0.9915813022489108,
+          "precision": 0.7376146788990826,
+          "AUPRC": 0.8538842150736878,
+          "fixed_total": 42,
+          "broken_total": 23,
+          "net_point": 19,
+          "net_95ci": [
+            3.0,
+            35.0
+          ],
+          "sensitivity_change_vs_A0": 0.0,
+          "sensitivity_change_95ci": [
+            -0.022175418150213018,
+            0.02019212927168707
+          ],
+          "specificity_change_vs_A0": 0.0011185682326622093,
+          "specificity_change_95ci": [
+            0.00029588426017255754,
+            0.0019380443210114616
+          ],
+          "precision_change_vs_A0": 0.024848721452274125,
+          "precision_change_95ci": [
+            0.006247325577273866,
+            0.043164104229007225
+          ],
+          "F1_change_vs_A0": 0.015698412894155855,
+          "F1_change_95ci": [
+            6.0357013310849444e-05,
+            0.03154654182516201
+          ],
+          "AUPRC_change_vs_A0": 0.0486858352231232,
+          "AUPRC_change_95ci": [
+            0.015709963959598023,
+            0.0798287314961728
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        }
+      },
+      "CLBBB": {
+        "n": 17418,
+        "n_positive": 428,
+        "A0": {
+          "TP": 370,
+          "FP": 63,
+          "FN": 58,
+          "TN": 16927,
+          "F1": 0.859465737514518,
+          "sensitivity": 0.8644859813084113,
+          "specificity": 0.996291936433196,
+          "precision": 0.8545034642032333,
+          "AUPRC": 0.9221992996941418
+        },
+        "C": {
+          "TP": 387,
+          "FP": 60,
+          "FN": 41,
+          "TN": 16930,
+          "F1": 0.8845714285714286,
+          "sensitivity": 0.9042056074766355,
+          "specificity": 0.9964685108887581,
+          "precision": 0.8657718120805369,
+          "AUPRC": 0.9307620167370516,
+          "fixed_total": 45,
+          "broken_total": 25,
+          "net_point": 20,
+          "net_95ci": [
+            2.0,
+            36.02499999999998
+          ],
+          "sensitivity_change_vs_A0": 0.03971962616822422,
+          "sensitivity_change_95ci": [
+            0.0137923125593167,
+            0.06757230361202321
+          ],
+          "specificity_change_vs_A0": 0.00017657445556207296,
+          "specificity_change_95ci": [
+            -0.0005849159179417806,
+            0.0008834234856044009
+          ],
+          "precision_change_vs_A0": 0.011268347877303575,
+          "precision_change_95ci": [
+            -0.013565799107929277,
+            0.035708998811425155
+          ],
+          "F1_change_vs_A0": 0.025105691056910517,
+          "F1_change_95ci": [
+            0.0049858011622807815,
+            0.04394032714905676
+          ],
+          "AUPRC_change_vs_A0": 0.008562717042909784,
+          "AUPRC_change_95ci": [
+            -0.0016408718726202115,
+            0.018791555707269772
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "E": {
+          "TP": 381,
+          "FP": 54,
+          "FN": 47,
+          "TN": 16936,
+          "F1": 0.8829663962920047,
+          "sensitivity": 0.8901869158878505,
+          "specificity": 0.9968216597998822,
+          "precision": 0.8758620689655172,
+          "AUPRC": 0.9331830605589698,
+          "fixed_total": 36,
+          "broken_total": 16,
+          "net_point": 20,
+          "net_95ci": [
+            5.0,
+            35.0
+          ],
+          "sensitivity_change_vs_A0": 0.025700934579439227,
+          "sensitivity_change_95ci": [
+            0.0,
+            0.050402298850574734
+          ],
+          "specificity_change_vs_A0": 0.0005297233666862189,
+          "specificity_change_95ci": [
+            -5.888015924587209e-05,
+            0.0011206910581524731
+          ],
+          "precision_change_vs_A0": 0.021358604762283906,
+          "precision_change_95ci": [
+            0.0006803018422851835,
+            0.04243367634512231
+          ],
+          "F1_change_vs_A0": 0.023500658777486638,
+          "F1_change_95ci": [
+            0.005566381428343692,
+            0.041117638601919276
+          ],
+          "AUPRC_change_vs_A0": 0.010983760864827996,
+          "AUPRC_change_95ci": [
+            -0.0018290576732279795,
+            0.025540071892033167
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G": {
+          "TP": 394,
+          "FP": 53,
+          "FN": 34,
+          "TN": 16937,
+          "F1": 0.9005714285714286,
+          "sensitivity": 0.9205607476635514,
+          "specificity": 0.9968805179517363,
+          "precision": 0.8814317673378076,
+          "AUPRC": 0.9391772198431383,
+          "fixed_total": 57,
+          "broken_total": 23,
+          "net_point": 34,
+          "net_95ci": [
+            16.0,
+            53.0
+          ],
+          "sensitivity_change_vs_A0": 0.05607476635514019,
+          "sensitivity_change_95ci": [
+            0.02883771929824562,
+            0.0864560578763653
+          ],
+          "specificity_change_vs_A0": 0.0005885815185402432,
+          "specificity_change_95ci": [
+            -0.0001770645356116818,
+            0.0014101451556281924
+          ],
+          "precision_change_vs_A0": 0.026928303134574283,
+          "precision_change_95ci": [
+            0.00014293824566396503,
+            0.054590007100551584
+          ],
+          "F1_change_vs_A0": 0.04110569105691053,
+          "F1_change_95ci": [
+            0.019994560205200504,
+            0.062451749639249585
+          ],
+          "AUPRC_change_vs_A0": 0.01697792014899646,
+          "AUPRC_change_95ci": [
+            -0.0007045419553044072,
+            0.033387739860882476
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "H": {
+          "TP": 384,
+          "FP": 56,
+          "FN": 44,
+          "TN": 16934,
+          "F1": 0.8847926267281107,
+          "sensitivity": 0.897196261682243,
+          "specificity": 0.9967039434961742,
+          "precision": 0.8727272727272727,
+          "AUPRC": 0.9386618797219517,
+          "fixed_total": 43,
+          "broken_total": 22,
+          "net_point": 21,
+          "net_95ci": [
+            4.975000000000001,
+            38.0
+          ],
+          "sensitivity_change_vs_A0": 0.032710280373831724,
+          "sensitivity_change_95ci": [
+            0.009089880707527823,
+            0.057936262104998554
+          ],
+          "specificity_change_vs_A0": 0.00041200706297817025,
+          "specificity_change_95ci": [
+            -0.0002944471681056021,
+            0.0012368858268847177
+          ],
+          "precision_change_vs_A0": 0.018223808524039375,
+          "precision_change_95ci": [
+            -0.00575371108380116,
+            0.046657476899748224
+          ],
+          "F1_change_vs_A0": 0.025326889213592607,
+          "F1_change_95ci": [
+            0.006562718474516308,
+            0.04514432731161326
+          ],
+          "AUPRC_change_vs_A0": 0.01646258002780987,
+          "AUPRC_change_95ci": [
+            0.001615930398342716,
+            0.03148874105271734
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G_lite_wave": {
+          "TP": 379,
+          "FP": 39,
+          "FN": 49,
+          "TN": 16951,
+          "F1": 0.8959810874704491,
+          "sensitivity": 0.8855140186915887,
+          "specificity": 0.9977045320776927,
+          "precision": 0.9066985645933014,
+          "AUPRC": 0.9447327870769957,
+          "fixed_total": 53,
+          "broken_total": 20,
+          "net_point": 33,
+          "net_95ci": [
+            15.0,
+            52.02499999999998
+          ],
+          "sensitivity_change_vs_A0": 0.02102803738317749,
+          "sensitivity_change_95ci": [
+            -0.0049884710334715116,
+            0.04762203876525489
+          ],
+          "specificity_change_vs_A0": 0.0014125956444966947,
+          "specificity_change_95ci": [
+            0.0006462026290216166,
+            0.0022498210708326856
+          ],
+          "precision_change_vs_A0": 0.05219510039006814,
+          "precision_change_95ci": [
+            0.02543424829059732,
+            0.08295504116573532
+          ],
+          "F1_change_vs_A0": 0.03651534995593109,
+          "F1_change_95ci": [
+            0.015462926527235054,
+            0.05802693964143055
+          ],
+          "AUPRC_change_vs_A0": 0.02253348738285388,
+          "AUPRC_change_95ci": [
+            0.009152525794304447,
+            0.038500741176807025
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        }
+      }
+    },
+    "pooled": {
+      "C": {
+        "F1_macro": 0.7540640518408651,
+        "sensitivity_macro": 0.824664419301029,
+        "specificity_macro": 0.9878552495319948,
+        "fixed_total": 118,
+        "broken_total": 93,
+        "net_point": 25,
+        "net_95ci": [
+          -6.0,
+          53.0
+        ],
+        "AUPRC_change_point": 0.0084005745333942,
+        "AUPRC_change_95ci": [
+          0.000707173482117246,
+          0.016066755567126438
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "E": {
+        "F1_macro": 0.7542707161020425,
+        "sensitivity_macro": 0.8000393275337506,
+        "specificity_macro": 0.9891180072988477,
+        "fixed_total": 127,
+        "broken_total": 74,
+        "net_point": 53,
+        "net_95ci": [
+          23.0,
+          81.0
+        ],
+        "AUPRC_change_point": 0.019712493477504936,
+        "AUPRC_change_95ci": [
+          0.005804075037565769,
+          0.034518835625128634
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "G": {
+        "F1_macro": 0.7816790390417688,
+        "sensitivity_macro": 0.831508429304527,
+        "specificity_macro": 0.9899490600765533,
+        "fixed_total": 335,
+        "broken_total": 185,
+        "net_point": 150,
+        "net_95ci": [
+          102.975,
+          196.0
+        ],
+        "AUPRC_change_point": 0.0395879668329296,
+        "AUPRC_change_95ci": [
+          0.021313584917717527,
+          0.057454745265462945
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "H": {
+        "F1_macro": 0.769578407998177,
+        "sensitivity_macro": 0.8177932703874409,
+        "specificity_macro": 0.9897150029692875,
+        "fixed_total": 286,
+        "broken_total": 166,
+        "net_point": 120,
+        "net_95ci": [
+          78.0,
+          163.0
+        ],
+        "AUPRC_change_point": 0.04456620008600618,
+        "AUPRC_change_95ci": [
+          0.028873921867256028,
+          0.060779967442787734
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "G_lite_wave": {
+        "F1_macro": 0.7696088907193487,
+        "sensitivity_macro": 0.8330116246438957,
+        "specificity_macro": 0.9884646775368946,
+        "fixed_total": 223,
+        "broken_total": 144,
+        "net_point": 79,
+        "net_95ci": [
+          40.975,
+          119.02499999999998
+        ],
+        "AUPRC_change_point": 0.02900197282260385,
+        "AUPRC_change_95ci": [
+          0.014016058961781533,
+          0.0442100900376209
+        ],
+        "any_diagnosis_possible_harm": false
+      },
+      "A0": {
+        "F1_macro": 0.7388147054374862,
+        "sensitivity_macro": 0.8002399234341508,
+        "specificity_macro": 0.9880578802991634
+      }
+    }
+  },
+  "resnet": {
+    "per_diagnosis": {
+      "1AVB": {
+        "n": 17418,
+        "n_positive": 634,
+        "A0": {
+          "TP": 420,
+          "FP": 435,
+          "FN": 214,
+          "TN": 16349,
+          "F1": 0.5641370047011417,
+          "sensitivity": 0.6624605678233438,
+          "specificity": 0.974082459485224,
+          "precision": 0.49122807017543857,
+          "AUPRC": 0.512057244107623
+        },
+        "C": {
+          "TP": 385,
+          "FP": 334,
+          "FN": 249,
+          "TN": 16450,
+          "F1": 0.5691056910569106,
+          "sensitivity": 0.6072555205047319,
+          "specificity": 0.9801000953288846,
+          "precision": 0.5354659248956884,
+          "AUPRC": 0.5313336687910265,
+          "fixed_total": 149,
+          "broken_total": 83,
+          "net_point": 66,
+          "net_95ci": [
+            35.0,
+            97.0
+          ],
+          "sensitivity_change_vs_A0": -0.05520504731861198,
+          "sensitivity_change_95ci": [
+            -0.08136427452004694,
+            -0.027990655992657383
+          ],
+          "specificity_change_vs_A0": 0.0060176358436606625,
+          "specificity_change_95ci": [
+            0.004365963465624875,
+            0.007628244031135541
+          ],
+          "precision_change_vs_A0": 0.04423785472024988,
+          "precision_change_95ci": [
+            0.024644716974789753,
+            0.06453329042843578
+          ],
+          "F1_change_vs_A0": 0.004968686355768859,
+          "F1_change_95ci": [
+            -0.014588849941992551,
+            0.025239062891789225
+          ],
+          "AUPRC_change_vs_A0": 0.019276424683403515,
+          "AUPRC_change_95ci": [
+            -0.0009754261694953938,
+            0.03943485848448318
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.055 vs A0"
+          ]
+        },
+        "E": {
+          "TP": 425,
+          "FP": 408,
+          "FN": 209,
+          "TN": 16376,
+          "F1": 0.5794137695978187,
+          "sensitivity": 0.6703470031545742,
+          "specificity": 0.9756911344137273,
+          "precision": 0.5102040816326531,
+          "AUPRC": 0.530306591736715,
+          "fixed_total": 87,
+          "broken_total": 55,
+          "net_point": 32,
+          "net_95ci": [
+            8.975000000000001,
+            54.0
+          ],
+          "sensitivity_change_vs_A0": 0.007886435331230346,
+          "sensitivity_change_95ci": [
+            -0.01116788151904212,
+            0.02769495848551933
+          ],
+          "specificity_change_vs_A0": 0.001608674928503362,
+          "specificity_change_95ci": [
+            0.00042091187506244356,
+            0.0028012596607781765
+          ],
+          "precision_change_vs_A0": 0.018976011457214503,
+          "precision_change_95ci": [
+            0.005162866913813568,
+            0.03169868840163013
+          ],
+          "F1_change_vs_A0": 0.015276764896676953,
+          "F1_change_95ci": [
+            0.0006603528806039762,
+            0.028342761251092894
+          ],
+          "AUPRC_change_vs_A0": 0.018249347629092028,
+          "AUPRC_change_95ci": [
+            5.520392841852629e-05,
+            0.03552101547314721
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G": {
+          "TP": 413,
+          "FP": 402,
+          "FN": 221,
+          "TN": 16382,
+          "F1": 0.5700483091787439,
+          "sensitivity": 0.6514195583596214,
+          "specificity": 0.9760486177311726,
+          "precision": 0.5067484662576687,
+          "AUPRC": 0.533778277685936,
+          "fixed_total": 93,
+          "broken_total": 67,
+          "net_point": 26,
+          "net_95ci": [
+            2.0,
+            51.0
+          ],
+          "sensitivity_change_vs_A0": -0.01104100946372244,
+          "sensitivity_change_95ci": [
+            -0.029995244040187913,
+            0.00776797403313284
+          ],
+          "specificity_change_vs_A0": 0.0019661582459485905,
+          "specificity_change_95ci": [
+            0.000717959916958752,
+            0.0032777897697233325
+          ],
+          "precision_change_vs_A0": 0.015520396082230103,
+          "precision_change_95ci": [
+            0.0012032005146732972,
+            0.03040406081137883
+          ],
+          "F1_change_vs_A0": 0.005911304477602242,
+          "F1_change_95ci": [
+            -0.008652833679958505,
+            0.020228800747452227
+          ],
+          "AUPRC_change_vs_A0": 0.02172103357831301,
+          "AUPRC_change_95ci": [
+            0.0019634883672968173,
+            0.0405145974142501
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.011 vs A0"
+          ]
+        },
+        "H": {
+          "TP": 393,
+          "FP": 381,
+          "FN": 241,
+          "TN": 16403,
+          "F1": 0.5582386363636364,
+          "sensitivity": 0.6198738170347003,
+          "specificity": 0.9772998093422307,
+          "precision": 0.5077519379844961,
+          "AUPRC": 0.522375207921945,
+          "fixed_total": 94,
+          "broken_total": 67,
+          "net_point": 27,
+          "net_95ci": [
+            3.0,
+            52.0
+          ],
+          "sensitivity_change_vs_A0": -0.04258675078864349,
+          "sensitivity_change_95ci": [
+            -0.0665586817029125,
+            -0.017740509283269337
+          ],
+          "specificity_change_vs_A0": 0.003217349857006724,
+          "specificity_change_95ci": [
+            0.002077971459889932,
+            0.004557353071800823
+          ],
+          "precision_change_vs_A0": 0.01652386780905757,
+          "precision_change_95ci": [
+            0.0022108889394397814,
+            0.032605953872670373
+          ],
+          "F1_change_vs_A0": -0.005898368337505344,
+          "F1_change_95ci": [
+            -0.021913502822197773,
+            0.011109615414236766
+          ],
+          "AUPRC_change_vs_A0": 0.01031796381432204,
+          "AUPRC_change_95ci": [
+            -0.02048762141523697,
+            0.03677913083188128
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.043 vs A0",
+            "F1 down -0.006 vs A0"
+          ]
+        },
+        "G_lite_wave": {
+          "TP": 421,
+          "FP": 449,
+          "FN": 213,
+          "TN": 16335,
+          "F1": 0.5598404255319149,
+          "sensitivity": 0.6640378548895899,
+          "specificity": 0.9732483317445186,
+          "precision": 0.4839080459770115,
+          "AUPRC": 0.5093775958855836,
+          "fixed_total": 33,
+          "broken_total": 46,
+          "net_point": -13,
+          "net_95ci": [
+            -30.025,
+            4.0
+          ],
+          "sensitivity_change_vs_A0": 0.001577287066246047,
+          "sensitivity_change_95ci": [
+            -0.0138157318141981,
+            0.01683715325847298
+          ],
+          "specificity_change_vs_A0": -0.0008341277407053482,
+          "specificity_change_95ci": [
+            -0.0016196316544727029,
+            -5.937106496674283e-05
+          ],
+          "precision_change_vs_A0": -0.007320024198427089,
+          "precision_change_95ci": [
+            -0.017444740827221007,
+            0.002263617204287415
+          ],
+          "F1_change_vs_A0": -0.004296579169226766,
+          "F1_change_95ci": [
+            -0.01500244893518236,
+            0.006321285301196332
+          ],
+          "AUPRC_change_vs_A0": -0.002679648222039366,
+          "AUPRC_change_95ci": [
+            -0.01640450153056503,
+            0.011305130102730425
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "F1 down -0.004 vs A0",
+            "net negative (-13)"
+          ]
+        }
+      },
+      "CRBBB": {
+        "n": 17418,
+        "n_positive": 432,
+        "A0": {
+          "TP": 408,
+          "FP": 136,
+          "FN": 24,
+          "TN": 16850,
+          "F1": 0.8360655737704918,
+          "sensitivity": 0.9444444444444444,
+          "specificity": 0.9919934063346285,
+          "precision": 0.75,
+          "AUPRC": 0.795043297864958
+        },
+        "C": {
+          "TP": 397,
+          "FP": 131,
+          "FN": 35,
+          "TN": 16855,
+          "F1": 0.8270833333333333,
+          "sensitivity": 0.9189814814814815,
+          "specificity": 0.9922877663958554,
+          "precision": 0.7518939393939394,
+          "AUPRC": 0.863762422254911,
+          "fixed_total": 15,
+          "broken_total": 21,
+          "net_point": -6,
+          "net_95ci": [
+            -18.0,
+            6.0
+          ],
+          "sensitivity_change_vs_A0": -0.02546296296296291,
+          "sensitivity_change_95ci": [
+            -0.04330226225387524,
+            -0.010599074690243068
+          ],
+          "specificity_change_vs_A0": 0.00029436006122685043,
+          "specificity_change_95ci": [
+            -0.00029545252759524964,
+            0.0008819443952644973
+          ],
+          "precision_change_vs_A0": 0.0018939393939394478,
+          "precision_change_95ci": [
+            -0.0133813356705377,
+            0.015866100537858797
+          ],
+          "F1_change_vs_A0": -0.008982240437158562,
+          "F1_change_95ci": [
+            -0.02116598991934756,
+            0.0022905849043664207
+          ],
+          "AUPRC_change_vs_A0": 0.06871912438995298,
+          "AUPRC_change_95ci": [
+            0.04382532162010097,
+            0.09486523825703747
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.025 vs A0",
+            "F1 down -0.009 vs A0",
+            "net negative (-6)"
+          ]
+        },
+        "E": {
+          "TP": 400,
+          "FP": 116,
+          "FN": 32,
+          "TN": 16870,
+          "F1": 0.8438818565400844,
+          "sensitivity": 0.9259259259259259,
+          "specificity": 0.9931708465795361,
+          "precision": 0.7751937984496124,
+          "AUPRC": 0.8480668655409627,
+          "fixed_total": 33,
+          "broken_total": 21,
+          "net_point": 12,
+          "net_95ci": [
+            -3.0,
+            26.0
+          ],
+          "sensitivity_change_vs_A0": -0.01851851851851849,
+          "sensitivity_change_95ci": [
+            -0.038763237720185265,
+            0.0
+          ],
+          "specificity_change_vs_A0": 0.0011774402449076238,
+          "specificity_change_95ci": [
+            0.0004662768016696129,
+            0.0018865088609446024
+          ],
+          "precision_change_vs_A0": 0.025193798449612448,
+          "precision_change_95ci": [
+            0.007924396559133698,
+            0.04324734279454957
+          ],
+          "F1_change_vs_A0": 0.007816282769592564,
+          "F1_change_95ci": [
+            -0.006688447225770886,
+            0.021735049907319552
+          ],
+          "AUPRC_change_vs_A0": 0.05302356767600469,
+          "AUPRC_change_95ci": [
+            0.013831610730445747,
+            0.0932730651854897
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.019 vs A0"
+          ]
+        },
+        "G": {
+          "TP": 397,
+          "FP": 112,
+          "FN": 35,
+          "TN": 16874,
+          "F1": 0.8437832093517534,
+          "sensitivity": 0.9189814814814815,
+          "specificity": 0.9934063346285176,
+          "precision": 0.7799607072691552,
+          "AUPRC": 0.8497297397081182,
+          "fixed_total": 33,
+          "broken_total": 20,
+          "net_point": 13,
+          "net_95ci": [
+            -1.0,
+            27.0
+          ],
+          "sensitivity_change_vs_A0": -0.02546296296296291,
+          "sensitivity_change_95ci": [
+            -0.04493068987749845,
+            -0.006786186384666202
+          ],
+          "specificity_change_vs_A0": 0.0014129282938890597,
+          "specificity_change_95ci": [
+            0.0007107533202018401,
+            0.002107123837313071
+          ],
+          "precision_change_vs_A0": 0.02996070726915523,
+          "precision_change_95ci": [
+            0.012590612842986395,
+            0.04614262370217425
+          ],
+          "F1_change_vs_A0": 0.007717635581261595,
+          "F1_change_95ci": [
+            -0.007061173415913724,
+            0.021719486590599413
+          ],
+          "AUPRC_change_vs_A0": 0.05468644184316018,
+          "AUPRC_change_95ci": [
+            0.014010103004094637,
+            0.09486626011196897
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.025 vs A0"
+          ]
+        },
+        "H": {
+          "TP": 392,
+          "FP": 113,
+          "FN": 40,
+          "TN": 16873,
+          "F1": 0.8367129135538954,
+          "sensitivity": 0.9074074074074074,
+          "specificity": 0.9933474626162723,
+          "precision": 0.7762376237623763,
+          "AUPRC": 0.8655477916397811,
+          "fixed_total": 25,
+          "broken_total": 18,
+          "net_point": 7,
+          "net_95ci": [
+            -5.0,
+            19.0
+          ],
+          "sensitivity_change_vs_A0": -0.03703703703703698,
+          "sensitivity_change_95ci": [
+            -0.055690944786072394,
+            -0.020360841853671423
+          ],
+          "specificity_change_vs_A0": 0.0013540562816437562,
+          "specificity_change_95ci": [
+            0.0008205224482445179,
+            0.0019915456123525102
+          ],
+          "precision_change_vs_A0": 0.02623762376237626,
+          "precision_change_95ci": [
+            0.012473212904642903,
+            0.04201886570439496
+          ],
+          "F1_change_vs_A0": 0.0006473397834035888,
+          "F1_change_95ci": [
+            -0.01235635891848837,
+            0.012227641967276145
+          ],
+          "AUPRC_change_vs_A0": 0.07050449377482315,
+          "AUPRC_change_95ci": [
+            0.033787976111961104,
+            0.10244257638354966
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.037 vs A0"
+          ]
+        },
+        "G_lite_wave": {
+          "TP": 403,
+          "FP": 119,
+          "FN": 29,
+          "TN": 16867,
+          "F1": 0.8448637316561844,
+          "sensitivity": 0.9328703703703703,
+          "specificity": 0.9929942305428,
+          "precision": 0.7720306513409961,
+          "AUPRC": 0.8753552776260799,
+          "fixed_total": 26,
+          "broken_total": 14,
+          "net_point": 12,
+          "net_95ci": [
+            -1.0,
+            25.0
+          ],
+          "sensitivity_change_vs_A0": -0.01157407407407407,
+          "sensitivity_change_95ci": [
+            -0.028439404197698106,
+            0.002751925545571222
+          ],
+          "specificity_change_vs_A0": 0.0010008242081714913,
+          "specificity_change_95ci": [
+            0.00041035691618366844,
+            0.0016482319791055965
+          ],
+          "precision_change_vs_A0": 0.022030651340996132,
+          "precision_change_95ci": [
+            0.007111872493307459,
+            0.03868126194672394
+          ],
+          "F1_change_vs_A0": 0.008798157885692603,
+          "F1_change_95ci": [
+            -0.004617170620739838,
+            0.021564525856446474
+          ],
+          "AUPRC_change_vs_A0": 0.08031197976112192,
+          "AUPRC_change_95ci": [
+            0.05109019361981301,
+            0.10710094832963579
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.012 vs A0"
+          ]
+        }
+      },
+      "CLBBB": {
+        "n": 17418,
+        "n_positive": 428,
+        "A0": {
+          "TP": 383,
+          "FP": 53,
+          "FN": 45,
+          "TN": 16937,
+          "F1": 0.8865740740740741,
+          "sensitivity": 0.8948598130841121,
+          "specificity": 0.9968805179517363,
+          "precision": 0.8784403669724771,
+          "AUPRC": 0.8930474444714743
+        },
+        "C": {
+          "TP": 381,
+          "FP": 55,
+          "FN": 47,
+          "TN": 16935,
+          "F1": 0.8819444444444444,
+          "sensitivity": 0.8901869158878505,
+          "specificity": 0.9967628016480282,
+          "precision": 0.8738532110091743,
+          "AUPRC": 0.950426376163419,
+          "fixed_total": 29,
+          "broken_total": 33,
+          "net_point": -4,
+          "net_95ci": [
+            -21.0,
+            14.0
+          ],
+          "sensitivity_change_vs_A0": -0.004672897196261627,
+          "sensitivity_change_95ci": [
+            -0.029338916256157622,
+            0.020572247215081378
+          ],
+          "specificity_change_vs_A0": -0.00011771630370804864,
+          "specificity_change_95ci": [
+            -0.000887654096912105,
+            0.0007027400280862877
+          ],
+          "precision_change_vs_A0": -0.004587155963302725,
+          "precision_change_95ci": [
+            -0.03228838057940424,
+            0.02344087614340424
+          ],
+          "F1_change_vs_A0": -0.00462962962962965,
+          "F1_change_95ci": [
+            -0.02536229030566623,
+            0.015517100085668322
+          ],
+          "AUPRC_change_vs_A0": 0.057378931691944635,
+          "AUPRC_change_95ci": [
+            0.029574790883678804,
+            0.08734439852763437
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "sensitivity down -0.005 vs A0",
+            "F1 down -0.005 vs A0",
+            "net negative (-4)"
+          ]
+        },
+        "E": {
+          "TP": 389,
+          "FP": 58,
+          "FN": 39,
+          "TN": 16932,
+          "F1": 0.8891428571428571,
+          "sensitivity": 0.9088785046728972,
+          "specificity": 0.9965862271924661,
+          "precision": 0.8702460850111857,
+          "AUPRC": 0.9292493615996913,
+          "fixed_total": 20,
+          "broken_total": 19,
+          "net_point": 1,
+          "net_95ci": [
+            -12.0,
+            14.0
+          ],
+          "sensitivity_change_vs_A0": 0.014018691588785104,
+          "sensitivity_change_95ci": [
+            -0.00468439178950269,
+            0.03357840754423489
+          ],
+          "specificity_change_vs_A0": -0.0002942907592701216,
+          "specificity_change_95ci": [
+            -0.0008261585409460564,
+            0.0002384113134884584
+          ],
+          "precision_change_vs_A0": -0.00819428196129135,
+          "precision_change_95ci": [
+            -0.026644000596348152,
+            0.010951950070519809
+          ],
+          "F1_change_vs_A0": 0.0025687830687830537,
+          "F1_change_95ci": [
+            -0.012084128824765535,
+            0.017136867815553444
+          ],
+          "AUPRC_change_vs_A0": 0.036201917128216965,
+          "AUPRC_change_95ci": [
+            0.007752927310920755,
+            0.06563530327194561
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G": {
+          "TP": 388,
+          "FP": 44,
+          "FN": 40,
+          "TN": 16946,
+          "F1": 0.9023255813953488,
+          "sensitivity": 0.9065420560747663,
+          "specificity": 0.9974102413184226,
+          "precision": 0.8981481481481481,
+          "AUPRC": 0.9476183588080608,
+          "fixed_total": 34,
+          "broken_total": 20,
+          "net_point": 14,
+          "net_95ci": [
+            -1.0,
+            29.0
+          ],
+          "sensitivity_change_vs_A0": 0.011682242990654235,
+          "sensitivity_change_95ci": [
+            -0.014320665517123321,
+            0.03602355490218687
+          ],
+          "specificity_change_vs_A0": 0.0005297233666863299,
+          "specificity_change_95ci": [
+            -5.8904524252875734e-05,
+            0.0011755198100656893
+          ],
+          "precision_change_vs_A0": 0.01970778117567107,
+          "precision_change_95ci": [
+            -0.00027569983533972937,
+            0.04101914978165241
+          ],
+          "F1_change_vs_A0": 0.015751507321274727,
+          "F1_change_95ci": [
+            -0.0013147532247844095,
+            0.03265667710383828
+          ],
+          "AUPRC_change_vs_A0": 0.05457091433658645,
+          "AUPRC_change_95ci": [
+            0.02582545316857784,
+            0.08412753465199084
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "H": {
+          "TP": 386,
+          "FP": 50,
+          "FN": 42,
+          "TN": 16940,
+          "F1": 0.8935185185185185,
+          "sensitivity": 0.9018691588785047,
+          "specificity": 0.9970570924072985,
+          "precision": 0.8853211009174312,
+          "AUPRC": 0.950664474350705,
+          "fixed_total": 30,
+          "broken_total": 24,
+          "net_point": 6,
+          "net_95ci": [
+            -8.0,
+            21.0
+          ],
+          "sensitivity_change_vs_A0": 0.007009345794392607,
+          "sensitivity_change_95ci": [
+            -0.014166627939399622,
+            0.02962825131111931
+          ],
+          "specificity_change_vs_A0": 0.00017657445556218399,
+          "specificity_change_95ci": [
+            -0.00047156963716815935,
+            0.0008873639375295312
+          ],
+          "precision_change_vs_A0": 0.006880733944954143,
+          "precision_change_95ci": [
+            -0.016341837176781254,
+            0.03147729250844271
+          ],
+          "F1_change_vs_A0": 0.00694444444444442,
+          "F1_change_95ci": [
+            -0.010155702207310338,
+            0.024125532128751553
+          ],
+          "AUPRC_change_vs_A0": 0.057617029879230675,
+          "AUPRC_change_95ci": [
+            0.02925947908321295,
+            0.08932396842944554
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        },
+        "G_lite_wave": {
+          "TP": 391,
+          "FP": 60,
+          "FN": 37,
+          "TN": 16930,
+          "F1": 0.8896473265073948,
+          "sensitivity": 0.9135514018691588,
+          "specificity": 0.9964685108887581,
+          "precision": 0.8669623059866962,
+          "AUPRC": 0.9268796449624296,
+          "fixed_total": 25,
+          "broken_total": 24,
+          "net_point": 1,
+          "net_95ci": [
+            -13.0,
+            16.0
+          ],
+          "sensitivity_change_vs_A0": 0.01869158878504673,
+          "sensitivity_change_95ci": [
+            -0.00463265373449461,
+            0.04250533919597988
+          ],
+          "specificity_change_vs_A0": -0.00041200706297817025,
+          "specificity_change_95ci": [
+            -0.0009998677405793134,
+            0.00017685629113420586
+          ],
+          "precision_change_vs_A0": -0.011478060985780858,
+          "precision_change_95ci": [
+            -0.030541622024239084,
+            0.00827319591474834
+          ],
+          "F1_change_vs_A0": 0.0030732524333206834,
+          "F1_change_95ci": [
+            -0.01343441903819514,
+            0.01948213627321906
+          ],
+          "AUPRC_change_vs_A0": 0.033832200490955255,
+          "AUPRC_change_95ci": [
+            0.00828450385152885,
+            0.06238989622229088
+          ],
+          "possible_harm": false,
+          "harm_reasons": []
+        }
+      }
+    },
+    "pooled": {
+      "C": {
+        "F1_macro": 0.759377822944896,
+        "sensitivity_macro": 0.8054746392913547,
+        "specificity_macro": 0.9897168877909227,
+        "fixed_total": 193,
+        "broken_total": 137,
+        "net_point": 56,
+        "net_95ci": [
+          17.975,
+          95.0
+        ],
+        "AUPRC_change_point": 0.04774239314740909,
+        "AUPRC_change_95ci": [
+          0.03396352307366579,
+          0.062173243953992284
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "E": {
+        "F1_macro": 0.7708128277602534,
+        "sensitivity_macro": 0.8350504779177991,
+        "specificity_macro": 0.9884827360619098,
+        "fixed_total": 140,
+        "broken_total": 95,
+        "net_point": 45,
+        "net_95ci": [
+          14.0,
+          74.0
+        ],
+        "AUPRC_change_point": 0.03573104653707425,
+        "AUPRC_change_95ci": [
+          0.01866920648295977,
+          0.05252253547631674
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "G": {
+        "F1_macro": 0.7720523666419487,
+        "sensitivity_macro": 0.8256476986386231,
+        "specificity_macro": 0.9889550645593709,
+        "fixed_total": 160,
+        "broken_total": 107,
+        "net_point": 53,
+        "net_95ci": [
+          21.0,
+          85.02499999999998
+        ],
+        "AUPRC_change_point": 0.04349484148986456,
+        "AUPRC_change_95ci": [
+          0.025137452187147694,
+          0.06043240501208855
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "H": {
+        "F1_macro": 0.7628233561453501,
+        "sensitivity_macro": 0.8097167944402042,
+        "specificity_macro": 0.9892347881219338,
+        "fixed_total": 149,
+        "broken_total": 109,
+        "net_point": 40,
+        "net_95ci": [
+          6.975000000000001,
+          75.0
+        ],
+        "AUPRC_change_point": 0.045520904580687145,
+        "AUPRC_change_95ci": [
+          0.02718300501334227,
+          0.06265133167296023
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "G_lite_wave": {
+        "F1_macro": 0.7647838278984981,
+        "sensitivity_macro": 0.8368198757097064,
+        "specificity_macro": 0.987570357725359,
+        "fixed_total": 84,
+        "broken_total": 84,
+        "net_point": 0,
+        "net_95ci": [
+          -26.025,
+          28.0
+        ],
+        "AUPRC_change_point": 0.03672063841398129,
+        "AUPRC_change_95ci": [
+          0.023130165986024787,
+          0.049732534494847165
+        ],
+        "any_diagnosis_possible_harm": true
+      },
+      "A0": {
+        "F1_macro": 0.7622588841819025,
+        "sensitivity_macro": 0.8339216084506335,
+        "specificity_macro": 0.9876521279238629
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "fold_patient_disjointness": {
+    "n_fold_pairs_checked": 45,
+    "n_violations": 0,
+    "violations": [],
+    "n_patients_per_fold": {
+      "1": 1878,
+      "2": 1849,
+      "3": 1887,
+      "4": 1883,
+      "5": 1890,
+      "6": 1884,
+      "7": 1871,
+      "8": 1881,
+      "9": 1942,
+      "10": 1904
+    },
+    "total_unique_patients": 18869
+  },
+  "n_folds": 10,
+  "why_this_covers_every_split": "Every outer leave-one-fold-out split, every inner nested GroupKFold split (threshold selection, H's grid search), and every cut-off search in this project partitions along whole PTB-XL fold boundaries (groups=strat_fold or a subset of fold numbers) - never along individual records within a fold. Since no two folds share a patient (confirmed above), no split at any of those levels can place one patient's records on both sides of it. This is one fact proved once, not a separate proof needed per script.",
+  "resnet_validation_patient_overlap": {
+    "source": "results/23_resnet_training.json / results/23_cv_run.log (already run)",
+    "note": "scripts/23_train_resnet.py asserts no patient id appears in more than one of {train, validation, held-out} for each of the 4 CV splits before training starts - this assertion held for all 4 splits (no exception raised; run completed to 'ALL DONE' in results/23_cv_run.log). Not re-run here, only cited."
+  }
+}

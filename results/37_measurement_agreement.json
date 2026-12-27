@@ -1,0 +1,1144 @@
+{
+  "overall": {
+    "PR": {
+      "wave_vs_unig": {
+        "n": 17414,
+        "bias": 12.362,
+        "sd": 30.972,
+        "loa_95": [
+          -48.342,
+          73.067
+        ],
+        "proportional_slope": -0.33022,
+        "proportional_p": 7.472299569077007e-276,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\PR_wave_vs_unig.png"
+      },
+      "wave_vs_12sl": {
+        "n": 15803,
+        "bias": 11.785,
+        "sd": 21.922,
+        "loa_95": [
+          -31.181,
+          54.752
+        ],
+        "proportional_slope": -0.28886,
+        "proportional_p": 0.0,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\PR_wave_vs_12sl.png"
+      }
+    },
+    "QRS": {
+      "wave_vs_unig": {
+        "n": 17414,
+        "bias": 26.334,
+        "sd": 9.396,
+        "loa_95": [
+          7.918,
+          44.75
+        ],
+        "proportional_slope": 0.03171,
+        "proportional_p": 5.2556992717357554e-17,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\QRS_wave_vs_unig.png"
+      },
+      "wave_vs_12sl": {
+        "n": 17418,
+        "bias": 28.374,
+        "sd": 10.193,
+        "loa_95": [
+          8.397,
+          48.352
+        ],
+        "proportional_slope": -0.00929,
+        "proportional_p": 0.021671293668984733,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\QRS_wave_vs_12sl.png"
+      }
+    },
+    "HR": {
+      "wave_vs_unig": {
+        "n": 17414,
+        "bias": 1.414,
+        "sd": 7.092,
+        "loa_95": [
+          -12.487,
+          15.315
+        ],
+        "proportional_slope": 0.07885,
+        "proportional_p": 1.011490585815684e-146,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\HR_wave_vs_unig.png"
+      },
+      "wave_vs_12sl": {
+        "n": 17418,
+        "bias": 0.836,
+        "sd": 6.643,
+        "loa_95": [
+          -12.184,
+          13.857
+        ],
+        "proportional_slope": 0.08111,
+        "proportional_p": 7.662603878051999e-178,
+        "grows_with_value": true,
+        "plot": "results\\37_bland_altman\\HR_wave_vs_12sl.png"
+      }
+    }
+  },
+  "by_diagnosis": {
+    "NORM": {
+      "n_records": 7596,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 7596,
+          "bias": 18.808,
+          "sd": 14.405,
+          "loa_95": [
+            -9.425,
+            47.042
+          ],
+          "proportional_slope": -0.14371,
+          "proportional_p": 1.362928414345863e-79,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_PR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 7529,
+          "bias": 15.204,
+          "sd": 11.322,
+          "loa_95": [
+            -6.987,
+            37.396
+          ],
+          "proportional_slope": -0.09185,
+          "proportional_p": 1.2717234553258798e-51,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_PR_wave_vs_12sl.png"
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 7596,
+          "bias": 26.389,
+          "sd": 6.379,
+          "loa_95": [
+            13.885,
+            38.893
+          ],
+          "proportional_slope": -0.14754,
+          "proportional_p": 1.592924072776696e-63,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_QRS_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 7596,
+          "bias": 27.985,
+          "sd": 7.623,
+          "loa_95": [
+            13.043,
+            42.926
+          ],
+          "proportional_slope": -0.23358,
+          "proportional_p": 5.7815143642062e-115,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_QRS_wave_vs_12sl.png"
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 7596,
+          "bias": 0.788,
+          "sd": 4.159,
+          "loa_95": [
+            -7.364,
+            8.939
+          ],
+          "proportional_slope": 0.03508,
+          "proportional_p": 2.199341603330011e-22,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_HR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 7596,
+          "bias": 0.293,
+          "sd": 4.089,
+          "loa_95": [
+            -7.722,
+            8.308
+          ],
+          "proportional_slope": 0.0376,
+          "proportional_p": 2.795508389533937e-26,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\NORM_HR_wave_vs_12sl.png"
+        }
+      }
+    },
+    "1AVB": {
+      "n_records": 0,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      }
+    },
+    "CRBBB": {
+      "n_records": 0,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      }
+    },
+    "CLBBB": {
+      "n_records": 0,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        },
+        "wave_vs_12sl": {
+          "n": 0,
+          "bias": null,
+          "loa_95": null,
+          "proportional_slope": null,
+          "proportional_p": null
+        }
+      }
+    },
+    "AFIB": {
+      "n_records": 1211,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 1211,
+          "bias": -32.635,
+          "sd": 61.845,
+          "loa_95": [
+            -153.852,
+            88.582
+          ],
+          "proportional_slope": -1.20115,
+          "proportional_p": 4.90763214769801e-117,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\AFIB_PR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 45,
+          "bias": -38.844,
+          "sd": 84.383,
+          "loa_95": [
+            -204.236,
+            126.547
+          ],
+          "proportional_slope": -1.89117,
+          "proportional_p": 1.6927395996119314e-10,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\AFIB_PR_wave_vs_12sl.png"
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 1211,
+          "bias": 29.271,
+          "sd": 10.64,
+          "loa_95": [
+            8.417,
+            50.125
+          ],
+          "proportional_slope": 0.01388,
+          "proportional_p": 0.32491535426496165,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\AFIB_QRS_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 1211,
+          "bias": 33.289,
+          "sd": 10.305,
+          "loa_95": [
+            13.092,
+            53.486
+          ],
+          "proportional_slope": 0.00659,
+          "proportional_p": 0.6275288055509669,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\AFIB_QRS_wave_vs_12sl.png"
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 1211,
+          "bias": 4.802,
+          "sd": 8.532,
+          "loa_95": [
+            -11.921,
+            21.526
+          ],
+          "proportional_slope": 0.0634,
+          "proportional_p": 1.4579627407269384e-11,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\AFIB_HR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 1211,
+          "bias": 3.972,
+          "sd": 8.207,
+          "loa_95": [
+            -12.114,
+            20.057
+          ],
+          "proportional_slope": 0.06915,
+          "proportional_p": 1.802251699812796e-14,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\AFIB_HR_wave_vs_12sl.png"
+        }
+      }
+    },
+    "SBRAD": {
+      "n_records": 509,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 509,
+          "bias": 19.69,
+          "sd": 21.326,
+          "loa_95": [
+            -22.109,
+            61.488
+          ],
+          "proportional_slope": -0.30542,
+          "proportional_p": 7.193815572850804e-15,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\SBRAD_PR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 503,
+          "bias": 15.241,
+          "sd": 20.132,
+          "loa_95": [
+            -24.218,
+            54.699
+          ],
+          "proportional_slope": -0.28318,
+          "proportional_p": 2.674324346171389e-14,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\SBRAD_PR_wave_vs_12sl.png"
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 509,
+          "bias": 26.187,
+          "sd": 8.597,
+          "loa_95": [
+            9.337,
+            43.037
+          ],
+          "proportional_slope": -0.00547,
+          "proportional_p": 0.833725943944395,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\SBRAD_QRS_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 509,
+          "bias": 27.876,
+          "sd": 8.676,
+          "loa_95": [
+            10.871,
+            44.881
+          ],
+          "proportional_slope": -0.02846,
+          "proportional_p": 0.2735466987886804,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\SBRAD_QRS_wave_vs_12sl.png"
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 509,
+          "bias": 2.859,
+          "sd": 11.336,
+          "loa_95": [
+            -19.359,
+            25.078
+          ],
+          "proportional_slope": 1.01259,
+          "proportional_p": 1.8911509146075502e-67,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\SBRAD_HR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 509,
+          "bias": 2.268,
+          "sd": 11.302,
+          "loa_95": [
+            -19.883,
+            24.42
+          ],
+          "proportional_slope": 0.98328,
+          "proportional_p": 2.6560004438943316e-64,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\SBRAD_HR_wave_vs_12sl.png"
+        }
+      }
+    },
+    "LNGQT": {
+      "n_records": 94,
+      "PR": {
+        "wave_vs_unig": {
+          "n": 94,
+          "bias": 9.011,
+          "sd": 36.522,
+          "loa_95": [
+            -62.573,
+            80.594
+          ],
+          "proportional_slope": -0.30371,
+          "proportional_p": 0.08761411909984086,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\LNGQT_PR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 89,
+          "bias": 5.798,
+          "sd": 35.228,
+          "loa_95": [
+            -63.248,
+            74.844
+          ],
+          "proportional_slope": -0.4052,
+          "proportional_p": 0.011162243413230926,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\LNGQT_PR_wave_vs_12sl.png"
+        }
+      },
+      "QRS": {
+        "wave_vs_unig": {
+          "n": 94,
+          "bias": 24.426,
+          "sd": 6.264,
+          "loa_95": [
+            12.148,
+            36.703
+          ],
+          "proportional_slope": -0.20018,
+          "proportional_p": 0.006940526571965653,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\LNGQT_QRS_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 94,
+          "bias": 29.532,
+          "sd": 6.914,
+          "loa_95": [
+            15.981,
+            43.083
+          ],
+          "proportional_slope": -0.21527,
+          "proportional_p": 0.009210507756522855,
+          "grows_with_value": true,
+          "plot": "results\\37_bland_altman\\LNGQT_QRS_wave_vs_12sl.png"
+        }
+      },
+      "HR": {
+        "wave_vs_unig": {
+          "n": 94,
+          "bias": 0.526,
+          "sd": 0.925,
+          "loa_95": [
+            -1.286,
+            2.339
+          ],
+          "proportional_slope": 0.00843,
+          "proportional_p": 0.1637962103086251,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\LNGQT_HR_wave_vs_unig.png"
+        },
+        "wave_vs_12sl": {
+          "n": 94,
+          "bias": 0.101,
+          "sd": 0.988,
+          "loa_95": [
+            -1.835,
+            2.037
+          ],
+          "proportional_slope": 0.01194,
+          "proportional_p": 0.0642514339829145,
+          "grows_with_value": false,
+          "plot": "results\\37_bland_altman\\LNGQT_HR_wave_vs_12sl.png"
+        }
+      }
+    }
+  },
+  "missing_rate": {
+    "PR": {
+      "wave_overall": {
+        "n": 17418,
+        "missing": 0,
+        "rate": 0.0
+      },
+      "unig_overall": {
+        "n": 17418,
+        "missing": 4,
+        "rate": 0.0002
+      },
+      "12sl_overall": {
+        "n": 17418,
+        "missing": 1615,
+        "rate": 0.0927
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "wave": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 7596,
+            "missing": 67,
+            "rate": 0.0088
+          }
+        },
+        "1AVB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CRBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CLBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "AFIB": {
+          "wave": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 1211,
+            "missing": 1166,
+            "rate": 0.9628
+          }
+        },
+        "SBRAD": {
+          "wave": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 509,
+            "missing": 6,
+            "rate": 0.0118
+          }
+        },
+        "LNGQT": {
+          "wave": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 94,
+            "missing": 5,
+            "rate": 0.0532
+          }
+        }
+      }
+    },
+    "QRS": {
+      "wave_overall": {
+        "n": 17418,
+        "missing": 0,
+        "rate": 0.0
+      },
+      "unig_overall": {
+        "n": 17418,
+        "missing": 4,
+        "rate": 0.0002
+      },
+      "12sl_overall": {
+        "n": 17418,
+        "missing": 0,
+        "rate": 0.0
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "wave": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "1AVB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CRBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CLBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "AFIB": {
+          "wave": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "SBRAD": {
+          "wave": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "LNGQT": {
+          "wave": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    },
+    "HR": {
+      "wave_overall": {
+        "n": 17418,
+        "missing": 0,
+        "rate": 0.0
+      },
+      "unig_overall": {
+        "n": 17418,
+        "missing": 4,
+        "rate": 0.0002
+      },
+      "12sl_overall": {
+        "n": 17418,
+        "missing": 0,
+        "rate": 0.0
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "wave": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 7596,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "1AVB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CRBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "CLBBB": {
+          "wave": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "unig": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          },
+          "12sl": {
+            "n": 0,
+            "missing": 0,
+            "rate": null
+          }
+        },
+        "AFIB": {
+          "wave": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 1211,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "SBRAD": {
+          "wave": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 509,
+            "missing": 0,
+            "rate": 0.0
+          }
+        },
+        "LNGQT": {
+          "wave": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "unig": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          },
+          "12sl": {
+            "n": 94,
+            "missing": 0,
+            "rate": 0.0
+          }
+        }
+      }
+    }
+  },
+  "impact_1_normal_qrs_crossing_120ms": {
+    "crosses_120_only_on_wave_vs_unig": {
+      "n_records_both_known": 17414,
+      "n_crosses": 8073,
+      "pct_of_known": 46.359
+    },
+    "crosses_120_only_on_wave_vs_12sl": {
+      "n_records_both_known": 17418,
+      "n_crosses": 8248,
+      "pct_of_known": 47.353
+    }
+  },
+  "impact_2_net_gain_vs_disagreement": {
+    "1AVB": {
+      "low_disagreement": {
+        "n": 6089,
+        "disagreement_range_ms": [
+          0.0,
+          15.0
+        ],
+        "net": 24,
+        "net_per_1000": 3.94,
+        "net_95ci": [
+          5.0,
+          25.024999999999977
+        ]
+      },
+      "medium_disagreement": {
+        "n": 6153,
+        "disagreement_range_ms": [
+          16.0,
+          24.0
+        ],
+        "net": 4,
+        "net_per_1000": 0.65,
+        "net_95ci": [
+          -2.0,
+          7.0
+        ]
+      },
+      "high_disagreement": {
+        "n": 5172,
+        "disagreement_range_ms": [
+          25.0,
+          302.0
+        ],
+        "net": -1,
+        "net_per_1000": -0.19,
+        "net_95ci": [
+          -8.024999999999999,
+          8.0
+        ]
+      }
+    },
+    "CRBBB": {
+      "low_disagreement": {
+        "n": 5950,
+        "disagreement_range_ms": [
+          0.0,
+          23.0
+        ],
+        "net": 16,
+        "net_per_1000": 2.69,
+        "net_95ci": [
+          5.0,
+          15.0
+        ]
+      },
+      "medium_disagreement": {
+        "n": 5999,
+        "disagreement_range_ms": [
+          24.0,
+          29.0
+        ],
+        "net": 10,
+        "net_per_1000": 1.67,
+        "net_95ci": [
+          3.0,
+          10.0
+        ]
+      },
+      "high_disagreement": {
+        "n": 5465,
+        "disagreement_range_ms": [
+          30.0,
+          199.0
+        ],
+        "net": -7,
+        "net_per_1000": -1.28,
+        "net_95ci": [
+          -9.0,
+          0.0
+        ]
+      }
+    },
+    "CLBBB": {
+      "low_disagreement": {
+        "n": 5950,
+        "disagreement_range_ms": [
+          0.0,
+          23.0
+        ],
+        "net": 17,
+        "net_per_1000": 2.86,
+        "net_95ci": [
+          6.0,
+          15.0
+        ]
+      },
+      "medium_disagreement": {
+        "n": 5999,
+        "disagreement_range_ms": [
+          24.0,
+          29.0
+        ],
+        "net": 7,
+        "net_per_1000": 1.17,
+        "net_95ci": [
+          1.0,
+          8.0
+        ]
+      },
+      "high_disagreement": {
+        "n": 5465,
+        "disagreement_range_ms": [
+          30.0,
+          199.0
+        ],
+        "net": 9,
+        "net_per_1000": 1.65,
+        "net_95ci": [
+          0.0,
+          12.0
+        ]
+      }
+    }
+  }
+}

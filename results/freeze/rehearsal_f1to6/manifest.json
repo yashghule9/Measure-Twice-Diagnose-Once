@@ -8,12 +8,54 @@
     5,
     6
   ],
-  "created_at": "2026-12-27T07:41:39.162104+00:00",
-  "git_commit": "6424c3cccaa33494c12c5876041298de1e3f1b9f",
+  "created_at": "2026-12-27T08:09:53.551092+00:00",
+  "git_commit": "cb036e84b6dca9c94eb79a844c5dfdc018c8c4b1",
   "package_versions": {
     "numpy": "2.3.1",
     "pandas": "2.3.1",
     "sklearn": "1.7.1"
+  },
+  "input_checksums": {
+    "ribeiro_model_hdf5": {
+      "path": "data/raw/ribeiro_model_extracted/model/model.hdf5",
+      "sha256": "93232c0dcecf2ac62cfa17758b86beb6bbf1fff36a4fb228f383b03af181a661"
+    },
+    "resnet_final_pt": {
+      "path": "checkpoints/resnet/final.pt",
+      "sha256": "11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba"
+    },
+    "ribeiro_predictions_csv": {
+      "path": "results/10_ribeiro_predictions_folds1to9.csv",
+      "sha256": "bab43453e8b9cb6188d540746a8245e2b653cb77d11d4bd199efd9435973952b"
+    },
+    "resnet_oof_predictions_csv": {
+      "path": "results/23_resnet_oof_predictions_folds1to8.csv",
+      "sha256": "8633fb7b5a89ca213a092fee3367b0462b6bd1bd21503faea9f8966536c2b96e"
+    },
+    "wave_model_predictions_csv": {
+      "path": "results/03_wave_model_predictions_folds1to8.csv",
+      "sha256": "ab536a8e7dc434320fc9f3e5ee9833826d5e3ced6ba08d304cc7eb0229e47ecf"
+    },
+    "unig_features_csv": {
+      "path": "data/raw/ptbxlplus/features/unig_features.csv",
+      "sha256": "f95ab01df5c9ed329485fd811578f0c39eabb0667a36ec37c7dda427d9d8f5a5"
+    },
+    "evaluation_script": {
+      "path": "C:\\Users\\physi\\Measure-Twice-Diagnose-Once\\scripts\\31_final_test.py",
+      "sha256": "a2845ac2c3ef1431ba4c3dfc68b4f79b4567267737b45b0f53646adea3995a7d"
+    },
+    "ribeiro_preprocessing_script": {
+      "path": "src/neural/ribeiro_convert.py",
+      "sha256": "e1c0761bed2464ccd41e10f83b5f3a08105db04dade3d2c96e543d28862d4202"
+    },
+    "resnet_architecture_script": {
+      "path": "src/neural/resnet1d.py",
+      "sha256": "992375f37dd976181f860e99dc444e5c200a34a2cb000bef9f13b96ec5181819"
+    },
+    "wave_model_pipeline_script": {
+      "path": "C:\\Users\\physi\\ecgenius-specialist-experts\\ecgenius-wp5\\src\\ecgenius\\measure\\pipeline.py",
+      "sha256": "e4f540424d0335927ba8ad2f6edd2fbc2e4f48a27c104472fad34729cc934c33"
+    }
   },
   "G_exact_inputs": [
     "logit(neural_prob)",

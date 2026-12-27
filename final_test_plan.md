@@ -43,6 +43,26 @@ vs A0 only. C and E already failed their own folds-1-8 gates
 given a second chance here - they are reported for completeness and honesty
 ("report bad results too"), not re-evaluated as if undecided.
 
+**Every method-to-method comparison is secondary, and there are several of
+them, not one.** G vs A0 is the only comparison this plan's pass/fail bar
+reads. G vs C, G vs E, G vs H (the "Direct comparisons" section below), C
+vs E, and any diagnosis-wise system-to-system read of the tables in
+`results/36_diagnosis_wise_report.json` are all secondary, reported
+findings - plural, each with its own interval, never collapsed into a
+single second claim and never substituted for the main G-vs-A0 result.
+
+**Label rule: the main test scores against the original PTB-XL labels
+only.** Every NET, sensitivity, specificity, F1 and AUPRC number in this
+plan - on folds 1-8, and later on folds 9/10 - is computed against
+PTB-XL's own `scp_codes` ground truth, unchanged. The cardiologist review
+pack (`results/38_cardiologist_review/`) is reported **separately** and is
+never used to relabel a record, move a cut-off, or change any method,
+design, or hyperparameter - its purpose is qualitative review of
+individual cases, not a second source of ground truth. If a cardiologist's
+read disagrees with a PTB-XL label, that disagreement is reported as a
+finding about the label (or about the measurement), not acted on anywhere
+in this pipeline.
+
 ## Freezing procedure (before folds 9/10 are unlocked)
 
 Fitting and scoring are two separate steps, in two separate commands, so
@@ -115,6 +135,73 @@ three comparisons clears zero on NET; only G vs E's AUPRC difference does,
 narrowly. So on the ResNet, "simple is best" is not yet supported by a
 direct pairwise comparison either - consistent with the weaker, noisier
 picture the ResNet shows throughout this plan's background section above.
+
+## Diagnosis-wise results and "possible harm" flags (professor's review, item 1)
+
+Folds 1-8 only, same leave-one-fold-out nested CV as every table above -
+no fitting method changed, only more statistics computed from the same
+predictions (`scripts/36_diagnosis_wise_report.py`,
+`results/36_diagnosis_wise_report.json`). For every system (A0, C, E, G,
+H, G-lite(wave)), both classifiers, each of the three diagnoses: TP/FP/
+FN/TN, sensitivity, specificity, precision, F1, AUPRC, fixed/broken/net,
+and - new - a paired bootstrap 95% CI for the CHANGE from A0 in
+sensitivity, specificity, precision and F1 (not just net and AUPRC, which
+were already reported), plus macro-F1. **A "possible harm" flag is set
+whenever sensitivity, F1 or net gets worse for that diagnosis, even where
+the pooled result improves** - the full tables are in the JSON; the
+flags are summarized here, not softened.
+
+On **Ribeiro**: 1AVB - C flagged (net −16) and E flagged (sensitivity
+and F1 both down slightly); G, H and G-lite(wave) are clean on 1AVB.
+CRBBB - E, G and H are all flagged (sensitivity down 0.02-0.05 in each
+case, even though net stays positive for all three); C and G-lite(wave)
+are clean. CLBBB - every system is clean, no harm flags at all.
+
+On the **ResNet**, flags are far more frequent across the board: 1AVB -
+C, G, H and G-lite(wave) are all flagged (G-lite(wave) specifically for
+F1 down and net turning negative, −13 - consistent with this plan's
+already-reported finding that G-lite's correction does not replicate on
+the ResNet); only E is clean. CRBBB - **every single system is flagged**
+(C, E, G, H, G-lite(wave) all show sensitivity down, and C/H's net is
+outright negative). CLBBB - only C is flagged (sensitivity and F1 both
+down, net −4); E, G, H and G-lite(wave) are clean.
+
+**Net being positive, even clearly positive, does not mean no diagnosis
+paid a sensitivity cost for it** - CRBBB vs A0 on Ribeiro is the clearest
+example: pooled/diagnosis net is positive for E, G and H, and all three
+are flagged anyway, because each trades some missed true positives for a
+larger number of corrected false alarms. This is reported as the
+mechanism, not hidden by only showing net.
+
+The same tables and flag are now also produced by
+`scripts/31_final_test.py`'s `score` step itself (specificity,
+sensitivity/specificity/precision/F1-change CIs, macro-F1 and
+`possible_harm`/`harm_reasons` added to its output, confirmed identical
+NET/AUPRC numbers before and after this addition in the rehearsal) - so
+the real folds-9/10 run will report harm flags the same way, not as an
+afterthought added only for folds 1-8.
+
+**Cardiologist review pack** (professor's review, item 3):
+`scripts/38_cardiologist_review_pack.py`,
+`results/38_cardiologist_review/`. Cases chosen by G's own folds-1-8
+out-of-fold prediction vs the original PTB-XL label, fixed seed 42, not
+by hand: 1AVB - 10 true positives, 10 false positives, 10 false
+negatives, 10 unlabelled-and-unflagged records with measured PR > 200 ms;
+CRBBB and CLBBB - 5 true positives, 5 false positives, 5 false negatives
+each (70 records total). Rendered as 12-lead images
+(`results/38_cardiologist_review/images/`) in one shuffled order (fixed
+seed), filenames carrying no diagnosis/category/ecg_id information; a
+blank answer form (`answer_form.csv`: diagnosis present/absent/unsure, PR
+estimate, comment) is the only thing meant to go to a reviewer. The
+answer key (`ANSWER_KEY_do_not_share.json` - ecg_id, diagnosis, category,
+true label, model prediction/probability, measured PR where relevant) is
+a **separate file**, not to be shared with whoever reviews the images.
+**49/70 (70.0%) of the selected records are marked `validated_by_human =
+True` in PTB-XL's own database** - the remaining 30% carry PTB-XL's
+standard (non-human-reviewed) automated validation only; this is reported
+as context for interpreting any disagreement a cardiologist raises, not
+as a reason to weight some records' labels differently anywhere in the
+pipeline (see the Label rule above).
 
 ## The one-shot test
 
@@ -277,6 +364,65 @@ either of those two specifically is not, by itself, evidence the effect
 reversed or disappeared, and will be reported with this caveat attached,
 not treated as a fresh negative finding.
 
+## Statistics notes (professor's review, item 4)
+
+**Patient separation, proved, not assumed.** PTB-XL's `strat_fold` is
+patient-wise - re-confirmed directly here, not re-asserted from memory:
+`scripts/39_patient_separation_check.py` checks every one of the 45 pairs
+among all 10 folds and finds **0 pairs sharing any patient**
+(`results/39_patient_separation_check.json`). Every split this project
+uses - the outer leave-one-fold-out CV, the inner nested `GroupKFold` used
+for threshold selection and H's grid search, and the cut-off search itself
+- partitions along those same whole-fold boundaries (`groups=strat_fold`
+or a subset of fold numbers), never along individual records inside a
+fold. One fact (fold-level patient-disjointness) is therefore what makes
+every level of splitting patient-safe at once - it is not a separate
+guarantee that needs re-proving per script. The ResNet's own validation
+split is checked separately, already run: `scripts/23_train_resnet.py`
+asserts no patient id appears in more than one of {train, validation,
+held-out} for each of its 4 CV splits, and that assertion held for all 4
+(no exception; `results/23_cv_run.log` completed to "ALL DONE").
+
+**The bootstrap: patient-level, paired, same draws for every method -
+and what it does NOT capture.** Every bootstrap in this project (scripts
+19-40, and `scripts/31_final_test.py`'s `score` step) resamples whole
+patients with replacement (`build_patient_index`), 1000 times, seed 42,
+and reuses the *exact same* 1000 patient draws across every system (A0,
+C, E, G, H, G-lite) within a given diagnosis and classifier - this is why
+a NET or AUPRC-change interval is a genuine paired comparison, not two
+separately-resampled estimates subtracted after the fact. **Stated
+plainly, because it matters for how wide these intervals should be read:
+the bootstrap resamples records from one already-fitted model's
+predictions - it does not refit any model on each bootstrap draw, so it
+does not, and cannot, capture variance due to possible retraining** (a
+different random initialization, a different train/validation split, a
+different hyperparameter search outcome). Every interval in this plan is
+therefore a lower bound on the true uncertainty, not the full picture -
+a second training run of the same system, with the same data, could in
+principle land outside these intervals for reasons the bootstrap here
+cannot see.
+
+**Effect sizes, with intervals** (`scripts/40_effect_sizes.py`,
+`results/40_effect_sizes.json`, derived from
+`results/36_diagnosis_wise_report.json` with no new fitting or
+bootstrapping - net-per-1,000 and percent-of-A0's-errors-removed are
+positive linear rescalings of the already-bootstrapped net, so their
+interval is the same rescaling of net's own CI). Folds 1-8, pooled,
+Ribeiro: **G removes 2.87 net errors per 1,000 ECGs** (95% CI [1.97,
+3.75]), equivalent to **15.9% of A0's own errors** (95% CI [10.9, 20.8]);
+H is close behind (2.30 per 1,000, 12.7% of A0's errors); G-lite(wave)
+1.51 per 1,000 (8.4%); E 1.01 per 1,000 (5.6%); C 0.48 per 1,000 (2.7%,
+the only system whose interval crosses close to zero, consistent with C
+already having failed its own gate). On the ResNet, pooled: C leads at
+1.07 per 1,000 (6.2% of errors), G at 1.01 per 1,000 (5.8%), G-lite(wave)
+at 0.0 per 1,000 (0.0%, interval [−0.50, 0.54] straddling zero exactly) -
+smaller effect sizes throughout than on Ribeiro, consistent with every
+other ResNet comparison in this plan.
+
+See the diagnosis-wise tables and "possible harm" flags
+(`results/36_diagnosis_wise_report.json`) for where these pooled gains
+do, and do not, hold at the level of a single diagnosis.
+
 ## Then: Chapman-Shaoxing, everything frozen
 
 **Main external test: Ribeiro + G-lite(wave model).** This is the one
@@ -357,6 +503,64 @@ real and consistent against both. ECGDeli disagrees by roughly 100 ms,
 most likely because ECGDeli's `PR_Int_Global` measures a different
 quantity under the same column name (e.g. the PQ segment, not the full PR
 interval) - its own separate problem, not a comment on the wave model.
+
+**Measurement agreement, extended per the professor's review - limits of
+agreement, proportional bias, and two impact checks** (folds 1-8,
+`scripts/37_measurement_agreement.py`, `results/37_measurement_agreement.json`,
+Bland-Altman plots in `results/37_bland_altman/`). Wave model is NOT
+corrected or retrained anywhere in this check - report only, same as
+every other bias finding in this plan. 95% limits of agreement (bias ±
+1.96 SD), overall: PR vs Uni-G +12.4 ms [-48.3, 73.1]; PR vs 12SL +11.8 ms
+[-31.2, 54.8]; QRS vs Uni-G +26.3 ms [7.9, 44.8]; QRS vs 12SL +28.4 ms
+[8.4, 48.4]; HR vs Uni-G +1.4 bpm [-12.5, 15.3]; HR vs 12SL +0.8 bpm
+[-12.2, 13.9] - QRS's limits are the narrowest relative to its bias (most
+consistent bias of the three), PR's and HR's limits are wide enough that
+the bias alone does not describe most individual records well. **The
+disagreement grows with the value itself for all three quantities, both
+comparisons** (proportional-bias regression slope significant, p<0.05
+throughout) - the wave model is not simply offset by a constant, it
+diverges more on more extreme measurements. Missing rate, overall: wave
+model 0/17,418 for all three quantities (it was built not to report
+"missing"); Uni-G 4/17,418 (0.02%) for all three (the 4 records already
+known to be absent from Uni-G's output entirely); 12SL 0/17,418 for
+QRS/HR but **1,615/17,418 (9.27%) missing for PR** - the same 12SL PR gap
+documented at the very start of this project (build plan task 2.6, the
+original reason Uni-G was chosen as the main source) - by diagnosis, 12SL's
+PR missingness is concentrated in rhythms without a true P wave (AFIB
+etc.), same root cause as before.
+
+**Impact check 1: how many normal-QRS records cross 120 ms only because of
+the wave model's own bias?** Large: **8,073/17,414 (46.4%)** of records
+where both the wave model and Uni-G report a QRS value have Uni-G's QRS
+below 120 ms but the wave model's QRS at or above 120 ms; vs 12SL, 8,248/
+17,418 (47.4%). Reported plainly as a real limitation: a naive fixed
+QRS>=120ms rule run on the wave model's own output would flag nearly half
+of all folds-1-8 records as "wide QRS" that Uni-G/12SL would not - this is
+why this project never used a flat measurement cut-off rule (the
+"Headroom check" finding, `reports/07`) and is a second, independent
+reason the same caution applies specifically to the wave model's QRS
+output.
+
+**Impact check 2: is G-lite's net gain lower where the tools disagree
+most?** Split each diagnosis's folds-1-8 records into three equal-sized
+groups by |wave − Uni-G| disagreement (PR for 1AVB, QRS for CRBBB/CLBBB),
+and recomputed G-lite(wave, same-tool)'s net (vs A0) within each group,
+same leave-one-fold-out fit, same bootstrap. **Yes, for 1AVB and CRBBB**:
+net per 1,000 records falls monotonically from the lowest-disagreement
+third to the highest, and turns **negative** in the highest third for
+both (1AVB: 3.94 -> 0.65 -> **-0.19** per 1,000, 95% CI [-8.0, 8.0] at the
+top, crossing zero; CRBBB: 2.69 -> 1.67 -> **-1.28** per 1,000, 95% CI
+[-9.0, 0.0], the only one of the six diagnosis x classifier groups in this
+whole plan whose interval sits entirely at or below zero). **CLBBB does
+not show the same pattern** - its net per 1,000 dips in the middle third
+(2.86 -> 1.17) then rises again in the highest third (1.65) - reported
+honestly as the exception, not smoothed over to match the other two.
+Taken together: where the wave model disagrees most with Uni-G/12SL on
+PR or QRS, G-lite's correction is weaker and, for 1AVB and CRBBB
+specifically, can turn net-harmful - a second, independent piece of
+evidence (beside the sign-flip and cross-source-swap findings already in
+this plan) that this tool's measurement error is not just noise around a
+usable average.
 
 **Extra-beat problem - reported as a limitation, not corrected.** A
 proposed per-beat quality check (flag detections far smaller than a
@@ -542,6 +746,19 @@ if it were.
 Everything needed to run the real final test once, and to show afterward
 exactly what ran:
 
+- **Freeze list, confirmed covered by checksums** (item 6 of the
+  professor's review): weights (Ribeiro `model.hdf5`, ResNet `final.pt`),
+  preprocessing code (`src/neural/ribeiro_convert.py`), measurement
+  extraction (`unig_features.csv`, the wave-model predictions CSV, and the
+  wave model's own pipeline code at
+  `ecgenius-specialist-experts/ecgenius-wp5/src/ecgenius/measure/pipeline.py`),
+  hyperparameters (H's `best_params_`, already in `H_best_params`), and
+  evaluation code (`scripts/31_final_test.py` itself) are all sha256-hashed
+  into `manifest.json`'s `input_checksums` block at freeze time, alongside
+  the already-existing per-system cut-offs saved in each `.joblib`
+  artifact. Nothing on this list is covered only by prose - every item has
+  a checksum written at freeze time, re-verifiable afterward the same way
+  the artifact checksums already are.
 - **Commit**: this plan and `scripts/31_final_test.py`,
   `scripts/32_predict_ribeiro_folds.py`, `scripts/33_predict_resnet_folds.py`
   and `scripts/34_predict_wave_model_folds.py` are committed together; the
