@@ -79,10 +79,30 @@ PDF 7.5 describes.
    NET with a patient-level 95% bootstrap interval (2,000 resamples, per
    `configs/gate.yaml`'s original pilot spec); per diagnosis and pooled.
 4. Repeat all of the above, unchanged in method, for the **second
-   classifier** (the ResNet, `reports/13_resnet_proposal.md`, approved and
-   now training per `configs/resnet.yaml`). If the ResNet is not trained
-   before this test is run, the final test proceeds with the Ribeiro model
-   alone and says so plainly, rather than waiting indefinitely.
+   classifier** (the ResNet, `reports/13_resnet_proposal.md`, trained per
+   `configs/resnet.yaml` - training is now complete,
+   `results/23_resnet_training.json`).
+
+   **The ResNet's folds-1-8 comparison is already done**
+   (`scripts/29_resnet_comparison.py`, `results/29_resnet_comparison.json`)
+   - this is background only, not the folds-9+10 final test itself, which
+   still waits on the same go-ahead as the rest of this plan. Validation
+   data for every one of the 4 CV splits came only from the six training
+   folds, never the held-out pair (the script's own patient-overlap
+   assertion held for all 4 splits). Bare-classifier AUROC/AUPRC/F1 are
+   close to Ribeiro's on all three diagnoses, neither uniformly ahead.
+   Pooled NET(G vs the ResNet's own A0) = 53, 95% CI [21, 85] - entirely
+   above zero, same direction as Ribeiro's folds-1-8 result (150 [103,196])
+   - the correction survives a second, independently-trained classifier.
+   C, E and H are also above zero on the ResNet (56 [18,95], 45 [14,74], 40
+   [7,75]). **G-lite(wave model), same-tool, on the ResNet = 0, 95% CI
+   [−26, 28] - includes zero**, unlike on Ribeiro's folds 1-8 (79 [41,119]);
+   no single diagnosis clears zero either (1AVB −13 [−30,4], CRBBB 12
+   [−1,25], CLBBB 1 [−13,16]). Reported plainly: G's correction effect
+   replicates on a second classifier, G-lite's does not - this does not
+   change which version of G-lite reaches Chapman (the same-tool fit on
+   Ribeiro's folds-1-8 result, per `configs/chapman_decision_rule.yaml`,
+   which is about the Ribeiro-paired pipeline, not the ResNet).
 5. Save 10 fixed and 10 broken example records (measurement, rule/ontology
    evidence, neural score, final score) for G vs A0, per diagnosis - same
    as the original Phase 5 spec (PDF 5.6) - so a reviewer can look at actual

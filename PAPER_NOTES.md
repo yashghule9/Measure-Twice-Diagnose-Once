@@ -519,3 +519,46 @@ Append-only log. Each entry: date, decision, reason.
   intervals (79 [41, 119] vs 56 [14, 99]) overlap; only state that both are
   above zero. (3) The same-tool test's 1AVB NET interval, [−3, 56],
   **includes zero** - stated as such, not glossed over.
+
+- **2026-12-27: ResNet trained, folds 1-8, validation confirmed to come
+  only from the training folds.** `configs/resnet.yaml`,
+  `scripts/22_build_signal_cache.py`, `scripts/23_train_resnet.py` (already
+  committed, `225c44d`). 4 CV splits, each holding out a distinct fold pair
+  and validating on a different single fold drawn from the remaining six
+  (`{held_out:[1,2],validation:3}`, `{[3,4],5}`, `{[5,6],7}`, `{[7,8],1}`).
+  The training script computes train/validation/held-out as disjoint index
+  sets per split (`tr` excludes both the held-out pair and the validation
+  fold) and asserts no patient id appears in more than one of the three -
+  this assertion held for all 4 splits (no exception raised; the run
+  completed to "ALL DONE" in `results/23_cv_run.log`). Validation data
+  therefore came only from the six training folds, never the held-out
+  pair, and never fold 9 or 10. Final model trained on all of folds 1-8 for
+  24 epochs (median of the 4 CV runs' best epochs: [23, 24, 32, 22]), with
+  a per-epoch learning-rate schedule taken as the median-low of the 4 runs'
+  own rate at each epoch - both rules fixed in `configs/resnet.yaml` before
+  training, not chosen after seeing results. Output:
+  `results/23_resnet_oof_predictions_folds1to8.csv`,
+  `results/23_resnet_training.json`.
+
+- **2026-12-27: A0/C/E/G/H/G-lite(wave model) run on the ResNet's
+  out-of-fold predictions, folds 1-8 - the correction effect replicates on
+  G, does not replicate on G-lite(wave model).**
+  `scripts/29_resnet_comparison.py` / `results/29_resnet_comparison.json`.
+  Same construction as `scripts/21_unified_table.py` and
+  `scripts/25_same_tool_and_bias.py`, with the neural score swapped for the
+  ResNet's own. Bare-classifier AUROC/AUPRC/F1, ResNet vs Ribeiro
+  (`reports/07`'s numbers), folds 1-8: 1AVB AUROC 0.961 vs 0.964, AUPRC
+  0.514 vs 0.532, F1 0.570 vs 0.562; CRBBB AUROC 0.992 vs 0.996, AUPRC 0.863
+  vs 0.811, F1 0.839 vs 0.819; CLBBB AUROC 0.998 vs 0.998, AUPRC 0.925 vs
+  0.924, F1 0.888 vs 0.874 - the two classifiers are close throughout,
+  neither uniformly ahead.
+  Pooled NET against the ResNet's own A0: **G = 53 [21, 85]** - entirely
+  above zero, same direction as on Ribeiro (150 [103, 196] on folds 1-8
+  there) - the measurement correction survives a second, independently-
+  trained classifier. C = 56 [18, 95], E = 45 [14, 74], H = 40 [7, 75] - all
+  above zero too. **G-lite(wave model), same-tool, on the ResNet = 0
+  [−26, 28] - includes zero**, unlike on Ribeiro's folds 1-8 (79 [41, 119]).
+  Reported plainly, not worked around: per diagnosis on the ResNet, 1AVB
+  −13 [−30, 4], CRBBB 12 [−1, 25], CLBBB 1 [−13, 16] - all three include
+  zero. G-lite's correction effect is not confirmed to be real on the
+  ResNet specifically, even though it is on Ribeiro.

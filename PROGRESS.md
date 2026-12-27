@@ -144,11 +144,27 @@ any run (commit before training, per project discipline).
 - [x] ResNet training script + signal cache (`scripts/22_build_signal_cache.py`,
       `scripts/23_train_resnet.py`) - rewritten once before any real run for
       reliability (Windows DataLoader multiprocessing crash), not for score.
-- [~] ResNet CV training (4 fold-pair splits, then one final folds-1-8 model)
-      — **running now** (`results/23_cv_run.log`). Not yet complete.
-- [ ] After training: AUROC/AUPRC/F1 beside Ribeiro; A0/C/E/G/H refit on the
-      ResNet's OOF predictions, same code/settings as `reports/12` — blocked
-      on training finishing.
+- [x] ResNet CV training (4 fold-pair splits, then one final folds-1-8 model)
+      — complete (`results/23_cv_run.log`, `results/23_resnet_training.json`,
+      `results/23_resnet_oof_predictions_folds1to8.csv`). Validation
+      confirmed to come only from the training folds: each split's `tr` set
+      excludes both the held-out pair and the validation fold, and the
+      script's own patient-overlap assertion held for all 4 splits (no
+      exception, run completed to "ALL DONE").
+- [x] AUROC/AUPRC/F1 beside Ribeiro; A0/C/E/G/H/G-lite(wave model) refit on
+      the ResNet's OOF predictions, folds 1-8
+      (`scripts/29_resnet_comparison.py`, `results/29_resnet_comparison.json`).
+      Bare classifier: ResNet and Ribeiro are close on every diagnosis,
+      neither uniformly ahead (1AVB AUROC 0.961 vs 0.964; CRBBB 0.992 vs
+      0.996; CLBBB 0.998 vs 0.998). Pooled NET vs the ResNet's own A0: G =
+      53 [21, 85] — entirely above zero, same direction as on Ribeiro (150
+      [103,196]) — the correction survives a second, independently-trained
+      classifier. C = 56 [18, 95], E = 45 [14, 74], H = 40 [7, 75], also
+      above zero. **G-lite(wave model), same-tool, on the ResNet = 0
+      [−26, 28] — includes zero**, unlike on Ribeiro (79 [41, 119]); no
+      single diagnosis clears zero either (1AVB −13 [−30,4], CRBBB 12
+      [−1,25], CLBBB 1 [−13,16]). Reported plainly: this correction's effect
+      is not confirmed on the ResNet, even though it is on Ribeiro.
 - [x] Chapman readiness, folds 1-8 only, Chapman data not touched -
       `scripts/24_chapman_readiness.py` + `scripts/25_same_tool_and_bias.py`,
       `results/24_chapman_readiness.json`, `results/25_same_tool_and_bias.json`.
