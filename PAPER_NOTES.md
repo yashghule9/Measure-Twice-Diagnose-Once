@@ -1057,3 +1057,38 @@ Append-only log. Each entry: date, decision, reason.
     C is net-negative on CRBBB for both classifiers on this held-out test.
     Reported plainly, not explained away, per CLAUDE.md.
   - Chapman-Shaoxing has not been started.
+
+- **Chapman-Shaoxing preparation, no scores (professor's fourth review,
+  Part B), tagged `chapman-ready`.** Committed `86959ff` (unrelated
+  `.gitignore` fix, see below) and `972ea1c` (loader + tests). No download
+  was needed: the full 4,447-record, 528 MB Chapman-Shaoxing/Ningbo set was
+  already present at the read-only `ECGenius-Ontology-CDSS/data/raw/
+  physionet_test_set` source - the exact set `final_test_plan.md`'s
+  Chapman section is already written against (its "reading 5 records"
+  paragraph). Copied into this repo's own `data/raw/chapman/` (gitignored).
+  Wrote `src/data/chapman_loader.py` (hard-validates fs/sig_len/n_sig/lead-
+  order/units/gain convention, raises `ChapmanRecordError` rather than
+  silently accepting a bad file) and tested it on 5 records including a
+  real run through the wave model (`scripts/44_chapman_loader_test.py`,
+  all passed) and on the full scoring path - Chapman-format file read ->
+  wave-model measurement -> Ribeiro inference -> frozen G-lite(wave) -
+  using 30 stand-in files built from real, already-unlocked folds-7/8
+  records repackaged in Chapman's own WFDB format
+  (`scripts/45_chapman_scoring_path_test.py`). Checked per-record, per-
+  diagnosis against the already-committed folds-1-8 results: wave
+  measurements matched exactly (0.0 diff), Ribeiro score matched to 5e-7
+  (floating-point noise), G-lite(wave) predictions had zero mismatches
+  across 30 records x 3 diagnoses - PASSED. A corrupted header was caught
+  and listed, not silently skipped. All 6 frozen `frozen-v1.2` files still
+  match their own manifest checksums - **nothing about the frozen models
+  or cut-offs changed**. 17/17 tests still pass.
+  - **Unrelated repo-hygiene bug found and fixed in passing**: the
+    `.gitignore` rule `data/` (no leading slash) matched any directory
+    named `data` anywhere in the tree, not just the top-level raw-data
+    folder - this silently excluded `src/data/*.py` from every commit in
+    this project's history, including `folds.py` (the fold-9/10 lock
+    mechanism itself), `ptbxl_loader.py`, `ptbxlplus_loader.py` and
+    `banned.py`. Found while adding `chapman_loader.py` and noticing
+    `git status` did not show it. Fixed by anchoring to `/data/`; all of
+    `src/data/*.py` is now committed (`86959ff`). No code in those files
+    was changed - this is a version-control gap closed, not a logic fix.
