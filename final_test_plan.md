@@ -69,7 +69,12 @@ PDF 7.5 describes.
 2. Score the five frozen systems (A0, C, E, G, H) on folds 9+10 **combined**,
    once. Also report fold 9 and fold 10 **separately** (configs/gate.yaml's
    existing commitment), so a difference between the two final-test folds
-   is visible rather than averaged away.
+   is visible rather than averaged away. **G-lite fit on the wave model's
+   own measurements** (the same-tool system from
+   `results/25_same_tool_and_bias.json` - PR, QRS, heart rate, no V1/V6) is
+   also scored on folds 9+10, unchanged, since it is the one carried to
+   Chapman - reporting it here first means its folds-9+10 behavior is known
+   before Chapman is ever touched.
 3. For G vs A0: AUPRC, F1, sensitivity, precision; fixed/broken counts and
    NET with a patient-level 95% bootstrap interval (2,000 resamples, per
    `configs/gate.yaml`'s original pilot spec); per diagnosis and pooled.
@@ -148,18 +153,26 @@ it with the wave model's values, same model and threshold) fails badly -
 NET goes negative for all three diagnoses (1AVB −140, CRBBB −12, CLBBB −34).
 **The same-tool test** (fit G-lite AND score it using *only* the wave
 model's own measurements, same leave-one-fold-out as every other system)
-does not fail - pooled NET(G-lite-on-wave-model vs A0) = 79, 95% CI
-[41, 119], entirely above zero, beating G-lite-on-Uni-G's own pooled NET
-(56 [14, 99]). Per diagnosis: 1AVB 27 [−3, 56] (crosses zero individually,
-same hardest-diagnosis pattern seen everywhere else in this project), CRBBB
-19 [3, 35], CLBBB 33 [15, 52]. Per `configs/chapman_decision_rule.yaml`,
-pre-registered before this test ran: **the pass mark is met - G-lite is
-used on Chapman**, refit on whatever measurement tool Chapman actually uses
-(step 2 below) with that tool's own coefficients and threshold - never the
-Uni-G-fitted ones. The lesson is not "the measurement tool is unusable," it
-is "a model must be fit and scored with the same measurement source" -
-ordinary, expected behavior for any statistical model, logged in
-`PAPER_NOTES.md` as confirming the tool matches, not as a new method.
+gives pooled NET(G-lite-on-wave-model vs A0) = 79, 95% CI [41, 119],
+entirely above zero - clearing `configs/chapman_decision_rule.yaml`'s
+pre-registered pass mark. Its interval **overlaps** G-lite-on-Uni-G's own
+pooled NET (56 [14, 99]) - the two are not shown to differ, only both shown
+to be positive. Per diagnosis: 1AVB 27, 95% CI **[−3, 56] - this interval
+includes zero**, the same hardest-diagnosis pattern seen everywhere else in
+this project; CRBBB 19 [3, 35]; CLBBB 33 [15, 52].
+
+**Per `configs/chapman_decision_rule.yaml`: the pass mark is met, so G-lite
+is used on Chapman - UNCHANGED.** G-lite and its cut-offs are fit **only**
+on PTB-XL folds 1-8, using the wave model's own measurements (the same-tool
+fit above) - the same model, coefficients and decision threshold are then
+applied to Chapman's wave-model measurements as they are. **No refitting,
+no recalibration, no new cut-offs on Chapman** - it is scored once, frozen,
+external-test-only (CLAUDE.md's standing rule), exactly like every other
+system here. The lesson from the two folds-1-8 tests is not "the
+measurement tool is unusable," it is "a model must be fit and scored with
+the same measurement source" - ordinary, expected behavior for any
+statistical model, logged in `PAPER_NOTES.md` as confirming the tool
+matches, not as a new method.
 
 Why the cross-source swap specifically fails is in `results/25_same_tool_and_bias.json`'s
 bias/spread table: QRS has a large but *stable* wave-minus-UniG bias
@@ -168,7 +181,29 @@ cross-source model tolerates reasonably well. PR does not: wave reads PR
 **longer** than Uni-G in NORM (+18.8 ms) but **shorter** in 1AVB (−18.5 ms) -
 a sign flip between the negative and positive class that a model calibrated
 on Uni-G's scale cannot survive, which is why 1AVB's cross-source NET (−140)
-is far worse than CRBBB's or CLBBB's.
+is far worse than CRBBB's or CLBBB's. A second check
+(`results/28_hr_disagreement_and_tool_bias.json`, report-only, the wave
+model is not corrected or retrained) compared the wave model's PR/QRS
+against 12SL and ECGDeli too: QRS's bias is consistent in direction and
+close in size against Uni-G (+26 ms) and 12SL (+28 ms), but reversed
+against ECGDeli (−37 ms) - pointing at ECGDeli measuring QRS longer than
+the other two tools agree with each other on, not at the wave model being
+uniquely biased. PR tells the same story more starkly: Uni-G and 12SL agree
+closely (+12.4 ms, +11.8 ms) while ECGDeli disagrees by roughly 100 ms,
+consistent with ECGDeli's `PR_Int_Global` measuring a different quantity
+under the same column name (e.g. the PQ segment, not the full PR interval)
+rather than a real measurement disagreement.
+
+**Extra-beat problem - reported as a limitation, not corrected.** A
+proposed per-beat quality check (flag detections far smaller than a
+record's own largest peak) was **not approved** - a genuine ectopic beat
+can be taller than a normal QRS, and one tall beat could cause normal beats
+to be wrongly flagged. The wave model is used as-is. Across all of folds
+1-8, the wave model's heart rate differs from Uni-G's by more than 20% in
+**1.92%** of records (335/17,414) overall; by diagnosis: NORM 0.76%, 1AVB
+3.94%, CRBBB 4.17%, CLBBB 0.93%, AFIB 4.79%, SBRAD **7.47%** (the highest,
+consistent with the beat-overcounting already found there), LNGQT 0.0%
+(`results/28_hr_disagreement_and_tool_bias.json`).
 
 **Label mapping, G-lite's three diagnoses to Chapman's own vocabulary -
 verified against Chapman's own label file** (not signals, not any model
@@ -176,8 +211,8 @@ result): `ConditionNames_SNOMED-CT.csv` on the dataset's own PhysioNet page
 (`physionet.org/content/ecg-arrhythmia/1.0.0/`), fetched and read in full.
 1AVB maps exactly - Chapman's own acronym is literally `1AVB` ("1 degree
 atrioventricular block", SNOMED 270492004). CRBBB maps to Chapman's `RBBB`
-("right bundle branch block", SNOMED 59118001) - **not an exact match**:
-Chapman's vocabulary has no separate complete/incomplete RBBB code, so this
+("right bundle branch block", SNOMED 59118001) - **not an exact match,
+and Chapman has no complete/incomplete split for RBBB or LBBB at all**: this
 single label may include incomplete RBBB cases our CRBBB does not. CLBBB
 maps to Chapman's `LBBB` (SNOMED 164909002) - same caveat, and Chapman
 additionally lists `LBBBB` ("left back bundle branch block") and `LFBBB`

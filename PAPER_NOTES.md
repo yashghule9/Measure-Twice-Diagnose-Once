@@ -483,3 +483,39 @@ Append-only log. Each entry: date, decision, reason.
   the median. Proposed to Parth, not yet applied to any result
   (`final_test_plan.md`/chat record has the exact proposal and its measured
   catch rate on these 10 examples).
+
+- **2026-12-27: that quality check was not approved - the wave model stays
+  unchanged, the extra-beat problem is reported as a limitation.** Reason
+  given: a genuine ectopic beat can be taller than a normal QRS, and the
+  proposed amplitude check could flag normal beats as unreliable in that
+  case. Instead, counted how often the wave model's heart rate differs
+  from Uni-G's by more than 20%, all of folds 1-8, by diagnosis
+  (`scripts/28_hr_disagreement_and_tool_bias.py`,
+  `results/28_hr_disagreement_and_tool_bias.json`): 1.92% of records
+  overall (335/17,414); by diagnosis, NORM 0.76%, 1AVB 3.94%, CRBBB 4.17%,
+  CLBBB 0.93%, AFIB 4.79%, SBRAD **7.47%** (highest, consistent with the
+  over-counting already found there), LNGQT 0.0%.
+
+- **2026-12-27: wave-model PR/QRS bias checked against 12SL and ECGDeli
+  too, report only, model not touched.** Same script. QRS bias is close in
+  direction and size against Uni-G (+26 ms) and 12SL (+28 ms) - these two
+  agree with each other - but reversed against ECGDeli (−37 ms), pointing
+  at ECGDeli measuring QRS longer than the other two tools agree on, not at
+  the wave model being uniquely biased. PR is starker: Uni-G and 12SL agree
+  closely (+12.4 ms, +11.8 ms) while ECGDeli disagrees by about 100 ms -
+  most likely ECGDeli's `PR_Int_Global` measures a different quantity under
+  the same column name (e.g. the PQ segment, not the full PR interval)
+  rather than a real disagreement. Not corrected or retrained - report only,
+  as instructed.
+
+- **2026-12-27: corrected wording, three places.** (1) The 2026-12-27
+  Chapman-readiness entry above says G-lite "must be refit on whatever tool
+  is actually used" on Chapman - **superseded**: Chapman uses the same wave
+  model already validated here, so G-lite is applied to Chapman UNCHANGED
+  (fit once on PTB-XL folds 1-8 using the wave model's own measurements),
+  not refit there - `configs/chapman_decision_rule.yaml` and
+  `final_test_plan.md` corrected to say this. (2) Do not describe the
+  same-tool test as G-lite "beating" G-lite-on-Uni-G - their pooled NET
+  intervals (79 [41, 119] vs 56 [14, 99]) overlap; only state that both are
+  above zero. (3) The same-tool test's 1AVB NET interval, [−3, 56],
+  **includes zero** - stated as such, not glossed over.

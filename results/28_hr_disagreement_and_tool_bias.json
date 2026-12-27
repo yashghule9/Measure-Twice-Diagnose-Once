@@ -1,0 +1,275 @@
+{
+  "task1_hr_disagreement_gt20pct": {
+    "ALL_FOLDS1TO8": {
+      "n_both_present": 17414,
+      "n_gt20pct": 335,
+      "pct_gt20pct": 1.92
+    },
+    "NORM": {
+      "n_both_present": 7596,
+      "n_gt20pct": 58,
+      "pct_gt20pct": 0.76,
+      "n_records": 7596
+    },
+    "1AVB": {
+      "n_both_present": 634,
+      "n_gt20pct": 25,
+      "pct_gt20pct": 3.94,
+      "n_records": 634
+    },
+    "CRBBB": {
+      "n_both_present": 432,
+      "n_gt20pct": 18,
+      "pct_gt20pct": 4.17,
+      "n_records": 432
+    },
+    "CLBBB": {
+      "n_both_present": 428,
+      "n_gt20pct": 4,
+      "pct_gt20pct": 0.93,
+      "n_records": 428
+    },
+    "AFIB": {
+      "n_both_present": 1211,
+      "n_gt20pct": 58,
+      "pct_gt20pct": 4.79,
+      "n_records": 1211
+    },
+    "SBRAD": {
+      "n_both_present": 509,
+      "n_gt20pct": 38,
+      "pct_gt20pct": 7.47,
+      "n_records": 509
+    },
+    "LNGQT": {
+      "n_both_present": 94,
+      "n_gt20pct": 0,
+      "pct_gt20pct": 0.0,
+      "n_records": 94
+    }
+  },
+  "task3_wave_vs_each_source": {
+    "unig": {
+      "overall": {
+        "PR": {
+          "n": 17414,
+          "bias": 12.36,
+          "spread_sd": 30.97,
+          "mae": 24.18
+        },
+        "QRS": {
+          "n": 17414,
+          "bias": 26.33,
+          "spread_sd": 9.4,
+          "mae": 26.54
+        }
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "PR": {
+            "n": 7596,
+            "bias": 18.81,
+            "spread_sd": 14.4,
+            "mae": 20.08
+          },
+          "QRS": {
+            "n": 7596,
+            "bias": 26.39,
+            "spread_sd": 6.38,
+            "mae": 26.41
+          }
+        },
+        "1AVB": {
+          "PR": {
+            "n": 634,
+            "bias": -18.48,
+            "spread_sd": 47.51,
+            "mae": 30.63
+          },
+          "QRS": {
+            "n": 634,
+            "bias": 28.12,
+            "spread_sd": 10.05,
+            "mae": 28.5
+          }
+        },
+        "CRBBB": {
+          "PR": {
+            "n": 432,
+            "bias": -0.04,
+            "spread_sd": 44.15,
+            "mae": 29.3
+          },
+          "QRS": {
+            "n": 432,
+            "bias": 27.1,
+            "spread_sd": 14.4,
+            "mae": 28.33
+          }
+        },
+        "CLBBB": {
+          "PR": {
+            "n": 428,
+            "bias": -1.36,
+            "spread_sd": 47.1,
+            "mae": 29.4
+          },
+          "QRS": {
+            "n": 428,
+            "bias": 37.56,
+            "spread_sd": 11.26,
+            "mae": 37.66
+          }
+        }
+      }
+    },
+    "12sl": {
+      "overall": {
+        "PR": {
+          "n": 15803,
+          "bias": 11.79,
+          "spread_sd": 21.92,
+          "mae": 17.23
+        },
+        "QRS": {
+          "n": 17418,
+          "bias": 28.37,
+          "spread_sd": 10.19,
+          "mae": 28.67
+        }
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "PR": {
+            "n": 7529,
+            "bias": 15.2,
+            "spread_sd": 11.32,
+            "mae": 16.23
+          },
+          "QRS": {
+            "n": 7596,
+            "bias": 27.98,
+            "spread_sd": 7.62,
+            "mae": 28.03
+          }
+        },
+        "1AVB": {
+          "PR": {
+            "n": 606,
+            "bias": -30.22,
+            "spread_sd": 56.68,
+            "mae": 35.75
+          },
+          "QRS": {
+            "n": 634,
+            "bias": 29.46,
+            "spread_sd": 10.7,
+            "mae": 29.78
+          }
+        },
+        "CRBBB": {
+          "PR": {
+            "n": 348,
+            "bias": 3.08,
+            "spread_sd": 37.25,
+            "mae": 21.89
+          },
+          "QRS": {
+            "n": 432,
+            "bias": 28.69,
+            "spread_sd": 12.64,
+            "mae": 29.48
+          }
+        },
+        "CLBBB": {
+          "PR": {
+            "n": 356,
+            "bias": -1.47,
+            "spread_sd": 31.06,
+            "mae": 19.0
+          },
+          "QRS": {
+            "n": 428,
+            "bias": 37.8,
+            "spread_sd": 12.03,
+            "mae": 37.87
+          }
+        }
+      }
+    },
+    "ecgdeli": {
+      "overall": {
+        "PR": {
+          "n": 17418,
+          "bias": -103.8,
+          "spread_sd": 43.04,
+          "mae": 104.0
+        },
+        "QRS": {
+          "n": 17418,
+          "bias": -36.77,
+          "spread_sd": 14.71,
+          "mae": 37.16
+        }
+      },
+      "by_diagnosis": {
+        "NORM": {
+          "PR": {
+            "n": 7596,
+            "bias": -88.96,
+            "spread_sd": 21.06,
+            "mae": 88.98
+          },
+          "QRS": {
+            "n": 7596,
+            "bias": -36.57,
+            "spread_sd": 11.91,
+            "mae": 36.61
+          }
+        },
+        "1AVB": {
+          "PR": {
+            "n": 634,
+            "bias": -136.33,
+            "spread_sd": 58.55,
+            "mae": 136.33
+          },
+          "QRS": {
+            "n": 634,
+            "bias": -32.98,
+            "spread_sd": 18.33,
+            "mae": 34.43
+          }
+        },
+        "CRBBB": {
+          "PR": {
+            "n": 432,
+            "bias": -148.0,
+            "spread_sd": 58.6,
+            "mae": 148.0
+          },
+          "QRS": {
+            "n": 432,
+            "bias": -14.29,
+            "spread_sd": 20.1,
+            "mae": 20.81
+          }
+        },
+        "CLBBB": {
+          "PR": {
+            "n": 428,
+            "bias": -178.04,
+            "spread_sd": 59.45,
+            "mae": 179.19
+          },
+          "QRS": {
+            "n": 428,
+            "bias": -29.21,
+            "spread_sd": 19.47,
+            "mae": 31.18
+          }
+        }
+      }
+    }
+  }
+}

@@ -157,14 +157,26 @@ any run (commit before training, per project discipline).
       badly (pooled NET −186); the **same-tool test** (fit and score both
       with the wave model) passes the pre-registered
       `configs/chapman_decision_rule.yaml` pass mark — pooled NET 79
-      [41, 119], entirely above zero. **G-lite is used on Chapman**, refit
-      on Chapman's own tool. Root cause of the swap failure: PR's
-      wave-minus-UniG bias flips sign between NORM (+19ms) and 1AVB
-      (−19ms); QRS's bias is large but stable across diagnoses.
+      [41, 119] vs G-lite-on-Uni-G's 56 [14, 99] (intervals overlap, not
+      shown to differ), both entirely above zero. **G-lite is used on
+      Chapman, UNCHANGED** — fit once on PTB-XL folds 1-8 with the wave
+      model's own measurements, no refitting/recalibration on Chapman.
+      Root cause of the swap failure: PR's wave-minus-UniG bias flips sign
+      between NORM (+19ms) and 1AVB (−19ms); QRS's bias is large but
+      stable across diagnoses.
       SBRAD's over-counted beats confirmed by direct plotting (10 records,
       `results/27_overcounted_plots/`) as mostly the wave model flagging a
-      T-wave as a second QRS; a per-record "amplitude < 40% of the record's
-      own max peak" quality-check proposed (not yet applied, awaiting Parth).
+      T-wave as a second QRS; the proposed "amplitude < 40% of record max"
+      quality check was **not approved** (a tall ectopic beat could flag
+      normal beats) — wave model unchanged, extra-beat problem reported as
+      a limitation: HR disagrees from Uni-G by >20% in 1.92% of folds-1-8
+      records overall, up to 7.47% in SBRAD
+      (`results/28_hr_disagreement_and_tool_bias.json`). Same file: the
+      wave model's QRS bias is close against Uni-G (+26ms) and 12SL
+      (+28ms) but reversed against ECGDeli (−37ms); PR bias agrees closely
+      between Uni-G/12SL (+12ms both) but differs by ~100ms from ECGDeli —
+      pointing at ECGDeli's own convention, not the wave model, as the
+      outlier.
 - [x] `final_test_plan.md` revised: main success criterion is now pooled
       NET(G vs A0) 95% interval above zero (G already clears this on folds
       1-8: 150 [103, 196]); the 2-to-1 ratio is stated as the earlier gate's

@@ -16,9 +16,12 @@ pass_mark: >
   entirely above zero. Folds 1-8 only.
 
 if_pass: >
-  Use G-lite, refit on Chapman's own measurement tool's values (same
-  recipe, not the folds-1-8 coefficients), on Chapman, frozen - no further
-  tuning there, no new feature set.
+  Use G-lite on Chapman, UNCHANGED: the same model, coefficients and
+  threshold fit on PTB-XL folds 1-8 using the wave model's own
+  measurements (the same-tool test's fit) - applied to Chapman's wave-
+  model measurements as-is. No refitting, no recalibration, no new
+  cut-offs on Chapman - Chapman is scored once, frozen, external-test-only
+  (CLAUDE.md's standing rule), the same way A0/C/E/G/H are.
 
 if_fail: >
   Do not run any correction system (G-lite or otherwise) on Chapman. State
