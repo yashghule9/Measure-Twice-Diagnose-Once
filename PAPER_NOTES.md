@@ -1010,3 +1010,50 @@ Append-only log. Each entry: date, decision, reason.
      unchanged. `frozen-v1` and `frozen-v1.1` were not moved, deleted, or overwritten.
   7. Folds 9/10 remain unlocked (as authorized) but, as of this entry, still
      unscored - no `cmd_score --test-folds 9,10` run has happened yet.
+
+- **Real final test run, folds 9+10, frozen-v1.2 - MAIN CRITERION PASSED.**
+  Committed `912a7d1` (combined, run once, no reruns/changes on this result)
+  and `f023469` (fold-9-only / fold-10-only supplementary breakdowns, same
+  frozen artifacts, no rescoring). Full numbers in
+  `reports/14_final_test_folds910.md`. Ribeiro, G vs A0, pooled net on folds
+  9+10 combined (n=4,381 ECGs): **25, 95% CI [5, 47]** - entirely above
+  zero, the pre-stated success criterion. **Corrected units** (professor's
+  fourth review, 2026-12-27): development rate for Ribeiro+G on folds 1-8 is
+  **8.6 per 1,000 ECGs / 2.87 per 1,000 decisions**
+  (`results/40_effect_sizes.json`), not 10.8 as first mis-stated in chat; the
+  test result (5.71 per 1,000 ECGs / 1.90 per 1,000 decisions) is **about
+  two-thirds** of the development rate, not a fifth. Additional pooled
+  statistics (G vs C/E/H net difference, pooled macro-F1 change from A0,
+  pooled equal-sensitivity totals, all with bootstrap CIs) were recomputed
+  from the already-frozen `frozen-v1.2` artifacts and the already-scored
+  folds-9/10 data with no refit, no rescoring and no threshold change
+  (`scripts/43_folds910_report_stats.py`, committed `fe92aca`) and
+  cross-checked to reproduce the committed score file's net/CI exactly
+  before being trusted.
+  - **G vs H: neither method is consistently better - two wording
+    corrections** (professor, 2026-12-27, after the first report draft):
+    (1) H did **not** tend to beat G on development data - on folds 1-8,
+    G minus H was +30 [-5, 66] on Ribeiro and +13 [-20, 43] on the ResNet,
+    both crossing zero. The order reversed on the final test (G minus H:
+    -13.7 [-30,0] Ribeiro, -11.2 [-27,5] ResNet), but development already
+    showed no reliable advantage either way, and **G was the pre-specified
+    method** going into this test, not H. (2) The ResNet's AUPRC result is
+    **not an unexplained inconsistency**: net gain and F1 improved at the
+    chosen cut-offs, but AUPRC did not (-0.011 [-0.034,0.009], crosses
+    zero), and there was no clear gain with cut-offs matched on development
+    data (9 false alarms removed [-8,26], pooled - also crosses zero).
+    This suggests a **cut-off effect rather than better discrimination**.
+    For Ribeiro, AUPRC improved (+0.055 [0.022,0.086]) and false alarms
+    fell with matched cut-offs (24 removed [8,42], pooled), which supports
+    **better discrimination**, not just a better-chosen threshold.
+  - Folds 9 and 10 separately: Ribeiro G net=7 [-8,21] (fold 9 alone,
+    crosses zero) / 18 [2,33] (fold 10 alone, clears zero); ResNet G
+    net=7 [-6,19] / 26 [11,42]. Each single fold is about half the combined
+    test set and carries a correspondingly wider, less precise interval -
+    fold 9 crossing zero reflects that lower precision, not evidence that
+    the folds differ in some real way.
+  - Harm flags (sensitivity or F1 down vs A0) appear on nearly every
+    diagnosis/method/classifier combination, same pattern as development;
+    C is net-negative on CRBBB for both classifiers on this held-out test.
+    Reported plainly, not explained away, per CLAUDE.md.
+  - Chapman-Shaoxing has not been started.
