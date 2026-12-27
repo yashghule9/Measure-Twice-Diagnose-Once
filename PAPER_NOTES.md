@@ -1217,3 +1217,46 @@ Append-only log. Each entry: date, decision, reason.
     `configs/chapman_decision_rule.yaml`) is reported separately, once it
     finishes, as its own dated entry - not folded into this one, so this
     entry records only the gate, not the outcome.
+
+- **Chapman-Shaoxing/Ningbo external test result, full 45,152-record
+  release, 43,366 included records - run once, `frozen-v1.2`, nothing
+  retuned.** Full report: `reports/15_chapman_external_test.md`. Numbers:
+  `results/48_chapman_score.json`.
+  - **Main (Ribeiro + G-lite(wave)): pooled NET = -136, 95% CI
+    [-190, -83] - entirely below zero. FAILURE**, by the pre-stated
+    criterion in `final_test_plan.md`. AUPRC fell on all three diagnoses
+    (clearly on 1AVB: -0.128 [-0.151,-0.104]); macro-F1 fell, CI entirely
+    below zero (-0.021 [-0.035,-0.009]); at cut-offs matched to
+    development-data sensitivity, G-lite(wave) produced **more** false
+    alarms, not fewer (-87 [-128,-47] "removed", i.e. worse) and missed
+    **133 more** real cases than A0 (95% CI [101,172], entirely positive).
+    Every supporting metric points the same way: a real loss on this
+    external population, not a borderline or cut-off-only result.
+    **This is reported plainly, as CLAUDE.md requires - no retry, no
+    retuning, no new cut-off.** `configs/chapman_decision_rule.yaml`'s
+    `not_included` clause and the standing external-test-only rule both
+    forbid revisiting this.
+  - **Secondary (ResNet + G-lite(wave)): pooled NET = 205, 95% CI
+    [152, 258] - entirely above zero. Numerically SUCCESS**, but
+    macro-F1 fell (CI entirely below zero, -0.011 [-0.019,-0.003]) and
+    AUPRC improved on only one of three diagnoses (1AVB: +0.025
+    [0.019,0.030]; CRBBB and CLBBB both fell, CIs entirely negative). At
+    matched cut-offs, false alarms fell genuinely (169 [132,208]) but
+    real cases lost also rose (45 [29,62]) - a real trade, not a free
+    gain. **Reported, per the earlier wording correction on the folds-
+    9/10 ResNet result, as a cut-off effect (a sensitivity-for-
+    specificity trade), not a demonstrated discrimination improvement.**
+  - No patient ID in Chapman's header (confirmed again for the full
+    release): all intervals above are a 95% bootstrap CI **by record**
+    (1,000 draws, seed 42), not by patient.
+  - One number needed for the matched-cut-offs check was never computed
+    at freeze time: G_lite_wave's own equal-sensitivity threshold (the
+    `G` system has one, `G_lite_wave` never did, since `cmd_freeze` did
+    not pass `return_oof=True` for it). Recomputed in
+    `scripts/48_chapman_score.py` by re-running the IDENTICAL already-
+    frozen fit procedure (same seed, same nested GroupKFold, same
+    folds 1-8) - not a new choice, not new data, and nothing Chapman-side
+    feeds into it.
+  - This closes the Chapman-Shaoxing work for this project, per the
+    professor's fourth review: "Commit immediately, report every
+    diagnosis with harm flags, AUPRC and matched cut-offs, then stop."

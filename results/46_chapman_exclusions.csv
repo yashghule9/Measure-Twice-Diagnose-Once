@@ -1,0 +1,1787 @@
+record_id,reason,detail
+JS00459,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS01040,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS01052,unreadable_file,JS01052: could not read WFDB record: IndexError: list index out of range
+JS01266,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS02113,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS02826,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS03005,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS03435,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS04173,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS04957,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS05212,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS05815,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS05900,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS06200,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS06490,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS07788,flat_or_invalid_lead,"flat (zero range) in leads ['V5', 'V6']"
+JS08755,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS09412,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10086,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10475,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10477,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10480,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10609,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10612,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10614,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10617,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10624,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10625,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10628,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS10647,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10648,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10649,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10651,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS10652,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10653,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10654,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10655,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V6']"
+JS10656,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10657,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10658,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10659,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10660,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10661,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10662,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10664,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10665,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10666,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10667,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10668,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10669,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10670,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10671,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10672,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10673,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10674,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10675,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10676,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10677,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V6']"
+JS10678,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10679,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10680,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10681,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10682,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10683,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10684,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10685,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10686,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10687,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10688,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10689,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10690,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10691,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10692,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10693,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10695,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10697,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10698,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10699,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10700,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10701,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10702,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS10703,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10705,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10706,flat_or_invalid_lead,"flat (zero range) in leads ['V5', 'V6']"
+JS10707,flat_or_invalid_lead,"flat (zero range) in leads ['V3', 'V5', 'V6']"
+JS10708,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10709,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10710,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10711,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10712,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10713,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10714,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10715,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10716,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V6']"
+JS10717,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10718,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10719,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10720,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10721,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10722,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5', 'V6']"
+JS10723,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10724,flat_or_invalid_lead,"flat (zero range) in leads ['V5', 'V6']"
+JS10725,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3']"
+JS10726,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V6']"
+JS10727,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10728,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10729,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10730,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10732,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10733,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10734,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10735,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10736,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10738,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS10740,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10741,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10742,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10743,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V4', 'V5', 'V6']"
+JS10744,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V5', 'V6']"
+JS10745,flat_or_invalid_lead,"flat (zero range) in leads ['V5', 'V6']"
+JS10746,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10747,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10748,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10749,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10750,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10754,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10765,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS10766,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5']"
+JS10767,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS10771,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10778,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10789,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10795,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10798,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10800,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS10804,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10809,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10810,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10817,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10818,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10823,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10824,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10827,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10828,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10830,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V5']"
+JS10831,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10832,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10838,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10839,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10840,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5']"
+JS10841,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10842,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10845,flat_or_invalid_lead,"flat (zero range) in leads ['V3', 'V4', 'V5', 'V6']"
+JS10846,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10847,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10852,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10855,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5', 'V6']"
+JS10857,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10862,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10863,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10864,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10865,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10866,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10868,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10870,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10878,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10880,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10884,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10890,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS10905,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10913,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10914,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10917,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10919,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10920,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10922,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10924,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS10934,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS10942,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS10944,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS10947,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10949,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS10951,flat_or_invalid_lead,nan_or_inf in leads ['V1']
+JS10952,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10953,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10954,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10955,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10956,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10958,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10959,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10960,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10961,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10962,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10963,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10964,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10965,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10966,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10970,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10971,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10972,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10974,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10975,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS10976,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10977,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10978,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10979,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10980,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10981,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10983,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10984,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10986,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10987,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10989,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10990,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10991,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10992,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10993,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10994,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS10996,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10997,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10998,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS10999,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11000,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11001,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11002,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11003,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11004,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11005,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11006,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11007,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11009,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11010,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11011,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11012,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11013,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11014,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11015,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11016,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11017,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11018,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11019,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11020,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11021,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11022,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3']"
+JS11024,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11025,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11026,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11027,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11028,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11029,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11030,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11032,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11033,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS11034,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11035,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11036,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11037,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11038,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11039,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11040,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11042,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11043,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11044,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11045,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11046,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11047,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11048,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11049,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11051,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11055,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11056,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11057,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11058,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11059,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11060,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11063,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11064,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11065,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11066,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11067,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11068,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11070,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11071,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11072,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11073,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11074,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11075,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11076,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11077,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11080,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11081,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11082,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11083,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11084,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11085,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11086,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11088,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11089,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11090,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11091,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11092,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11093,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11095,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11096,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11097,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11098,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11099,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11100,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11101,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11102,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11103,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11104,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11105,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11106,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11107,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11108,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11109,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11110,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11111,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11112,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11113,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11114,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11116,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11117,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11118,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11119,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11120,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11121,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11122,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11123,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11124,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11125,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS11127,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11128,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11129,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11130,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11132,flat_or_invalid_lead,"flat (zero range) in leads ['V3', 'V4']"
+JS11133,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS11134,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11136,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11137,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11138,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS11140,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11141,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS11142,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS11145,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11147,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11148,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11149,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11151,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11153,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V6']"
+JS11156,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11158,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS11159,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11160,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11161,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11162,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11163,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11164,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11165,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11166,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11167,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11169,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11170,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11171,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11173,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS11175,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11176,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11177,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11179,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11180,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11181,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11182,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11183,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11184,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11185,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11187,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11192,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11193,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11194,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11195,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11196,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11197,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11198,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11200,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS11202,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V5', 'V6']"
+JS11203,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11204,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11205,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11210,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V5']"
+JS11213,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11214,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11215,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11217,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11218,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11219,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11222,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11224,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11225,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11227,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11229,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11230,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V6']"
+JS11232,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11233,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11234,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11235,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11236,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11237,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11238,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11239,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11240,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS11241,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11242,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11245,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11246,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11247,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11248,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11249,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11250,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11251,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11252,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11253,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11254,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11255,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11256,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11257,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11258,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11259,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11260,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11261,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11262,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11263,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11264,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11265,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11266,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11267,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11268,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11269,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11270,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11271,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11272,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11273,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11274,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11275,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11276,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11277,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11278,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11279,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11280,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11281,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11282,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11283,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11284,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11285,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11286,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11287,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11288,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11289,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11290,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11291,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11292,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11293,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11294,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11295,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11296,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11297,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11298,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11299,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11300,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11301,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11302,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11303,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11304,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11305,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11306,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11308,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11309,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11310,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11311,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11312,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11314,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11315,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11316,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11317,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11318,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11319,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11320,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11321,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11322,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11323,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11324,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11325,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11326,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11327,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11328,flat_or_invalid_lead,"flat (zero range) in leads ['V3', 'V6']"
+JS11329,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11330,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11332,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11333,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11334,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11335,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11336,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11337,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11338,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11339,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11340,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11341,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11342,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11343,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11344,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11345,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11346,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11347,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11348,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5', 'V6']"
+JS11349,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11350,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11351,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11352,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11353,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11354,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11355,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11356,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11357,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11358,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11359,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11360,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11361,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11362,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11363,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11364,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11365,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11366,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11367,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11368,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11369,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11370,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11371,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11372,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11373,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11374,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11375,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11376,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11377,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11378,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11380,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS11381,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11382,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11383,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11384,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11385,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11386,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11387,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11388,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11389,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11390,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11391,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11392,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11393,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11394,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11395,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11396,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11397,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11398,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11399,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11400,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11401,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11402,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11403,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11404,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11405,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11406,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11407,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11408,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11409,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11410,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11411,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11412,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11413,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11414,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11416,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11418,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11419,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11420,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11421,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11422,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11423,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11424,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11425,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11426,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11427,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V5', 'V6']"
+JS11428,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11429,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11430,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11431,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11432,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11433,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11434,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11435,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11436,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11437,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11438,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11439,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11440,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11441,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS11442,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11443,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V6']"
+JS11444,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11446,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11447,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11448,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11449,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11450,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11451,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11452,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11453,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11454,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11455,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11456,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11457,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11458,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11459,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11460,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11461,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11463,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11464,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11465,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11466,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11467,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11468,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11469,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11470,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11471,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS11472,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11473,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11474,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11476,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS11477,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11478,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11479,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11480,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11481,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11482,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11483,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11484,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11485,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11486,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11487,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS11488,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11490,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11491,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS11493,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11494,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11495,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11496,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11497,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11498,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11499,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11500,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11501,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11502,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11503,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11504,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS11505,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11506,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11508,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS11509,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11510,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11511,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11512,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11513,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11514,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11515,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11516,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11518,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11519,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11520,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11521,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11524,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11526,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS11530,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11545,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V6']"
+JS11547,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS11619,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS11624,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11658,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11841,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS11887,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS11897,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS11956,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS12276,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12364,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS12431,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS12437,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12466,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12469,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS12485,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS12501,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12520,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12526,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12576,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS12751,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS12894,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS12967,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS13003,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS13004,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS13007,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS13009,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS13011,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS13012,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS13013,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS13015,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS13017,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS13021,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS13033,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS13079,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS13093,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS13181,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS13501,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS13601,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS13697,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS13712,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS13730,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS14121,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS14161,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS14164,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS14300,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS14331,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS14343,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS14503,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS14627,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS14641,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS14659,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS14671,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V4', 'V5', 'V6']"
+JS14704,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS15054,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS15186,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS15253,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS15357,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS15494,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS15613,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS15624,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS15897,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS16169,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS16171,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS16203,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS16222,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS16240,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS16246,flat_or_invalid_lead,"flat (zero range) in leads ['V3', 'V4']"
+JS16340,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS16460,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS16520,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS16674,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS16720,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS16813,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS16918,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS16924,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS16984,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS17072,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS17631,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS17689,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS17824,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS18224,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS18360,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS18466,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS18476,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS18518,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS18585,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS18587,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS18630,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS18675,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS18707,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS18895,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS19057,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS19115,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS19171,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS19265,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS19292,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS19309,flat_or_invalid_lead,"nan_or_inf in leads ['V4', 'V5']"
+JS19708,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS19814,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS19879,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS19950,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS19963,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS20004,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS20008,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS20330,flat_or_invalid_lead,"nan_or_inf in leads ['V4', 'V5']"
+JS20393,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS20414,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS20656,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS20763,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS20807,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS20835,flat_or_invalid_lead,flat (zero range) in leads ['V4']
+JS20904,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS20964,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS21144,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS21145,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS21234,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS21290,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS21330,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS21333,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS21342,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS21617,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS21668,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS21701,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS21746,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS21791,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS21853,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS21881,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS21892,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS21978,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V5', 'V6']"
+JS21999,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS22007,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS22078,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS22113,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS22121,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22219,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22246,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22352,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22386,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22389,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22390,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22577,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS22869,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22895,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS22900,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23065,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS23074,unreadable_file,JS23074: could not read WFDB record: IndexError: list index out of range
+JS23116,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS23241,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS23296,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23337,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23368,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS23377,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS23450,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS23476,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V4', 'V5', 'V6']"
+JS23482,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS23588,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS23622,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS23634,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS23715,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS23745,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23749,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23754,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23786,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS23789,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23790,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23791,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23792,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23793,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23812,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS23830,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS23950,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS23957,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS23974,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24016,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS24064,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24079,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS24111,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24113,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24131,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24132,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24146,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24147,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24148,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24149,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24150,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5']"
+JS24151,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24152,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V5', 'V6']"
+JS24153,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS24235,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS24391,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS24842,flat_or_invalid_lead,flat (zero range) in leads ['V1']
+JS24909,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS24972,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS25106,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS25136,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS25142,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS25155,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS25178,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS25314,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS25322,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS25323,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS25458,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS25515,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS25883,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26009,flat_or_invalid_lead,"nan_or_inf in leads ['V4', 'V5']"
+JS26130,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS26145,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS26245,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS26286,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26450,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26605,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS26614,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26793,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS26800,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26824,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26843,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS26845,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS26977,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS27034,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS27037,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27168,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27170,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS27250,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27271,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS27278,flat_or_invalid_lead,"nan_or_inf in leads ['V5', 'V6']"
+JS27407,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS27460,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS27577,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27578,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27681,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27804,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS27835,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS27867,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27906,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27960,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS27985,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS28075,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS28378,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS28398,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS28648,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS28757,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS28974,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS29691,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS30505,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS30954,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS31690,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS32024,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS32028,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS32380,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS32724,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS32771,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS33140,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS33157,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS33242,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS33280,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS33568,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS34183,flat_or_invalid_lead,flat (zero range) in leads ['V3']
+JS34368,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS34479,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS34485,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34494,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34509,flat_or_invalid_lead,nan_or_inf in leads ['V2']
+JS34519,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34587,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS34706,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS34785,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS34788,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS34800,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34844,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34846,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34852,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS34854,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V6']"
+JS34858,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS34868,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS34870,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS34879,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS34881,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34882,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS34911,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34921,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34933,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34937,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34943,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34944,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34945,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34954,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34960,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34962,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS34967,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34981,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34986,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS34987,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35007,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35012,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35021,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35024,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35027,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35035,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35038,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35045,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35050,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS35054,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35058,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35061,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35065,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS35069,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35077,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35079,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35102,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35111,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35118,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35126,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35127,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35131,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35140,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35165,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35180,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35182,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35186,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35192,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS35197,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4']"
+JS35201,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35209,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35220,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35225,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35227,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35247,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35248,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35256,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35259,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35277,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35291,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS35308,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35317,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35327,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35334,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35345,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35347,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35369,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35372,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35377,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35381,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35398,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35405,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35406,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35412,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35423,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35432,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35434,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35438,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35441,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35444,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35446,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35450,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35464,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35473,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35515,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35523,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35527,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35533,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35536,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35542,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35548,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35557,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35563,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35583,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35586,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V5', 'V6']"
+JS35594,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35607,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35617,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35621,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35624,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35629,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35631,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35633,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35634,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35645,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35648,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35654,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS35657,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35662,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35667,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35670,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35673,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35679,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35680,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35681,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35683,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35684,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35686,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35688,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35689,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35693,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35694,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35697,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35699,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35700,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35701,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35702,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35703,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35705,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35706,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35717,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35720,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V6']"
+JS35721,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35727,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS35733,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35745,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35746,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35758,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35761,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35764,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35765,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35766,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35772,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35773,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35774,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35775,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS35780,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35783,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35785,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35787,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35791,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35804,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35805,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35807,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35809,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35811,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V6']"
+JS35816,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35817,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35818,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35821,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35826,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35830,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35833,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35841,flat_or_invalid_lead,flat (zero range) in leads ['V5']
+JS35848,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35856,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35857,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35863,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35865,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35867,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35869,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35870,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35878,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35881,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35883,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS35885,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35886,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35895,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35904,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35906,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35910,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35913,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35915,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35929,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35936,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35939,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35941,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35943,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35944,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35949,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35950,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35951,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35955,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS35959,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V5']"
+JS35961,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35968,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35969,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS35970,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS35989,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS35992,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS36000,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36005,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36008,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36015,flat_or_invalid_lead,nan_or_inf in leads ['V2']
+JS36016,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36017,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36018,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS36024,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36025,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36026,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36027,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36032,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36039,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36040,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS36045,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36050,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36052,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36056,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36058,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36059,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36060,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS36064,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36065,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36066,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36067,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36068,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36070,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36073,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36075,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36079,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36080,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36082,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36083,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36087,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36088,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36091,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36103,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36105,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36110,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36111,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36113,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36176,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS36189,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS36244,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS36252,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36261,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36295,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36297,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36337,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS36454,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS36521,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS36568,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS36572,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36579,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36580,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS36590,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4']"
+JS36594,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS36678,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS36725,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS36731,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS36739,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS36770,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS36777,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS36879,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36950,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS36986,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS37012,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS37021,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS37044,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS37105,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS37122,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37173,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS37176,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS37188,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS37307,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS37391,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS37432,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37439,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS37525,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37592,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS37609,flat_or_invalid_lead,nan_or_inf in leads ['V1']
+JS37670,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37781,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS37791,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS37795,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS37809,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS37819,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS37847,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS37879,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37887,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37928,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37931,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS37962,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS37994,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38022,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS38100,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38126,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS38231,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS38252,flat_or_invalid_lead,nan_or_inf in leads ['V5']
+JS38321,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS38454,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS38503,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS38560,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS38682,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38683,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38686,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38743,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38760,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38762,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38790,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38805,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38815,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5']"
+JS38834,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38835,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V6']"
+JS38836,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38837,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38846,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38847,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38860,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38866,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38867,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38869,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38870,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38871,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38872,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38873,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38888,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38889,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38890,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38903,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38906,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38915,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38916,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38917,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38935,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38939,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38943,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38949,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38951,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38959,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38977,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS38998,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39000,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS39004,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39016,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS39022,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39023,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39024,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5', 'V6']"
+JS39029,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39034,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS39042,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39044,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39047,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39050,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS39104,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39105,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39109,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS39121,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39122,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39139,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39140,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39142,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS39429,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS39740,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS39808,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40336,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS40419,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40496,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40627,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40697,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40711,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40737,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40765,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS40851,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS41609,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41651,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS41670,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41776,flat_or_invalid_lead,flat (zero range) in leads ['V2']
+JS41781,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41798,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS41806,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS41807,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41844,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS41846,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41868,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS41903,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS41908,flat_or_invalid_lead,nan_or_inf in leads ['V2']
+JS41935,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS41948,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS41952,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS41968,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS41980,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS41983,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42011,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS42017,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS42020,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS42021,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS42026,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS42042,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42043,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42071,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42072,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42084,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42114,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42128,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS42131,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS42132,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42159,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS42229,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42259,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42292,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42304,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V5']"
+JS42330,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS42366,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42369,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42400,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS42407,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS42415,flat_or_invalid_lead,"nan_or_inf in leads ['V4', 'V5', 'V6']"
+JS42446,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42466,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42473,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42482,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS42585,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42596,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V5', 'V6']"
+JS42614,flat_or_invalid_lead,nan_or_inf in leads ['V3']
+JS42631,flat_or_invalid_lead,nan_or_inf in leads ['V4']
+JS42649,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS42665,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42674,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42676,flat_or_invalid_lead,"nan_or_inf in leads ['V2', 'V5']"
+JS42680,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS42689,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42723,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42795,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42802,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42872,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS42904,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42922,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS42931,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS42975,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43016,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43029,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43158,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43167,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43179,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43195,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V4', 'V5', 'V6']"
+JS43214,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS43219,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS43243,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43290,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS43304,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43312,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43316,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43330,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS43364,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43365,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43400,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS43425,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43478,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43487,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43491,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS43492,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43494,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43507,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43529,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43530,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43538,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43569,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS43580,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43598,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43608,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
+JS43612,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43620,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43640,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43666,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43676,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS43688,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43690,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43696,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43710,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS43734,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43850,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43902,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43915,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43918,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43939,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS43941,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS43955,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS43982,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44021,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44022,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44029,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44033,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44035,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44037,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44042,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44045,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44046,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44049,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44050,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44051,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44058,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44060,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44066,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44076,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V6']"
+JS44082,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5']"
+JS44089,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44090,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44092,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44094,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44108,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44136,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44139,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44141,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44142,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44152,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44159,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS44160,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44162,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS44175,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44189,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44197,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44198,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44202,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44210,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44226,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44230,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44239,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44243,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44253,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44254,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44255,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44256,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44258,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44271,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44272,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44275,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44280,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44288,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44295,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44306,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44307,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44314,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44315,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44316,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44317,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44325,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44326,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44332,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44337,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V6']"
+JS44338,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44344,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44345,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44355,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44356,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44361,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44364,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44366,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44376,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44386,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44388,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44389,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44399,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44440,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44477,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44494,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44498,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44501,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44506,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44515,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44520,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44533,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44538,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44546,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44549,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44551,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44559,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS44571,flat_or_invalid_lead,nan_or_inf in leads ['V6']
+JS44572,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44575,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44580,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44582,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44608,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44634,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44635,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44636,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44637,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44641,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44648,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44649,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44652,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS44661,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44662,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44664,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44667,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44668,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44669,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44671,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS44672,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44675,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44676,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS44684,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44685,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44688,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44689,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44692,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44694,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44716,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44717,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44726,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS44737,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44746,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44756,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44765,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44770,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44779,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44790,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44791,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44806,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44811,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44814,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44822,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44834,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44835,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44836,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44837,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44845,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44846,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44854,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44856,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44860,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44886,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44888,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44891,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44897,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44900,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44901,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44912,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44915,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44916,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44919,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44920,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44921,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44922,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44923,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44930,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44936,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44938,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44943,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS44944,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44954,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44959,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44971,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44983,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44984,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS44985,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45009,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45012,flat_or_invalid_lead,out_of_range |value| > 20.0 mV
+JS45014,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45034,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45036,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45038,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45049,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45067,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45074,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45075,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45093,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45099,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45100,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS45108,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45109,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45113,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45115,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45116,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45118,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45119,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45120,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45121,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45123,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45136,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45142,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45154,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45156,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45163,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45165,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45166,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45170,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45183,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45189,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45200,flat_or_invalid_lead,"flat (zero range) in leads ['V5', 'V6']"
+JS45201,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45210,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45213,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45236,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS45243,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45249,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45250,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45260,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45266,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45270,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45275,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45286,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45288,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45289,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45291,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45297,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45313,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45315,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45320,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45321,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45324,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45326,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45332,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45333,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45349,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45354,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45362,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45363,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45365,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45366,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45368,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45373,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS45374,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V4', 'V6']"
+JS45375,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45376,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS45378,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45381,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS45386,flat_or_invalid_lead,"flat (zero range) in leads ['I', 'V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45388,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5']"
+JS45389,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45390,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45391,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS45392,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45393,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5', 'V6']"
+JS45395,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45396,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45397,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45398,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45399,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45400,flat_or_invalid_lead,flat (zero range) in leads ['V6']
+JS45401,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45402,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45403,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45404,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45405,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45406,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS45407,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45408,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45410,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45411,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45414,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45415,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45416,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45417,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45418,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45419,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45421,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45423,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45424,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45425,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45426,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45428,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45429,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45430,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45432,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45433,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V4', 'V5', 'V6']"
+JS45436,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45437,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45438,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45439,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45440,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45441,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45443,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45462,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45465,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45466,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45467,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45468,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45469,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45470,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45471,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45472,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45473,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45474,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45475,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45476,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45477,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V6']"
+JS45478,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45479,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45480,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45481,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45482,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45483,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45484,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5']"
+JS45485,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45486,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45487,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45488,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45489,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45490,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45491,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45492,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45493,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45494,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45495,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45496,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V3', 'V4', 'V5']"
+JS45497,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5']"
+JS45499,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45501,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45503,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45506,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V6']"
+JS45510,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45511,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45512,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45513,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45514,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45515,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45516,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45517,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45519,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45520,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45521,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45522,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45523,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45524,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45525,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45526,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45527,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45528,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45529,exact_duplicate_signal,duplicate of an earlier kept record (same signal hash)
+JS45542,flat_or_invalid_lead,"flat (zero range) in leads ['V1', 'V2', 'V3', 'V4', 'V5', 'V6']"
+JS45544,flat_or_invalid_lead,"flat (zero range) in leads ['V2', 'V3', 'V4', 'V5', 'V6']"
+JS45551,flat_or_invalid_lead,"flat (zero range) in leads ['V4', 'V5', 'V6']"
