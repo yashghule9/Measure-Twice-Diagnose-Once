@@ -1,0 +1,144 @@
+{
+  "tag": "frozen-v1",
+  "fit_folds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "created_at": "2026-12-27T09:04:48.224605+00:00",
+  "git_commit": "861929f13b50a3d508e074b2d02abc0c5bed7692",
+  "package_versions": {
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "sklearn": "1.7.1"
+  },
+  "input_checksums": {
+    "ribeiro_model_hdf5": {
+      "path": "data/raw/ribeiro_model_extracted/model/model.hdf5",
+      "sha256": "93232c0dcecf2ac62cfa17758b86beb6bbf1fff36a4fb228f383b03af181a661"
+    },
+    "resnet_final_pt": {
+      "path": "checkpoints/resnet/final.pt",
+      "sha256": "11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba"
+    },
+    "ribeiro_predictions_csv": {
+      "path": "results/10_ribeiro_predictions_folds1to9.csv",
+      "sha256": "bab43453e8b9cb6188d540746a8245e2b653cb77d11d4bd199efd9435973952b"
+    },
+    "resnet_oof_predictions_csv": {
+      "path": "results/23_resnet_oof_predictions_folds1to8.csv",
+      "sha256": "8633fb7b5a89ca213a092fee3367b0462b6bd1bd21503faea9f8966536c2b96e"
+    },
+    "wave_model_predictions_csv": {
+      "path": "results/03_wave_model_predictions_folds1to8.csv",
+      "sha256": "ab536a8e7dc434320fc9f3e5ee9833826d5e3ced6ba08d304cc7eb0229e47ecf"
+    },
+    "unig_features_csv": {
+      "path": "data/raw/ptbxlplus/features/unig_features.csv",
+      "sha256": "f95ab01df5c9ed329485fd811578f0c39eabb0667a36ec37c7dda427d9d8f5a5"
+    },
+    "evaluation_script": {
+      "path": "C:\\Users\\physi\\Measure-Twice-Diagnose-Once\\scripts\\31_final_test.py",
+      "sha256": "3768ae5e67a6e14148e264b4fcc2920f2ef37f68c58fc75adae4d475fc7225f5"
+    },
+    "ribeiro_preprocessing_script": {
+      "path": "src/neural/ribeiro_convert.py",
+      "sha256": "e1c0761bed2464ccd41e10f83b5f3a08105db04dade3d2c96e543d28862d4202"
+    },
+    "resnet_architecture_script": {
+      "path": "src/neural/resnet1d.py",
+      "sha256": "992375f37dd976181f860e99dc444e5c200a34a2cb000bef9f13b96ec5181819"
+    },
+    "wave_model_pipeline_script": {
+      "path": "C:\\Users\\physi\\ecgenius-specialist-experts\\ecgenius-wp5\\src\\ecgenius\\measure\\pipeline.py",
+      "sha256": "e4f540424d0335927ba8ad2f6edd2fbc2e4f48a27c104472fad34729cc934c33"
+    }
+  },
+  "G_exact_inputs": [
+    "logit(neural_prob)",
+    "PR_Int_Global",
+    "PR_Int_Global_missing",
+    "QRS_Dur_Global",
+    "QRS_Dur_Global_missing",
+    "HR__Global",
+    "HR__Global_missing",
+    "R_Amp_V1",
+    "R_Amp_V1_missing",
+    "S_Amp_V1",
+    "S_Amp_V1_missing",
+    "Rp_Amp_V1",
+    "Rp_Amp_V1_missing",
+    "R_Amp_V6",
+    "R_Amp_V6_missing",
+    "S_Amp_V6",
+    "S_Amp_V6_missing",
+    "Q_Amp_V6",
+    "Q_Amp_V6_missing"
+  ],
+  "glite_exact_inputs": [
+    "logit(neural_prob)",
+    "PR_Int_Global",
+    "PR_Int_Global_missing",
+    "QRS_Dur_Global",
+    "QRS_Dur_Global_missing",
+    "HR__Global",
+    "HR__Global_missing"
+  ],
+  "H_hyperparameter_note": "Fit fresh via one nested GridSearchCV inside the fit folds, at freeze time - NOT the 'modal of the 8 original per-fold runs' rule in final_test_plan.md's original Freezing procedure table, because those runs' best_params_ were never saved to disk. This supersedes that rule; the actual params used are below.",
+  "H_best_params": {
+    "ribeiro": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 60
+      }
+    },
+    "resnet": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      }
+    }
+  },
+  "files": {
+    "ribeiro_1AVB.joblib": "7e0dc47df295f64435b2a0b1d3f0084f75c3beddc2a81f22b218664dc6642d71",
+    "ribeiro_CRBBB.joblib": "58358e483b95979b3d43efa32a6077d5be3155c2b5696009b457915f58eaa795",
+    "ribeiro_CLBBB.joblib": "efdfeb327fbc02a4f6d736053ef290e17128e2f838de8c24ccd99a96a1ff3517",
+    "resnet_1AVB.joblib": "ac2af313fbb9e9682be319d988c9d30e061baa85a4473c02c114cda9ef956f47",
+    "resnet_CRBBB.joblib": "57a472f7d83e31fbb5a350622582ac6478b5989394dfb4d2d133326d9e9f1d02",
+    "resnet_CLBBB.joblib": "239ca862649244bf92a442e744560a2de839e573c1718de2d605672c443ce87e"
+  },
+  "G_equal_sensitivity_note": "Secondary analysis only (professor's second review, item 2). A second threshold for G, 'equal_sens_threshold' in each G artifact, chosen inside the fit folds (nested GroupKFold OOF, same scheme as the main best-F1 threshold) to match A0's own fit-fold sensitivity at A0's main threshold. Scored separately at --mode score as 'G_equal_sensitivity'; does not touch G's own main threshold, the main test, or any pooled stat."
+}
