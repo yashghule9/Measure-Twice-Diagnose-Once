@@ -893,3 +893,14 @@ Append-only log. Each entry: date, decision, reason.
   column) - same 70 ECGs, same order, verified clean of any label/record-
   ID/model-result leak in the file, images, filenames or metadata
   (`scripts/41_answer_sheet_xlsx.py`).
+
+  **The real freeze ran, was committed, and was tagged `frozen-v1`**
+  (commit `3af43cb`, built from commit `861929f`): `python
+  scripts/31_final_test.py freeze --tag frozen-v1 --fit-folds
+  1,2,3,4,5,6,7,8`. Every system fit once on all of folds 1-8, saved to
+  `results/freeze/frozen-v1/*.joblib` with `manifest.json`'s checksums,
+  H's best params, and `input_checksums`. **Nothing was scored - no test
+  fold was read, folds 9/10 and Chapman remain locked, per the explicit
+  "STOP there" instruction.** Cut-offs and the equal-sensitivity
+  thresholds are recorded in each `.joblib`'s artifact dict and were
+  shown to Parth directly, not just referenced.
