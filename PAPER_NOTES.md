@@ -364,3 +364,62 @@ Append-only log. Each entry: date, decision, reason.
   folds-1-8 model has no validation part, so its epoch count and learning
   rates come from the 4 CV runs by a written rule (median best epoch; lower
   median learning rate per epoch). No setting will be changed to raise a score.
+
+- **2026-12-27: training script rewritten once, before any real training run,
+  for reliability - not for a higher score.** A first attempt
+  (`scripts/22_train_resnet.py`, never committed) used per-record WFDB reads
+  through a `DataLoader` with worker processes; on this machine that hit a
+  Windows shared-memory/page-file limit (error 1455) under multiprocessing
+  and was slow even after working around it (~125-150s/epoch). It was
+  replaced by `scripts/22_build_signal_cache.py` (one int16 array of all
+  folds-1-8 signals, built once) and `scripts/23_train_resnet.py` (the whole
+  array held on the GPU, no multiprocessing, no `DataLoader` at all - ~55-60s/
+  epoch). Same architecture, same `configs/resnet.yaml` settings, same CV
+  splits; only how signals reach the GPU changed. The abandoned script and its
+  partial checkpoints were deleted (never committed, no result had been
+  reported from them).
+
+- **2026-12-27: Chapman readiness checked on folds 1-8, G-lite's gain does
+  NOT survive a measurement-source swap at a fixed operating point.**
+  `scripts/24_chapman_readiness.py` / `results/24_chapman_readiness.json`.
+  The wave model (WP5) produces only PR, QRS and a derivable heart rate of
+  G's 9 inputs - not the V1/V6 amplitudes - so only G-lite (those 3) can be
+  tested this way. G-lite was fit on Uni-G values, then its already-fitted
+  per-fold models/thresholds were applied unchanged to the wave model's
+  version of the same 3 quantities, on the same held-out rows. NET goes
+  negative for all three diagnoses (1AVB −140, CRBBB −12, CLBBB −34) - worse
+  than A0, not just a smaller gain - even though AUPRC ranking partially
+  survives (CRBBB +0.052, CLBBB +0.021, 1AVB −0.020 vs A0). Conclusion: a
+  model fit on one measurement source cannot be pointed at a different
+  source's values without refitting and re-thresholding on that source - the
+  ranking signal partly transfers, the calibrated decision does not. Chapman
+  readiness is therefore **not confirmed**; `final_test_plan.md`'s Chapman
+  section states G-lite must be refit on whatever tool is actually used
+  there, not carried over from Uni-G.
+
+- **2026-12-27: SBRAD's 47ms RR disagreement (`reports/03`) is not simple
+  beat-miscounting (2x/0.5x), it is driven by a small subset of records
+  where the wave model counts implausibly many beats.** Same script/file as
+  above. Only 4/509 SBRAD records (0.8%) show a wave-model/Uni-G RR ratio
+  near 2.0 or 0.5 - the octave-error hypothesis is mostly ruled out, and the
+  median ratio is 0.999 (near-perfect agreement for most records). But mean
+  absolute RR difference rises sharply with the wave model's own `n_beats`:
+  ~11-19ms for 7-8 beats (the expected range for a bradycardic 10s strip) vs
+  245-1136ms for the 35 records (6.9%) where the wave model counted 11-19
+  beats - implausible for a slow rhythm, pointing to spurious/extra beat
+  detections (noise or a misidentified T-wave) in that subset, consistent
+  with the wave model's overall RR bias in SBRAD (−35ms, i.e. it over-counts
+  rate on average). Not fixed - flagged as a measurement-method risk to
+  carry into Chapman, where the wave model (or whatever tool replaces it)
+  would need the same check on bradycardic records before being trusted.
+
+- **2026-12-27: why H beat G1/G2 in `reports/09` but G beats H everywhere in
+  `reports/12`.** In `reports/09`, a loader bug made G2's V1/V6 columns
+  silently all-missing, so G2's real inputs were the same 3 columns as G1
+  (PR/QRS/HR) - against that weak a baseline, H's gradient boosting found
+  real extra signal. Once the bug was fixed and G received its true 9 raw
+  inputs (`reports/12_unified_table.md`), G's linear fit already captures
+  most of the usable signal in that richer feature set, and H's added
+  flexibility - tuned by nested grid search on this same ~13-17k-row,
+  imbalanced, 8-outer-fold data - adds instability rather than signal, so G
+  matches or beats H on every diagnosis and pooled.

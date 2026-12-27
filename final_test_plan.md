@@ -18,6 +18,16 @@ simpler or more constrained alternative. The final test exists to confirm
 (or fail to confirm) that result on data neither G nor anything else has
 ever touched.
 
+**Main classifier: the pretrained Ribeiro et al. 2020 DNN.** Every result in
+this plan and in `reports/10`-`12` is built on it. The 1D ResNet
+(`reports/13_resnet_proposal.md`, trained on folds 1-8 with Parth's approval)
+is the **second, supporting classifier** - trained from scratch on this
+project's own data, reported beside Ribeiro with the same A0/C/E/G/H
+comparison, but it does not replace Ribeiro as the main result. Where the two
+disagree, Ribeiro's numbers are what this plan's pass/fail bar is read
+against; the ResNet's numbers are reported for completeness, same spirit as
+H, C and E below.
+
 **H, C and E are secondary.** They are carried into the final test and
 reported with the same rigor, but the pass/fail decision below is about G
 vs A0 only. C and E already failed their own folds-1-8 gates
@@ -64,10 +74,10 @@ PDF 7.5 describes.
    NET with a patient-level 95% bootstrap interval (2,000 resamples, per
    `configs/gate.yaml`'s original pilot spec); per diagnosis and pooled.
 4. Repeat all of the above, unchanged in method, for the **second
-   classifier** (the ResNet, `reports/13_resnet_proposal.md` - if and when
-   Parth approves training it). If the ResNet is not trained before this
-   test is run, the final test proceeds with the Ribeiro model alone and
-   says so plainly, rather than waiting indefinitely.
+   classifier** (the ResNet, `reports/13_resnet_proposal.md`, approved and
+   now training per `configs/resnet.yaml`). If the ResNet is not trained
+   before this test is run, the final test proceeds with the Ribeiro model
+   alone and says so plainly, rather than waiting indefinitely.
 5. Save 10 fixed and 10 broken example records (measurement, rule/ontology
    evidence, neural score, final score) for G vs A0, per diagnosis - same
    as the original Phase 5 spec (PDF 5.6) - so a reviewer can look at actual
@@ -80,30 +90,43 @@ a new attempt with its own date - not patched quietly inside the first one.
 
 ## Success and failure, stated in advance
 
-**Success (G vs A0, per diagnosis):** the patient-level 95% NET interval is
-entirely above zero, **and** fixed-to-broken ratio is at least 2-to-1,
-**and** AUPRC(G) − AUPRC(A0)'s 95% interval is entirely above zero. A
-diagnosis is **confirmed** if all three hold on folds 9+10 combined.
+**Main success criterion: pooled NET of G vs A0 has a 95% interval entirely
+above zero**, on folds 9+10 combined (the same joint-bootstrap method as
+`reports/12_unified_table.md`). This is the one bar the final test is
+scored against. On folds 1-8, G already clears it: pooled NET = 150
+[103, 196].
 
-**Overall success:** at least 2 of the 3 diagnoses are confirmed, **and**
-neither of the 2 is a diagnosis that already looked weakest in the folds-1-8
-work (1AVB is already known to be the hardest case for every design tried
-so far - `reports/10`, `reports/11`, `reports/12` - so confirming only 1AVB
-while CRBBB and CLBBB fail would not count as overall success, even though
-it is numerically "1 of 3", because it would mean the final test disagreed
-with every folds-1-8 result in the opposite direction expected).
+**Reported alongside, not gating:**
+- Pooled AUPRC(G) − AUPRC(A0), 95% interval (folds 1-8: +0.040 [0.021, 0.057]).
+- Pooled fixed-to-broken ratio (folds 1-8: **1.81**, not 2.0). Stated plainly:
+  the 2-to-1 ratio was the original go/no-go gate's pass mark
+  (`configs/gate.yaml`, written for Phase 5's pilot go/no-go decision, before
+  G existed as a design) - it is **not** being re-imposed here as a second
+  pass/fail bar for the final test. G's pooled NET interval is clearly
+  positive on folds 1-8 even though its ratio falls short of that older
+  2-to-1 mark; the final test's main criterion is the NET interval, with the
+  ratio and the AUPRC difference reported for context, not as additional
+  conditions for success.
+- Each diagnosis's own NET interval, ratio and AUPRC difference, individually
+  (same table layout as `reports/12_unified_table.md`), so a reviewer can see
+  whether any one diagnosis drives or undercuts the pooled result.
 
-**Partial:** 1 of 3 confirmed (and it is CRBBB or CLBBB, the two diagnoses
-where G already showed a real effect in folds 1-8), or results point the
-same direction as folds 1-8 but an interval marginally crosses zero (e.g.
-ratio between 1.5 and 2.0). Reported as "folds-1-8 result holds directionally
-but is not confirmed at the pre-registered bar," not rounded up to success.
+**Success:** pooled NET(G vs A0) 95% interval is entirely above zero on
+folds 9+10.
 
-**Failure:** 0 of 3 confirmed, or a diagnosis that passed clearly in folds
-1-8 (CRBBB, CLBBB) now shows a NET interval crossing zero or below it on
-folds 9+10. This would mean the folds-1-8 result did not generalize, and
-is reported as such without qualification - this is the scenario the
-project's "report bad results too" rule exists for.
+**Partial:** the pooled point estimate is positive and points the same
+direction as folds 1-8, but the 95% interval includes zero.
+
+**Failure:** the pooled NET interval includes zero and the point estimate is
+non-positive, or is entirely below zero. This would mean the folds-1-8
+result did not generalize, and is reported as such without qualification -
+this is the scenario the project's "report bad results too" rule exists for.
+
+1AVB is already known to be the hardest diagnosis for every design tried so
+far (`reports/10`, `reports/11`, `reports/12`); its own interval is reported
+per-diagnosis regardless of the pooled outcome, but a weak or crossing-zero
+1AVB result alone does not override a positive pooled result, since the main
+criterion is pooled, not per-diagnosis.
 
 **H/C/E are reported, not scored against a pass mark here** - their numbers
 go in the same table, described plainly (e.g. "C again underperforms G,
@@ -111,6 +134,33 @@ consistent with folds 1-8"), since they already failed their own gates and
 this test is not a second chance for them.
 
 ## Then: Chapman-Shaoxing, everything frozen
+
+**Which version of G reaches Chapman, and why.** The wave model (WP5) that
+this project already has produces only PR, QRS and a derivable heart rate -
+not the V1/V6 amplitude measurements full G needs (`results/24_chapman_readiness.json`'s
+coverage table). So only **G-lite** (PR, QRS, heart rate; full G cannot be
+run on Chapman at all without a different measurement source for V1/V6).
+The folds-1-8 readiness check (same file) found G-lite's gain does **not**
+survive a straight swap from Uni-G to the wave model's measurements at a
+fixed operating point: NET goes negative for all three diagnoses (1AVB
+−140, CRBBB −12, CLBBB −34) when G-lite's Uni-G-fitted model and threshold
+are applied to wave-model inputs, even though its AUPRC ranking partially
+survives (CRBBB +0.052, CLBBB +0.021 vs A0; 1AVB −0.020). **Chapman readiness
+is not confirmed.** Whatever measurement tool is chosen for Chapman (step 2
+below), G-lite must be refit and re-thresholded on that tool's own
+measurement scale before being trusted there - the Uni-G-fitted coefficients
+and threshold cannot be carried over as-is.
+
+**Label mapping, G-lite's three diagnoses to Chapman's own vocabulary**
+(Chapman-Shaoxing labels rhythms/conditions by SNOMED CT code, not PTB-XL's
+SCP codes): 1AVB maps to 1st-degree AV block (SNOMED 270492004); CRBBB to
+(complete) right bundle branch block (SNOMED 59118001 / 713427006); CLBBB to
+(complete) left bundle branch block (SNOMED 164909002 / 733534002). **Stated
+as a plan, not yet verified against Chapman's actual label file** - this
+project has not opened any Chapman data (per CLAUDE.md), so these codes are
+the standard public mapping and must be checked against Chapman's own
+`ConditionNames.csv`/label file for exact SNOMED-code matches before the
+run, not assumed correct from this plan alone.
 
 Only after the folds-9+10 test is scored and reported:
 

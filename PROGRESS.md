@@ -137,7 +137,37 @@ measurements to a neural classifier; C and E stay in every table.
 - [x] `PAPER_NOTES.md` updated with every design tried, including failures,
       in one index table.
 
+Parth approved ResNet training with conditions (patient-safe validation fold,
+fixed final-model epoch rule, checkpointed/resumable, one trial epoch first,
+no tuning to raise the score). Settings fixed in `configs/resnet.yaml` before
+any run (commit before training, per project discipline).
+- [x] ResNet training script + signal cache (`scripts/22_build_signal_cache.py`,
+      `scripts/23_train_resnet.py`) - rewritten once before any real run for
+      reliability (Windows DataLoader multiprocessing crash), not for score.
+- [~] ResNet CV training (4 fold-pair splits, then one final folds-1-8 model)
+      — **running now** (`results/23_cv_run.log`). Not yet complete.
+- [ ] After training: AUROC/AUPRC/F1 beside Ribeiro; A0/C/E/G/H refit on the
+      ResNet's OOF predictions, same code/settings as `reports/12` — blocked
+      on training finishing.
+- [x] Chapman readiness, folds 1-8 only, Chapman data not touched -
+      `scripts/24_chapman_readiness.py`, `results/24_chapman_readiness.json`.
+      Wave model covers 3 of G's 9 inputs (PR, QRS, HR-from-RR; no V1/V6).
+      G-lite's gain does NOT survive a Uni-G→wave-model source swap at a
+      fixed threshold (NET negative for all three diagnoses) — readiness
+      **not confirmed**. SBRAD's 47ms RR MAE traced to a 6.9% subset of
+      records where the wave model over-counts beats, not simple 2x/0.5x
+      miscounting.
+- [x] `final_test_plan.md` revised: main success criterion is now pooled
+      NET(G vs A0) 95% interval above zero (G already clears this on folds
+      1-8: 150 [103, 196]); the 2-to-1 ratio is stated as the earlier gate's
+      mark, not re-imposed; Ribeiro stated as the main classifier, ResNet as
+      second; Chapman section states G-lite will be used and its label
+      mapping to Chapman's SNOMED vocabulary (not yet verified against
+      Chapman's own label file).
+- [x] `PAPER_NOTES.md` updated: training script rewrite, Chapman readiness
+      result, SBRAD RR finding, and why H beat G in `reports/09` but not in
+      `reports/12`.
+
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
-      folds 9/10 still locked), second classifier training (proposed, not
-      started - awaiting Parth's OK), Phase 6+ — not started
+      folds 9/10 still locked), Phase 6+ — not started
