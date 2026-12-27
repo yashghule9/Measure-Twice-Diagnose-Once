@@ -1,0 +1,79 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+c:\Users\physi\Measure-Twice-Diagnose-Once\scripts\45_chapman_scoring_path_test.py:64: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  rec = wfdb.rdrecord(f"{PTBXL_DIR}/{row['filename_hr']}", physical=False)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798370169.323883   32756 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798370174.553727   32756 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798370178.013640   32756 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+
+FAILED: expected exactly 1 unreadable file (standin_10371), got ["standin_10371: could not read WFDB record: FileNotFoundError: [Errno 2] No such file or directory: 'c:/Users/physi/Measure-Twice-Diagnose-Once/results/45_chapman_standin_tmp/corrupt_records/records/standin_10371.hea'", "standin_10421: could not read WFDB record: FileNotFoundError: [Errno 2] No such file or directory: 'c:/Users/physi/Measure-Twice-Diagnose-Once/results/45_chapman_standin_tmp/corrupt_records/records/standin_10421.hea'", "standin_10544: could not read WFDB record: FileNotFoundError: [Errno 2] No such file or directory: 'c:/Users/physi/Measure-Twice-Diagnose-Once/results/45_chapman_standin_tmp/corrupt_records/records/standin_10544.hea'"]
+Sampled 30 folds-7/8 records (fixed seed 42) with existing wave+Ribeiro results.
+Wrote 30 stand-in Chapman-format files to results\45_chapman_standin_tmp/records/
+max|diff| wave measurements across 30 stand-in records: {'rr_ms': 0.0, 'pr_ms': 0.0, 'qrs_ms': 0.0}
+max|diff| Ribeiro neural score across 30 stand-in records: 0.00000049
+  1AVB: max|prob diff| old-vs-standin=0.000007, prediction mismatches=0/30
+  CRBBB: max|prob diff| old-vs-standin=0.000000, prediction mismatches=0/30
+  CLBBB: max|prob diff| old-vs-standin=0.000001, prediction mismatches=0/30
+
+PASSED: the Chapman-style scoring path, run on stand-in files built from real folds-7/8 records, reproduces the already-known results exactly.
