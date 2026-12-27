@@ -1,0 +1,32 @@
+# Chapman decision rule - fixed 2026-12-27, BEFORE the same-tool G-lite test
+# (scripts/25_same_tool_and_bias.py) is run. Folds 1-8 only. States in
+# advance what result licenses using a measurement-based system on Chapman
+# at all - the same "numbers fixed first, test happens once" discipline as
+# configs/gate.yaml and configs/gate_v2.yaml.
+
+test: >
+  G-lite (PR, QRS, heart rate), fit AND scored using the wave model's own
+  measurements for both train and test - the "same-tool" test, not the
+  cross-source swap already run in results/24_chapman_readiness.json. Same
+  leave-one-fold-out nested CV as every other system in this project.
+
+pass_mark: >
+  Pooled NET(G-lite-on-wave-model vs A0), patient-level 95% bootstrap
+  interval (same joint-bootstrap method as reports/12_unified_table.md),
+  entirely above zero. Folds 1-8 only.
+
+if_pass: >
+  Use G-lite, refit on Chapman's own measurement tool's values (same
+  recipe, not the folds-1-8 coefficients), on Chapman, frozen - no further
+  tuning there, no new feature set.
+
+if_fail: >
+  Do not run any correction system (G-lite or otherwise) on Chapman. State
+  this plainly as a limitation: this measurement tool, for this
+  classifier, on this data, did not produce a usable correction - not a
+  design to retry with different settings.
+
+not_included: >
+  No new system, no new feature set, no re-tuning after seeing this
+  result - same "no third design" commitment as PAPER_NOTES.md. This rule
+  is not revisited after the test runs.
