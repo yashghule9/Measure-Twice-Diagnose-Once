@@ -109,6 +109,22 @@ before scoring; unlocking folds 9/10 is then a visible, separate, later
 act on top of an already-frozen commit, not a step that could land before
 the freeze is actually locked in.
 
+**Equal-sensitivity secondary analysis (professor's second review, item
+2).** At freeze time, G gets a *second*, additional threshold -
+`equal_sens_threshold` in its artifact - chosen inside the fit folds
+(same nested `GroupKFold` out-of-fold scheme used for every other
+threshold) so that G's sensitivity there matches A0's own fit-fold
+sensitivity at A0's main threshold. At score time this second threshold
+is applied to the same G probabilities (nothing is refit) and reported
+separately, per diagnosis, as `G_equal_sensitivity` in the score JSON:
+specificity, precision, false alarms removed vs A0, and real cases lost
+vs A0, each with a bootstrap 95% CI. **This never changes G's own main
+threshold, is never pooled, and never feeds the main test, the gate, or
+any possible-harm flag** - it exists only to answer "if G were tuned to
+match A0's sensitivity instead of its own best-F1 point, how much does
+the false-alarm rate actually drop?", a different question from the
+main test's.
+
 ## Direct comparisons: G against C, E and H (folds 1-8, both classifiers)
 
 The tables so far only ever compared each system to A0 (no measurements).
@@ -172,6 +188,43 @@ example: pooled/diagnosis net is positive for E, G and H, and all three
 are flagged anyway, because each trades some missed true positives for a
 larger number of corrected false alarms. This is reported as the
 mechanism, not hidden by only showing net.
+
+**CRBBB trade-off, as counts (professor's second review, item 3).** "Net"
+for CRBBB hides two different kinds of change in opposite directions:
+false alarms A0 raised that the system now quiets ("false alarm now
+quiet"), and real CRBBB cases A0 caught that the system now misses ("real
+case now missed"). Full counts, both classifiers, n=17,418 (432 positive):
+
+*Ribeiro* - A0: TP 402, FP 162, FN 30, TN 16,824 (sens 0.931, spec 0.990,
+prec 0.713, F1 0.807).
+
+| System | TP | FP | FN | TN | Sens | Spec | Prec | F1 | False alarms now quiet | Real cases now missed | Net [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C | 409 | 148 | 23 | 16,838 | 0.947 | 0.991 | 0.734 | 0.827 | 25 | 7 | +21 [5, 36] |
+| E | 392 | 119 | 40 | 16,867 | 0.907 | 0.993 | 0.767 | 0.831 | 50 | 21 | +33 [14, 53] |
+| G | 389 | 107 | 43 | 16,879 | 0.900 | 0.994 | 0.784 | 0.838 | 62 | 26 | +42 [20, 64] |
+| H | 382 | 122 | 50 | 16,864 | 0.884 | 0.993 | 0.758 | 0.816 | 46 | 30 | +20 [-1, 39] |
+| G-lite(wave) | 402 | 143 | 30 | 16,843 | 0.931 | 0.992 | 0.738 | 0.823 | 32 | 10 | +19 [3, 35] |
+
+*ResNet* - A0: TP 408, FP 136, FN 24, TN 16,850 (sens 0.944, spec 0.992,
+prec 0.750, F1 0.836).
+
+| System | TP | FP | FN | TN | Sens | Spec | Prec | F1 | False alarms now quiet | Real cases now missed | Net [95% CI] |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| C | 397 | 131 | 35 | 16,855 | 0.919 | 0.992 | 0.752 | 0.827 | 14 | 12 | -6 [-18, 6] |
+| E | 400 | 116 | 32 | 16,870 | 0.926 | 0.993 | 0.775 | 0.844 | 29 | 12 | +12 [-3, 26] |
+| G | 397 | 112 | 35 | 16,874 | 0.919 | 0.993 | 0.780 | 0.844 | 30 | 14 | +13 [-1, 27] |
+| H | 392 | 113 | 40 | 16,873 | 0.907 | 0.993 | 0.776 | 0.837 | 25 | 16 | +7 [-5, 19] |
+| G-lite(wave) | 403 | 119 | 29 | 16,867 | 0.933 | 0.993 | 0.772 | 0.845 | 22 | 9 | +12 [-1, 25] |
+
+Read plainly: on Ribeiro, G trades 26 real CRBBB cases newly missed for
+62 false alarms newly quieted (and 13 previously-missed cases newly
+caught, 7 new false alarms) - a net gain, but a real cost to 26 patients
+whose CRBBB A0 would have caught. On the ResNet, C's trade-off (12 real
+cases lost for only 14 false alarms quieted, 1 case gained, 9 new false
+alarms) is net-negative outright - the clearest single case in this
+whole plan of a system that should not be preferred to A0 for this
+diagnosis despite not failing its own overall gate.
 
 The same tables and flag are now also produced by
 `scripts/31_final_test.py`'s `score` step itself (specificity,
@@ -407,21 +460,64 @@ cannot see.
 `results/36_diagnosis_wise_report.json` with no new fitting or
 bootstrapping - net-per-1,000 and percent-of-A0's-errors-removed are
 positive linear rescalings of the already-bootstrapped net, so their
-interval is the same rescaling of net's own CI). Folds 1-8, pooled,
-Ribeiro: **G removes 2.87 net errors per 1,000 ECGs** (95% CI [1.97,
-3.75]), equivalent to **15.9% of A0's own errors** (95% CI [10.9, 20.8]);
-H is close behind (2.30 per 1,000, 12.7% of A0's errors); G-lite(wave)
-1.51 per 1,000 (8.4%); E 1.01 per 1,000 (5.6%); C 0.48 per 1,000 (2.7%,
-the only system whose interval crosses close to zero, consistent with C
-already having failed its own gate). On the ResNet, pooled: C leads at
-1.07 per 1,000 (6.2% of errors), G at 1.01 per 1,000 (5.8%), G-lite(wave)
-at 0.0 per 1,000 (0.0%, interval [−0.50, 0.54] straddling zero exactly) -
-smaller effect sizes throughout than on Ribeiro, consistent with every
-other ResNet comparison in this plan.
+interval is the same rescaling of net's own CI).
+
+*Units, corrected per the professor's second review (2026-12-27):* the
+pooled net sums one net value per diagnosis per ECG (3 diagnoses = 3
+decisions per ECG). Rescaling that sum by 1000/n where n is the number
+of ECGs (not ECGs x diagnoses) gives net **per 1,000 ECGs**; dividing
+instead by 1000/(3n) gives net **per 1,000 ECG-diagnosis decisions** -
+a real but different, smaller quantity that an earlier draft of this
+plan reported under the "per 1,000 ECGs" label by mistake. Both are now
+reported below, correctly labelled. Per-diagnosis net-per-1,000 figures
+elsewhere in this plan were never affected (one decision per ECG
+there).
+
+Folds 1-8, pooled, Ribeiro: **G removes 8.61 net errors per 1,000 ECGs**
+(95% CI [5.91, 11.25]; equivalently 2.87 per 1,000 ECG-diagnosis
+decisions, 95% CI [1.97, 3.75]), equivalent to **15.9% of A0's own
+errors** (95% CI [10.9, 20.8]); H is close behind (6.89 per 1,000 ECGs,
+12.7% of A0's errors); G-lite(wave) 4.54 per 1,000 ECGs (8.4%); E 3.04
+per 1,000 ECGs (5.6%); C 1.44 per 1,000 ECGs (2.7%, the only system
+whose interval crosses close to zero, consistent with C already having
+failed its own gate). On the ResNet, pooled: C leads at 3.22 per 1,000
+ECGs (6.2% of errors), G at 3.04 per 1,000 ECGs (5.8%), G-lite(wave) at
+0.0 per 1,000 ECGs (0.0%, interval [−1.49, 1.61] straddling zero
+exactly) - smaller effect sizes throughout than on Ribeiro, consistent
+with every other ResNet comparison in this plan.
 
 See the diagnosis-wise tables and "possible harm" flags
 (`results/36_diagnosis_wise_report.json`) for where these pooled gains
 do, and do not, hold at the level of a single diagnosis.
+
+## Limitations (professor's second review, item 4)
+
+Two findings from the measurement-agreement work above are stated here
+plainly as limitations of this whole plan, not buried in the analysis
+that produced them:
+
+- **The wave model's own QRS bias, on its own, pushes a large share of
+  records across the 120 ms threshold.** About 46-47% of folds-1-8
+  records (46.4% vs Uni-G, 47.4% vs 12SL) have a QRS reading at or
+  above 120 ms from the wave model but below 120 ms from Uni-G/12SL -
+  i.e. nearly half of what a flat QRS>=120ms rule would flag on the
+  wave model's output would not be flagged by either reference tool.
+  This is why no part of this project ever used a flat measurement
+  cut-off rule (see the "Headroom check" finding, `reports/07`), and it
+  is a specific reason to read the wave-model QRS numbers with caution
+  in any future, non-frozen use of this pipeline.
+- **G-lite's net gain over A0 falls, and for 1AVB and CRBBB turns
+  negative, exactly where the wave model and Uni-G disagree most.**
+  Splitting each diagnosis into thirds by |wave - Uni-G| disagreement,
+  net per 1,000 records falls monotonically from the lowest to the
+  highest disagreement third for 1AVB and CRBBB, crossing zero in both
+  (CLBBB does not follow this pattern). The measurement evidence this
+  plan relies on is only as good as the wave model's agreement with a
+  reference tool, and that agreement is not uniform across records.
+
+See "Measurement agreement, extended per the professor's review" above
+for the full bias/limits-of-agreement numbers and both impact checks in
+full.
 
 ## Then: Chapman-Shaoxing, everything frozen
 
@@ -740,6 +836,17 @@ neither ever cited as a finding. It checked:
 **This is a software test. None of its numbers are a result** - the fit/
 test split (1-6 / 7,8) is not folds 9/10, and is never to be reported as
 if it were.
+
+**Re-run once more, after the professor's second review (2026-12-27),
+with the units fix, the equal-sensitivity secondary analysis, and the
+RBBB-count/harm-flag code all in place.** Every number above came back
+byte-identical: ribeiro G net 31 [6, 54], resnet G net 12 [-5, 28],
+n_fit=13,069/n_test=4,349, 0 patient overlap both classifiers, same
+missing-value counts - confirming this round's changes are additive
+only. The new **equal-sensitivity secondary analysis** also checked out:
+every diagnosis's `equal_sens_threshold` came back inside (0.23, 0.60),
+every achieved sensitivity landed within 0.04 of its fit-fold target, no
+degenerate threshold. `pytest tests/` passed 17/17.
 
 ## Freeze package
 

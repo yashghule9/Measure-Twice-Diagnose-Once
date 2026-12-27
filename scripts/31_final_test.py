@@ -87,6 +87,24 @@ def best_f1_threshold(y_true, y_prob):
     return best_t
 
 
+def threshold_for_target_sensitivity(y, prob, target_sens):
+    """Highest-specificity threshold whose sensitivity is closest to
+    target_sens (ties broken toward the higher threshold, i.e. the one
+    with fewer false alarms) - used only for the equal-sensitivity
+    secondary analysis (professor's second review, item 2), never for
+    G's own main cut-off."""
+    grid = np.linspace(0.0, 1.0, 1001)
+    best_thr, best_diff = 0.5, float("inf")
+    for t in grid:
+        pred = (prob >= t).astype(int)
+        tp = np.sum((pred == 1) & (y == 1)); fn = np.sum((pred == 0) & (y == 1))
+        sens = tp / (tp + fn) if (tp + fn) else 0.0
+        diff = abs(sens - target_sens)
+        if diff < best_diff or (diff == best_diff and t > best_thr):
+            best_diff, best_thr = diff, t
+    return float(best_thr)
+
+
 def confusion_counts(y, pred):
     tp = int(np.sum((pred == 1) & (y == 1))); fp = int(np.sum((pred == 1) & (y == 0)))
     fn = int(np.sum((pred == 0) & (y == 1))); tn = int(np.sum((pred == 0) & (y == 0)))
@@ -267,6 +285,14 @@ def cmd_freeze(args):
             "saved to disk. This supersedes that rule; the actual params used are below."
         ),
         "H_best_params": {}, "files": {},
+        "G_equal_sensitivity_note": (
+            "Secondary analysis only (professor's second review, item 2). A second "
+            "threshold for G, 'equal_sens_threshold' in each G artifact, chosen inside "
+            "the fit folds (nested GroupKFold OOF, same scheme as the main "
+            "best-F1 threshold) to match A0's own fit-fold sensitivity at A0's main "
+            "threshold. Scored separately at --mode score as 'G_equal_sensitivity'; "
+            "does not touch G's own main threshold, the main test, or any pooled stat."
+        ),
     }
 
     for label in ["ribeiro", "resnet"]:
@@ -285,17 +311,18 @@ def cmd_freeze(args):
 
             inner_cv = GroupKFold(n_splits=len(np.unique(g_fit_folds)))
 
-            def frozen_lr(X):
+            def frozen_lr(X, return_oof=False):
                 oof = cross_val_predict(lr_pipeline_factory(), X, y, cv=inner_cv, groups=g_fit_folds,
                                          method="predict_proba", n_jobs=1)[:, 1]
                 thr = best_f1_threshold(y, oof)
                 pipe = lr_pipeline_factory(); pipe.fit(X, y)
-                return pipe, float(thr)
+                return (pipe, float(thr), oof) if return_oof else (pipe, float(thr))
 
             # A0
             X_a0 = np_score.reshape(-1, 1)
-            pipe, thr = frozen_lr(X_a0)
+            pipe, thr, a0_oof = frozen_lr(X_a0, return_oof=True)
             artifact["A0"] = {"pipeline": pipe, "threshold": thr}
+            a0_fit_sensitivity = confusion_counts(y, (a0_oof >= thr).astype(int))["sensitivity"]
 
             # C: tree evidence + LR
             X_raw_tree = np.nan_to_num(unig[G_COLS].to_numpy(), nan=0.0)
@@ -318,8 +345,14 @@ def cmd_freeze(args):
 
             # G
             X_g = build_matrix(unig, np_score, G_COLS)
-            pipe, thr = frozen_lr(X_g)
+            pipe, thr, g_oof = frozen_lr(X_g, return_oof=True)
             artifact["G"] = {"pipeline": pipe, "threshold": thr}
+            # Secondary, equal-sensitivity analysis (professor's second review,
+            # item 2): a second cut-off for G, chosen inside the fit folds so
+            # that G's sensitivity matches A0's - never used for the main test.
+            eq_thr = threshold_for_target_sensitivity(y, g_oof, a0_fit_sensitivity)
+            artifact["G"]["equal_sens_threshold"] = eq_thr
+            artifact["G"]["equal_sens_target_sensitivity"] = float(a0_fit_sensitivity)
 
             # H: one grid search here, at freeze time
             search = GridSearchCV(HistGradientBoostingClassifier(random_state=42), GBM_PARAM_GRID,
@@ -499,7 +532,8 @@ def cmd_score(args):
             out["thresholds"][name] = {s: art[s]["threshold"] for s in ["A0"] + systems_present}
 
             a0_prob, a0_pred = apply_artifact("A0", art["A0"], unig_test, wave_test, np_score)
-            diag_out = {"A0": {**confusion_counts(y, a0_pred), "AUPRC": float(average_precision_score(y, a0_prob))}}
+            a0_cm = confusion_counts(y, a0_pred)
+            diag_out = {"A0": {**a0_cm, "AUPRC": float(average_precision_score(y, a0_prob))}}
             for sysname in systems_present:
                 prob, pred = apply_artifact(sysname, art[sysname], unig_test, wave_test, np_score)
                 stats, net_boot, auprc_diff_boot = bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets)
@@ -513,6 +547,28 @@ def cmd_score(args):
                 print(f"  {name} {sysname}: F1={cm['F1']:.4f} spec={cm['specificity']:.4f} "
                       f"NET={stats['net_point']} {stats['net_95ci']}{flag}", flush=True)
                 if sysname == "G":
+                    # Secondary, equal-sensitivity analysis (professor's second
+                    # review, item 2): same G probabilities, a different cut-off
+                    # chosen at freeze time to match A0's sensitivity. Reported
+                    # alongside, never fed into pooled stats or possible_harm.
+                    eq_thr = art["G"]["equal_sens_threshold"]
+                    eq_pred = (prob >= eq_thr).astype(int)
+                    eq_cm = confusion_counts(y, eq_pred)
+                    eq_spec_boot, eq_prec_boot, eq_fp_boot = [], [], []
+                    for idx in boot_index_sets:
+                        eq_cm_b = confusion_counts(y[idx], eq_pred[idx])
+                        eq_spec_boot.append(eq_cm_b["specificity"]); eq_prec_boot.append(eq_cm_b["precision"])
+                        eq_fp_boot.append(eq_cm_b["FP"])
+                    diag_out["G_equal_sensitivity"] = {
+                        **eq_cm, "threshold": eq_thr,
+                        "target_sensitivity_from_fit_folds": art["G"]["equal_sens_target_sensitivity"],
+                        "A0_sensitivity_on_test": a0_cm["sensitivity"],
+                        "false_alarms_removed_vs_A0": a0_cm["FP"] - eq_cm["FP"],
+                        "real_cases_lost_vs_A0": eq_cm["FN"] - a0_cm["FN"],
+                        "specificity_95ci": [float(np.percentile(eq_spec_boot, 2.5)), float(np.percentile(eq_spec_boot, 97.5))],
+                        "precision_95ci": [float(np.percentile(eq_prec_boot, 2.5)), float(np.percentile(eq_prec_boot, 97.5))],
+                        "FP_95ci": [float(np.percentile(eq_fp_boot, 2.5)), float(np.percentile(eq_fp_boot, 97.5))],
+                    }
                     fixed_idx, broken_idx = select_examples(42, a0_pred, pred, y)
                     for idx, kind in [(i, "fixed") for i in fixed_idx] + [(i, "broken") for i in broken_idx]:
                         examples.append({

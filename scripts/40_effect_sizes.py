@@ -5,6 +5,15 @@ with intervals, derived from results/36_diagnosis_wise_report.json
 are positive-linear rescalings of net (by 1000/n and 100/A0_errors), so
 their 95% CI is the same rescaling of net's own already-bootstrapped CI -
 no new bootstrap draws are needed or made here.
+
+Units fix (professor's second review, 2026-12-27): pooled net sums one
+net value per diagnosis per ECG, i.e. per ECG-diagnosis decision (3
+decisions per ECG, for 3 diagnoses). Rescaling pooled net by
+1000/pooled_n (pooled_n = 3 * n_ecgs) gives net per 1,000 *decisions*,
+not per 1,000 ECGs. Both are reported below; "per 1,000 ECGs" uses
+n_ecgs alone and is the one meant by that phrase everywhere else in this
+project. Per-diagnosis net_per_1000 is unaffected (one decision per ECG
+there), so it still means per 1,000 ECGs.
 """
 import json
 
@@ -25,7 +34,10 @@ def main():
         per_diag = data[label]["per_diagnosis"]
         pooled_src = data[label]["pooled"]
         out[label] = {"per_diagnosis": {}, "pooled": {}}
-        pooled_n = sum(per_diag[d]["n"] for d in DIAGS)
+        n_ecgs_per_diag = {per_diag[d]["n"] for d in DIAGS}
+        assert len(n_ecgs_per_diag) == 1, "diagnoses have different n; pooled per-ECG rate needs one n_ecgs"
+        n_ecgs = n_ecgs_per_diag.pop()
+        pooled_n_decisions = sum(per_diag[d]["n"] for d in DIAGS)
         pooled_a0_errors = sum(per_diag[d]["A0"]["FP"] + per_diag[d]["A0"]["FN"] for d in DIAGS)
         for d in DIAGS:
             diag = per_diag[d]
@@ -55,12 +67,15 @@ def main():
             if s not in pooled_src:
                 continue
             net_point, net_ci = pooled_src[s]["net_point"], pooled_src[s]["net_95ci"]
-            net_per_1000, net_per_1000_ci = rescale(net_point, net_ci, 1000.0 / pooled_n)
+            net_per_1000_ecgs, net_per_1000_ecgs_ci = rescale(net_point, net_ci, 1000.0 / n_ecgs)
+            net_per_1000_decisions, net_per_1000_decisions_ci = rescale(net_point, net_ci, 1000.0 / pooled_n_decisions)
             errors_removed_pct, errors_removed_ci = (
                 rescale(net_point, net_ci, 100.0 / pooled_a0_errors) if pooled_a0_errors else (None, [None, None])
             )
             out[label]["pooled"][s] = {
-                "n": pooled_n, "net_per_1000": net_per_1000, "net_per_1000_95ci": net_per_1000_ci,
+                "n_ecgs": n_ecgs, "n_decisions": pooled_n_decisions,
+                "net_per_1000_ECGs": net_per_1000_ecgs, "net_per_1000_ECGs_95ci": net_per_1000_ecgs_ci,
+                "net_per_1000_decisions": net_per_1000_decisions, "net_per_1000_decisions_95ci": net_per_1000_decisions_ci,
                 "errors_removed_pct_of_A0_errors": errors_removed_pct, "errors_removed_pct_95ci": errors_removed_ci,
                 "AUPRC_change": pooled_src[s]["AUPRC_change_point"], "AUPRC_change_95ci": pooled_src[s]["AUPRC_change_95ci"],
             }
@@ -71,7 +86,8 @@ def main():
     for label in out:
         print(f"\n=== {label} pooled ===")
         for s, v in out[label]["pooled"].items():
-            print(f"  {s}: net/1000={v['net_per_1000']} {v['net_per_1000_95ci']}  "
+            print(f"  {s}: net/1000 ECGs={v['net_per_1000_ECGs']} {v['net_per_1000_ECGs_95ci']}  "
+                  f"net/1000 decisions={v['net_per_1000_decisions']} {v['net_per_1000_decisions_95ci']}  "
                   f"errors_removed%={v['errors_removed_pct_of_A0_errors']} {v['errors_removed_pct_95ci']}")
 
 

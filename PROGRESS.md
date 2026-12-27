@@ -325,7 +325,29 @@ tag/unlock (2026-12-27):
       measurement-extraction inputs, evaluation code) added to
       `manifest.json` at freeze time; rehearsal confirms no number changed.
 
+Professor's second review, 6 more items, 2026-12-27 (approved with fixes,
+ending in the real freeze):
+- [x] Units bug fixed: pooled net was mislabeled "per 1,000 ECGs" when it
+      was per 1,000 ECG-diagnosis decisions; `scripts/40_effect_sizes.py`
+      now reports both, correctly labeled (pooled G Ribeiro: 8.61 per
+      1,000 ECGs [5.91, 11.25]).
+- [x] Equal-sensitivity secondary analysis added to
+      `scripts/31_final_test.py` (freeze + score): a second threshold for
+      G matching A0's sensitivity, reported separately, never touching
+      the main test.
+- [x] RBBB (CRBBB) trade-off written as counts, full ResNet table, in
+      `final_test_plan.md` (`scripts/36_diagnosis_wise_report.py` now
+      exposes the four fixed/broken sub-counts).
+- [x] Limitations section added to `final_test_plan.md` (QRS-bias
+      crossing rate, net falling at high wave/Uni-G disagreement).
+- [x] All tests re-run (17/17 passed); final freeze + score rehearsal
+      re-run on folds 1-6/7-8, byte-identical to the prior rehearsal.
+- [x] Real freeze, folds 1-8, tag `frozen-v1` — see below.
+- [x] (Mid-task) `Answer_sheet.xlsx` built to replace the unclear
+      `answer_form.csv`, same 70 ECGs/order, verified clean of leaks.
+
 ## Later phases
-- [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
-      folds 9/10 still locked, the real run also waits on the 3 gaps above
-      and Parth's GO), Phase 6+ — not started
+- [ ] Phase 5/final test (plan drafted in `final_test_plan.md`; `frozen-v1`
+      now exists and is tagged - scoring on folds 9/10/Chapman still
+      waits on Parth's explicit unlock, not yet given), Phase 6+ — not
+      started

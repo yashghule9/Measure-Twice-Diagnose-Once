@@ -242,6 +242,8 @@ def diag_stats(y, a0_pred, a0_prob, pred, prob, boot_index_sets, a0_cm_boot, a0_
     return {
         **cm, "AUPRC": auprc,
         "fixed_total": fm + ffa, "broken_total": bm + bfa, "net_point": int(net_point),
+        "fixed_missed_case_now_caught": int(fm), "fixed_false_alarm_now_quiet": int(ffa),
+        "broken_real_case_now_missed": int(bm), "broken_new_false_alarm": int(bfa),
         "net_95ci": ci95(net_boot),
         "sensitivity_change_vs_A0": sensitivity_change, "sensitivity_change_95ci": ci95(sens_diff_boot),
         "specificity_change_vs_A0": cm["specificity"] - a0_cm["specificity"], "specificity_change_95ci": ci95(spec_diff_boot),

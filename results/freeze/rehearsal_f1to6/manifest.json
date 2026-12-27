@@ -8,8 +8,8 @@
     5,
     6
   ],
-  "created_at": "2026-12-27T08:09:53.551092+00:00",
-  "git_commit": "cb036e84b6dca9c94eb79a844c5dfdc018c8c4b1",
+  "created_at": "2026-12-27T09:00:00.222472+00:00",
+  "git_commit": "78e9cb1124ea87845f2f0e13355b0b797b56f781",
   "package_versions": {
     "numpy": "2.3.1",
     "pandas": "2.3.1",
@@ -42,7 +42,7 @@
     },
     "evaluation_script": {
       "path": "C:\\Users\\physi\\Measure-Twice-Diagnose-Once\\scripts\\31_final_test.py",
-      "sha256": "a2845ac2c3ef1431ba4c3dfc68b4f79b4567267737b45b0f53646adea3995a7d"
+      "sha256": "3768ae5e67a6e14148e264b4fcc2920f2ef37f68c58fc75adae4d475fc7225f5"
     },
     "ribeiro_preprocessing_script": {
       "path": "src/neural/ribeiro_convert.py",
@@ -131,11 +131,12 @@
     }
   },
   "files": {
-    "ribeiro_1AVB.joblib": "5936437767e6045e12cf7f9ded24af9d29ada8939f65aeb88dfe00ef5bcbc8f0",
-    "ribeiro_CRBBB.joblib": "e13c94070533f06411a9fe5f4a41997d4b619a7bbf5123161e42aaad8a5e4123",
-    "ribeiro_CLBBB.joblib": "8ce78ea61e9c442c2efe60ace8e93d068c75af5f2e82ba7c833edfaa1d97b71d",
-    "resnet_1AVB.joblib": "bf510e040d1fcb08b0d48032d18abe23086af914b87d8d3d70acc80ec79b826e",
-    "resnet_CRBBB.joblib": "c86af98767f16f61964182b4d9a36127faabb2d983ca48fee75828042b825a56",
-    "resnet_CLBBB.joblib": "860988bb6bf4698696353f64fa1ca821808117eadf43268800937bf80d645e7f"
-  }
+    "ribeiro_1AVB.joblib": "c7026b350fcc123f9829917939845572f75e809094a241e21347d2dbc941f746",
+    "ribeiro_CRBBB.joblib": "91054a816a4acc24d351056d1686676ee0c3db90b20578d5c8f4fa466330a59d",
+    "ribeiro_CLBBB.joblib": "8e7b4cc90ab690cc8ac72efc057384a2877f515b2e60d7ab00e0d32d21ea0ba7",
+    "resnet_1AVB.joblib": "c29a8066a7c55ef3aa841d521e2217b5be8455a6757f166d36709bd722cfb245",
+    "resnet_CRBBB.joblib": "7e9b27db3609527e3a1d88576f244de1a0b0f93007d544bfd0209cef04eccb4c",
+    "resnet_CLBBB.joblib": "705b7ac813499436f33bed52b0d71430d7cc60d57b6e20ef06358a82dc29484a"
+  },
+  "G_equal_sensitivity_note": "Secondary analysis only (professor's second review, item 2). A second threshold for G, 'equal_sens_threshold' in each G artifact, chosen inside the fit folds (nested GroupKFold OOF, same scheme as the main best-F1 threshold) to match A0's own fit-fold sensitivity at A0's main threshold. Scored separately at --mode score as 'G_equal_sensitivity'; does not touch G's own main threshold, the main test, or any pooled stat."
 }

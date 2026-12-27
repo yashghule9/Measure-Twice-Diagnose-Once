@@ -816,7 +816,9 @@ Append-only log. Each entry: date, decision, reason.
      `results/40_effect_sizes.json`, a pure rescaling of
      already-bootstrapped net - no new fitting or resampling): Ribeiro
      pooled, G removes 15.9% of A0's own errors (95% CI [10.9, 20.8]),
-     2.87 net per 1,000 ECGs [1.97, 3.75]; smaller effects throughout on
+     8.61 net per 1,000 ECGs [5.91, 11.25] (2.87 per 1,000
+     ECG-diagnosis decisions [1.97, 3.75] - see the units fix below);
+     smaller effects throughout on
      the ResNet (G-lite(wave) at exactly 0.0 there). Method-to-method
      comparisons (G vs C/E/H, etc.) restated explicitly in
      `final_test_plan.md` as secondary and as **several** comparisons,
@@ -838,3 +840,56 @@ Append-only log. Each entry: date, decision, reason.
   No method was changed, nothing was fit differently, no freeze was run
   for real, no tag was created, and folds 9/10/Chapman remain locked -
   every item above is folds-1-8-only analysis or additive reporting.
+
+- **2026-12-27 (later the same day) - Parth's professor reviewed the plan
+  again, "approved with fixes," 6 more items, this time ending in the
+  real freeze:**
+  1. **Units bug found and fixed**: the "2.87 net per 1,000 ECGs" figure
+     from the first review was actually per 1,000 ECG-*diagnosis*
+     decisions (pooled net sums 3 diagnoses per ECG). `scripts/40_effect_sizes.py`
+     now reports both, correctly labeled: pooled G on Ribeiro is **8.61
+     per 1,000 ECGs** [5.91, 11.25] (2.87 per 1,000 decisions [1.97,
+     3.75] is the real, smaller, differently-defined quantity).
+     `final_test_plan.md` and this file's prior entry corrected to match.
+  2. **Equal-sensitivity secondary analysis added**: `scripts/31_final_test.py`
+     now gives G a second threshold at freeze time, chosen inside the fit
+     folds to match A0's own fit-fold sensitivity, and reports it
+     separately at score time (`G_equal_sensitivity`: specificity,
+     precision, false alarms removed vs A0, real cases lost vs A0, each
+     with a bootstrap CI) - never touching G's main threshold, the main
+     test, or any pooled/possible-harm number. Confirmed in the
+     rehearsal: every diagnosis's equal-sens threshold landed in (0.23,
+     0.60), every achieved sensitivity within 0.04 of its target.
+  3. **RBBB (CRBBB) trade-off written as counts, full ResNet table
+     included**: `scripts/36_diagnosis_wise_report.py` now also reports
+     the four fixed/broken sub-counts (missed case now caught, false
+     alarm now quiet, real case now missed, new false alarm), not just
+     the net total. Clearest example: Ribeiro G trades 26 real CRBBB
+     cases newly missed for 62 false alarms newly quieted (net +42); on
+     the ResNet, C's trade-off (12 cases lost for 14 alarms quieted) is
+     net-negative outright.
+  4. **Limitations section added**, stating plainly what was already
+     found but not labeled as a limitation: ~46-47% of records cross the
+     120 ms QRS threshold only because of the wave model's own bias; G-lite's
+     net gain falls, and for 1AVB/CRBBB turns negative, where the wave
+     model and Uni-G disagree most.
+  5. **All tests re-run (17/17 passed) and one final freeze + score
+     rehearsal re-run on folds 1-6/7-8** with every change above in
+     place. Every NET/AUPRC number came back byte-identical to the prior
+     rehearsal (Ribeiro G net 31 [6,54], ResNet G net 12 [-5,28]),
+     confirming the round's changes are additive only. (First attempt at
+     this rehearsal hit a `MemoryError`/`BrokenProcessPool` in H's grid
+     search from running two heavy background jobs - including the
+     script 36 rerun - at the same time; re-run alone, it passed clean.)
+  6. **Real freeze, folds 1-8, tag `frozen-v1`** - see the entry
+     immediately below for the tag, checksums, and saved cut-offs.
+     Folds 9/10 and Chapman remain locked; this entry's items 1-5 are the
+     gate that had to pass before the freeze ran, per the professor's
+     explicit instruction.
+
+  Mid-task, a request arrived to replace the cardiologist pack's
+  `answer_form.csv` with a clearer `Answer_sheet.xlsx` (separate Yes/No/
+  Unsure dropdown per diagnosis instead of one ambiguous "present/absent"
+  column) - same 70 ECGs, same order, verified clean of any label/record-
+  ID/model-result leak in the file, images, filenames or metadata
+  (`scripts/41_answer_sheet_xlsx.py`).

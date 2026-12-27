@@ -165,6 +165,33 @@
           "possible_harm": false,
           "harm_reasons": []
         },
+        "G_equal_sensitivity": {
+          "TP": 96,
+          "FP": 66,
+          "FN": 64,
+          "TN": 4123,
+          "F1": 0.5962732919254659,
+          "sensitivity": 0.6,
+          "specificity": 0.9842444497493436,
+          "precision": 0.5925925925925926,
+          "threshold": 0.362,
+          "target_sensitivity_from_fit_folds": 0.609704641350211,
+          "A0_sensitivity_on_test": 0.575,
+          "false_alarms_removed_vs_A0": 10,
+          "real_cases_lost_vs_A0": -4,
+          "specificity_95ci": [
+            0.980269489894129,
+            0.9877587741624867
+          ],
+          "precision_95ci": [
+            0.5222534202690988,
+            0.6645579448069817
+          ],
+          "FP_95ci": [
+            51.0,
+            82.0
+          ]
+        },
         "H": {
           "TP": 108,
           "FP": 107,
@@ -407,6 +434,33 @@
           "possible_harm": false,
           "harm_reasons": []
         },
+        "G_equal_sensitivity": {
+          "TP": 104,
+          "FP": 28,
+          "FN": 4,
+          "TN": 4213,
+          "F1": 0.8666666666666667,
+          "sensitivity": 0.9629629629629629,
+          "specificity": 0.9933977835416176,
+          "precision": 0.7878787878787878,
+          "threshold": 0.434,
+          "target_sensitivity_from_fit_folds": 0.9197530864197531,
+          "A0_sensitivity_on_test": 0.9074074074074074,
+          "false_alarms_removed_vs_A0": 10,
+          "real_cases_lost_vs_A0": -6,
+          "specificity_95ci": [
+            0.9905454663930178,
+            0.995797387353492
+          ],
+          "precision_95ci": [
+            0.7073170731707317,
+            0.8595281568325965
+          ],
+          "FP_95ci": [
+            18.0,
+            40.0
+          ]
+        },
         "H": {
           "TP": 98,
           "FP": 36,
@@ -644,6 +698,33 @@
           ],
           "possible_harm": false,
           "harm_reasons": []
+        },
+        "G_equal_sensitivity": {
+          "TP": 100,
+          "FP": 15,
+          "FN": 8,
+          "TN": 4226,
+          "F1": 0.8968609865470852,
+          "sensitivity": 0.9259259259259259,
+          "specificity": 0.9964630983258665,
+          "precision": 0.8695652173913043,
+          "threshold": 0.523,
+          "target_sensitivity_from_fit_folds": 0.909375,
+          "A0_sensitivity_on_test": 0.8611111111111112,
+          "false_alarms_removed_vs_A0": 6,
+          "real_cases_lost_vs_A0": -7,
+          "specificity_95ci": [
+            0.994581605259405,
+            0.9981149969637729
+          ],
+          "precision_95ci": [
+            0.8031496062992126,
+            0.9292057745597568
+          ],
+          "FP_95ci": [
+            8.0,
+            23.0
+          ]
         },
         "H": {
           "TP": 94,
@@ -1012,6 +1093,33 @@
           "possible_harm": false,
           "harm_reasons": []
         },
+        "G_equal_sensitivity": {
+          "TP": 106,
+          "FP": 123,
+          "FN": 54,
+          "TN": 4066,
+          "F1": 0.5449871465295629,
+          "sensitivity": 0.6625,
+          "specificity": 0.9706373836237766,
+          "precision": 0.462882096069869,
+          "threshold": 0.28500000000000003,
+          "target_sensitivity_from_fit_folds": 0.6518987341772152,
+          "A0_sensitivity_on_test": 0.6625,
+          "false_alarms_removed_vs_A0": 11,
+          "real_cases_lost_vs_A0": 0,
+          "specificity_95ci": [
+            0.9657302307551598,
+            0.9757735668025905
+          ],
+          "precision_95ci": [
+            0.3971936319881525,
+            0.5269823345063641
+          ],
+          "FP_95ci": [
+            101.975,
+            144.0
+          ]
+        },
         "H": {
           "TP": 111,
           "FP": 137,
@@ -1210,6 +1318,33 @@
           ],
           "possible_harm": false,
           "harm_reasons": []
+        },
+        "G_equal_sensitivity": {
+          "TP": 105,
+          "FP": 33,
+          "FN": 3,
+          "TN": 4208,
+          "F1": 0.8536585365853658,
+          "sensitivity": 0.9722222222222222,
+          "specificity": 0.9922188163169063,
+          "precision": 0.7608695652173914,
+          "threshold": 0.23,
+          "target_sensitivity_from_fit_folds": 0.9444444444444444,
+          "A0_sensitivity_on_test": 0.9537037037037037,
+          "false_alarms_removed_vs_A0": -4,
+          "real_cases_lost_vs_A0": -2,
+          "specificity_95ci": [
+            0.9893257122480715,
+            0.9948105542229769
+          ],
+          "precision_95ci": [
+            0.6788193558266551,
+            0.8333333333333334
+          ],
+          "FP_95ci": [
+            22.0,
+            45.0
+          ]
         },
         "H": {
           "TP": 95,
@@ -1414,6 +1549,33 @@
           "possible_harm": true,
           "harm_reasons": [
             "sensitivity down -0.009 vs A0"
+          ]
+        },
+        "G_equal_sensitivity": {
+          "TP": 100,
+          "FP": 16,
+          "FN": 8,
+          "TN": 4225,
+          "F1": 0.8928571428571429,
+          "sensitivity": 0.9259259259259259,
+          "specificity": 0.9962273048809243,
+          "precision": 0.8620689655172413,
+          "threshold": 0.604,
+          "target_sensitivity_from_fit_folds": 0.896875,
+          "A0_sensitivity_on_test": 0.9351851851851852,
+          "false_alarms_removed_vs_A0": 3,
+          "real_cases_lost_vs_A0": 1,
+          "specificity_95ci": [
+            0.9943315008428577,
+            0.9981061612761205
+          ],
+          "precision_95ci": [
+            0.7899049093321538,
+            0.9237334193072955
+          ],
+          "FP_95ci": [
+            8.0,
+            24.0
           ]
         },
         "H": {

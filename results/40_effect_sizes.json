@@ -355,9 +355,15 @@
     },
     "pooled": {
       "C": {
-        "n": 52254,
-        "net_per_1000": 0.478,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 1.435,
+        "net_per_1000_ECGs_95ci": [
+          -0.344,
+          3.043
+        ],
+        "net_per_1000_decisions": 0.478,
+        "net_per_1000_decisions_95ci": [
           -0.115,
           1.014
         ],
@@ -373,9 +379,15 @@
         ]
       },
       "E": {
-        "n": 52254,
-        "net_per_1000": 1.014,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 3.043,
+        "net_per_1000_ECGs_95ci": [
+          1.32,
+          4.65
+        ],
+        "net_per_1000_decisions": 1.014,
+        "net_per_1000_decisions_95ci": [
           0.44,
           1.55
         ],
@@ -391,9 +403,15 @@
         ]
       },
       "G": {
-        "n": 52254,
-        "net_per_1000": 2.871,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 8.612,
+        "net_per_1000_ECGs_95ci": [
+          5.912,
+          11.253
+        ],
+        "net_per_1000_decisions": 2.871,
+        "net_per_1000_decisions_95ci": [
           1.971,
           3.751
         ],
@@ -409,9 +427,15 @@
         ]
       },
       "H": {
-        "n": 52254,
-        "net_per_1000": 2.296,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 6.889,
+        "net_per_1000_ECGs_95ci": [
+          4.478,
+          9.358
+        ],
+        "net_per_1000_decisions": 2.296,
+        "net_per_1000_decisions_95ci": [
           1.493,
           3.119
         ],
@@ -427,9 +451,15 @@
         ]
       },
       "G_lite_wave": {
-        "n": 52254,
-        "net_per_1000": 1.512,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 4.536,
+        "net_per_1000_ECGs_95ci": [
+          2.352,
+          6.833
+        ],
+        "net_per_1000_decisions": 1.512,
+        "net_per_1000_decisions_95ci": [
           0.784,
           2.278
         ],
@@ -802,9 +832,15 @@
     },
     "pooled": {
       "C": {
-        "n": 52254,
-        "net_per_1000": 1.072,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 3.215,
+        "net_per_1000_ECGs_95ci": [
+          1.032,
+          5.454
+        ],
+        "net_per_1000_decisions": 1.072,
+        "net_per_1000_decisions_95ci": [
           0.344,
           1.818
         ],
@@ -820,9 +856,15 @@
         ]
       },
       "E": {
-        "n": 52254,
-        "net_per_1000": 0.861,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 2.584,
+        "net_per_1000_ECGs_95ci": [
+          0.804,
+          4.248
+        ],
+        "net_per_1000_decisions": 0.861,
+        "net_per_1000_decisions_95ci": [
           0.268,
           1.416
         ],
@@ -838,9 +880,15 @@
         ]
       },
       "G": {
-        "n": 52254,
-        "net_per_1000": 1.014,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 3.043,
+        "net_per_1000_ECGs_95ci": [
+          1.206,
+          4.881
+        ],
+        "net_per_1000_decisions": 1.014,
+        "net_per_1000_decisions_95ci": [
           0.402,
           1.627
         ],
@@ -856,9 +904,15 @@
         ]
       },
       "H": {
-        "n": 52254,
-        "net_per_1000": 0.765,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 2.296,
+        "net_per_1000_ECGs_95ci": [
+          0.4,
+          4.306
+        ],
+        "net_per_1000_decisions": 0.765,
+        "net_per_1000_decisions_95ci": [
           0.133,
           1.435
         ],
@@ -874,9 +928,15 @@
         ]
       },
       "G_lite_wave": {
-        "n": 52254,
-        "net_per_1000": 0.0,
-        "net_per_1000_95ci": [
+        "n_ecgs": 17418,
+        "n_decisions": 52254,
+        "net_per_1000_ECGs": 0.0,
+        "net_per_1000_ECGs_95ci": [
+          -1.494,
+          1.608
+        ],
+        "net_per_1000_decisions": 0.0,
+        "net_per_1000_decisions_95ci": [
           -0.498,
           0.536
         ],
