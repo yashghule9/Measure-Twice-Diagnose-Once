@@ -1,0 +1,99 @@
+{
+  "tag": "rehearsal_f1to6",
+  "fit_folds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "created_at": "2026-12-27T07:41:39.162104+00:00",
+  "git_commit": "6424c3cccaa33494c12c5876041298de1e3f1b9f",
+  "package_versions": {
+    "numpy": "2.3.1",
+    "pandas": "2.3.1",
+    "sklearn": "1.7.1"
+  },
+  "G_exact_inputs": [
+    "logit(neural_prob)",
+    "PR_Int_Global",
+    "PR_Int_Global_missing",
+    "QRS_Dur_Global",
+    "QRS_Dur_Global_missing",
+    "HR__Global",
+    "HR__Global_missing",
+    "R_Amp_V1",
+    "R_Amp_V1_missing",
+    "S_Amp_V1",
+    "S_Amp_V1_missing",
+    "Rp_Amp_V1",
+    "Rp_Amp_V1_missing",
+    "R_Amp_V6",
+    "R_Amp_V6_missing",
+    "S_Amp_V6",
+    "S_Amp_V6_missing",
+    "Q_Amp_V6",
+    "Q_Amp_V6_missing"
+  ],
+  "glite_exact_inputs": [
+    "logit(neural_prob)",
+    "PR_Int_Global",
+    "PR_Int_Global_missing",
+    "QRS_Dur_Global",
+    "QRS_Dur_Global_missing",
+    "HR__Global",
+    "HR__Global_missing"
+  ],
+  "H_hyperparameter_note": "Fit fresh via one nested GridSearchCV inside the fit folds, at freeze time - NOT the 'modal of the 8 original per-fold runs' rule in final_test_plan.md's original Freezing procedure table, because those runs' best_params_ were never saved to disk. This supersedes that rule; the actual params used are below.",
+  "H_best_params": {
+    "ribeiro": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 0.0,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 60
+      }
+    },
+    "resnet": {
+      "1AVB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CRBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "max_iter": 60
+      },
+      "CLBBB": {
+        "l2_regularization": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 3,
+        "max_iter": 60
+      }
+    }
+  },
+  "files": {
+    "ribeiro_1AVB.joblib": "5936437767e6045e12cf7f9ded24af9d29ada8939f65aeb88dfe00ef5bcbc8f0",
+    "ribeiro_CRBBB.joblib": "e13c94070533f06411a9fe5f4a41997d4b619a7bbf5123161e42aaad8a5e4123",
+    "ribeiro_CLBBB.joblib": "8ce78ea61e9c442c2efe60ace8e93d068c75af5f2e82ba7c833edfaa1d97b71d",
+    "resnet_1AVB.joblib": "bf510e040d1fcb08b0d48032d18abe23086af914b87d8d3d70acc80ec79b826e",
+    "resnet_CRBBB.joblib": "c86af98767f16f61964182b4d9a36127faabb2d983ca48fee75828042b825a56",
+    "resnet_CLBBB.joblib": "860988bb6bf4698696353f64fa1ca821808117eadf43268800937bf80d645e7f"
+  }
+}

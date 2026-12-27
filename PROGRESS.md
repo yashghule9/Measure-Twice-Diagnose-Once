@@ -242,6 +242,52 @@ Parth's next instruction (folds 9/10/Chapman still not unlocked):
       saved (a stand-in is used in the rehearsal, needs Parth's OK before
       real use). `frozen-v1` tag **not created** - waiting for GO.
 
+Parth's 8-item fix list on the freeze package (2026-12-27, folds 9/10/Chapman
+still not unlocked, `frozen-v1` still not created):
+- [x] `scripts/31_final_test.py` split into `freeze` (folds 1-8 only, saves
+      checksummed `manifest.json` + joblib artifacts) and `score` (verifies
+      checksums, refuses on fold/patient overlap, fits nothing) - this is
+      what lets the freeze be committed and tagged `frozen-v1` before folds
+      9/10 are unlocked, not after Chapman as before.
+- [x] H's hyperparameters: "modal of 8 runs" rule retired (never actually
+      recordable), replaced by one `GridSearchCV` at freeze time, recorded
+      in `manifest.json`'s `H_best_params`/`H_hyperparameter_note`.
+- [x] Three missing scripts written, each reproduction-tested on
+      already-unlocked folds before being trusted:
+      `scripts/32_predict_ribeiro_folds.py` (max|diff| 5e-7, 50 records),
+      `scripts/33_predict_resnet_folds.py` (max|diff| 3.1e-5 to 6.4e-5
+      across the 4 CV checkpoints on their own held-out folds; also
+      confirms from `scripts/23_train_resnet.py`'s code that the final
+      model's `val_idx=None` run used fold 9/10 for nothing, including
+      stopping), `scripts/34_predict_wave_model_folds.py` (max|diff| 0.0,
+      20 records).
+- [x] Dress rehearsal rerun with the freeze/score split - numbers
+      unchanged (pooled Ribeiro G NET 31 [6, 54], ResNet 12 [−5, 28]) -
+      `results/31_final_test_score_rehearsal_f1to6.json`.
+- [x] Chapman section rewritten: NeuroKit2 removed (wave model is already
+      the tool); success/partial/failure criteria added, mirroring folds
+      9/10; record exclusions restated as none-needed (disjoint datasets),
+      decided from the label file for ground truth only; LBBB-may-include-
+      fascicular-block caveat stated; bootstrap restated as record-level
+      (no patient-ID field in Chapman's header, confirmed against a real
+      downloaded header); unit/lead-order/resampling written up against
+      that same real header (no resampling, no lead reordering needed;
+      flags a real contradiction in the PhysioNet page's own prose); the
+      5-record file-reading test reported as **blocked** - no Chapman data
+      on this machine yet.
+- [x] Bug rule changed: after folds 9/10 are unlocked, any bug is now
+      stop-and-tell-Parth-first, not auto-fix-and-redo.
+- [x] Example-record selection now via `select_examples()`, fixed seed 42,
+      without-replacement, capped at 10 - not picked by hand.
+- [x] Three wording fixes: removed the pre-written "C again underperforms
+      G" example; added that C (56) and G (53) are statistically similar
+      on the ResNet, restricting "rules worse than raw measurements" to
+      Ribeiro only; corrected ECGDeli's QRS-bias direction (opposite, not
+      "same direction/more of the same" as an earlier entry had it -
+      correction logged in `PAPER_NOTES.md`, append-only).
+- `frozen-v1` tag still **not created**; folds 9, 10 and Chapman still
+  locked - nothing scored.
+
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -
       folds 9/10 still locked, the real run also waits on the 3 gaps above

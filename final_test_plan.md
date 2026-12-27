@@ -45,18 +45,34 @@ given a second chance here - they are reported for completeness and honesty
 
 ## Freezing procedure (before folds 9/10 are unlocked)
 
-Every system fit so far used leave-one-fold-out across folds 1-8 (8
-different per-fold model instances, used only to produce out-of-fold
-predictions on folds 1-8 themselves). None of those 8 instances is used on
-folds 9/10. Instead, for each system, **one final model is fit once, using
-all of folds 1-8 together**, exactly mirroring the ResNet proposal's "final
-model" step (`reports/13_resnet_proposal.md`, PDF 3.3):
+Fitting and scoring are two separate steps, in two separate commands, so
+freezing can be fully committed and tagged with nothing left to decide
+before folds 9/10 are ever touched (`scripts/31_final_test.py`):
+
+- **`freeze --tag <tag> --fit-folds 1,2,3,4,5,6,7,8`** reads folds 1-8
+  only. Every system fit so far used leave-one-fold-out across folds 1-8
+  (8 different per-fold model instances, used only to produce out-of-fold
+  predictions on folds 1-8 themselves) - none of those 8 instances is used
+  on folds 9/10. Instead, for each system, **one final model is fit once,
+  using all of folds 1-8 together**, exactly mirroring the ResNet
+  proposal's "final model" step (`reports/13_resnet_proposal.md`, PDF 3.3).
+  Every fitted pipeline, tree, reference table and threshold is saved to
+  `results/freeze/<tag>/*.joblib`, plus a `manifest.json` recording the
+  git commit, package versions, exact feature-column lists, and (new,
+  below) H's hyperparameters - each saved file's sha256 checksum is in the
+  manifest too. No test fold, and nothing about folds 9/10, is read at any
+  point during this command.
+- **`score --tag <tag> --test-folds ...`** loads the saved files,
+  re-verifies every checksum against the manifest (refuses on any
+  mismatch), refuses if the requested test folds overlap the frozen fit
+  folds or share any patient with them, and then only *applies* the
+  already-fitted models - it fits nothing.
 
 | System | What gets refit on all of folds 1-8 | Hyperparameters |
 |---|---|---|
 | A0 | Logistic regression, neural score only | None to choose |
 | G | Logistic regression, neural score + 9 raw measurements (exact inputs: `results/21_unified_table.json`'s `G_exact_inputs`) | None to choose |
-| H | Gradient boosting, same inputs as G | Fixed in advance to the single most common (modal) hyperparameter combination across the 8 per-fold grid searches already run (`results/19_phase4_rules.json` / `results/21_unified_table.json`) - not re-searched on folds 9/10 |
+| H | Gradient boosting, same inputs as G | **Changed from the original plan**: fit via one nested `GridSearchCV` run, once, strictly inside the fit folds, at freeze time - not the modal value of the 8 original per-fold grid searches, because those searches' `best_params_` were never saved to disk (only their predictions). The actual params used are saved in `manifest.json`'s `H_best_params`, with the reason for the change recorded alongside in `H_hyperparameter_note`. |
 | C | Small decision tree (depth 1 for 1AVB, depth ≤3 for CRBBB/CLBBB, min 20/leaf) + 2-feature combiner | Same fixed depth/min-leaf as Phase 4 - not re-searched |
 | E | Logistic regression, neural score + ontology-linked measurements only | Reference values recomputed from all of folds 1-8 (same definition as `configs/gate_v2.yaml`), not from folds 9/10 |
 
@@ -64,10 +80,14 @@ Each system's decision threshold is also fixed once this way (nested
 `GroupKFold` inside folds 1-8, same procedure as every CV step so far) -
 never re-chosen on folds 9 or 10.
 
-This freezing step itself only touches folds 1-8 and can be done, and its
-code committed, **before** folds 9/10 are unlocked - exactly the "Finish
-tasks... using folds 1 to 8 only. Then freeze the code and settings" order
-PDF 7.5 describes.
+**Order: the freeze step's output is committed and the commit tagged
+`frozen-v1` before folds 9/10 are ever unlocked** - not after Chapman, as
+an earlier draft of this plan had it (exactly the "Finish tasks... using
+folds 1 to 8 only. Then freeze the code and settings" order PDF 7.5
+describes). Once `frozen-v1` exists, nothing about any system can change
+before scoring; unlocking folds 9/10 is then a visible, separate, later
+act on top of an already-frozen commit, not a step that could land before
+the freeze is actually locked in.
 
 ## Direct comparisons: G against C, E and H (folds 1-8, both classifiers)
 
@@ -100,7 +120,8 @@ picture the ResNet shows throughout this plan's background section above.
 
 1. Unlock folds 9 and 10 (`allow_fold9=True, allow_fold10=True` - a single,
    explicit, logged change to how the data is read, not a change to any
-   model).
+   model), only after the freeze step above is committed and tagged
+   `frozen-v1`.
 2. Score the five frozen systems (A0, C, E, G, H) on folds 9+10 **combined**,
    once. Also report fold 9 and fold 10 **separately** (configs/gate.yaml's
    existing commitment), so a difference between the two final-test folds
@@ -130,7 +151,12 @@ picture the ResNet shows throughout this plan's background section above.
    above zero, same direction as Ribeiro's folds-1-8 result (150 [103,196])
    - the correction survives a second, independently-trained classifier.
    C, E and H are also above zero on the ResNet (56 [18,95], 45 [14,74], 40
-   [7,75]). **G-lite(wave model), same-tool, on the ResNet = 0, 95% CI
+   [7,75]). **C's point estimate (56) and G's (53) overlap heavily and are
+   not distinguishable from each other here** - unlike on Ribeiro, where
+   the direct-comparisons section above shows G clearly ahead of C; the
+   "rules are worse than raw measurements" framing from that section is
+   about Ribeiro only, and is not claimed for the ResNet. **G-lite(wave
+   model), same-tool, on the ResNet = 0, 95% CI
    [−26, 28] - includes zero**, unlike on Ribeiro's folds 1-8 (79 [41,119]);
    no single diagnosis clears zero either (1AVB −13 [−30,4], CRBBB 12
    [−1,25], CLBBB 1 [−13,16]). Reported plainly: G's correction effect
@@ -138,15 +164,23 @@ picture the ResNet shows throughout this plan's background section above.
    change which version of G-lite reaches Chapman (the same-tool fit on
    Ribeiro's folds-1-8 result, per `configs/chapman_decision_rule.yaml`,
    which is about the Ribeiro-paired pipeline, not the ResNet).
-5. Save 10 fixed and 10 broken example records (measurement, rule/ontology
-   evidence, neural score, final score) for G vs A0, per diagnosis - same
-   as the original Phase 5 spec (PDF 5.6) - so a reviewer can look at actual
-   cases, not only aggregate numbers.
+5. Save 10 fixed and 10 broken example records (measurement, neural score,
+   final score) for G vs A0, per diagnosis - same as the original Phase 5
+   spec (PDF 5.6) - so a reviewer can look at actual cases, not only
+   aggregate numbers. **Chosen by a fixed random seed (42), not by hand**:
+   `scripts/31_final_test.py`'s `select_examples()` draws uniformly at
+   random, without replacement, from each diagnosis's fixed-case pool and
+   broken-case pool, capped at 10 each - the same seed used everywhere
+   else in this project, so the selection is reproducible and cannot be
+   cherry-picked.
 
 No threshold, weight, or hyperparameter is touched after folds 9/10 are
-unlocked. If a bug is found during scoring, the fix is made, the whole
-freeze-and-score procedure is redone from folds 1-8, and that is recorded as
-a new attempt with its own date - not patched quietly inside the first one.
+unlocked. **If a bug is found during or after scoring, work stops and
+Parth is told before any fix or rerun is made** - no fix, no rerun, and no
+second freeze happens on the unlocked folds without that conversation
+first. Once Parth has agreed on a fix, the whole freeze-and-score
+procedure is redone from folds 1-8, and that is recorded as a new attempt
+with its own date - not patched quietly inside the first one.
 
 ### What counts as a real bug after the freeze
 
@@ -156,8 +190,10 @@ wrong split, a threshold taken from the wrong place, a crash, a row
 silently dropped, patient ids colliding across fit/test. Anything the
 dress rehearsal below is built to catch (row counts, patient overlap,
 missingness counts, threshold sanity) falls in this category if it shows
-up for real. Fixing one of these is mandatory, not optional, and does not
-need a second go-ahead - it is restoring the plan, not changing it.
+up for real. **Fixing one of these is mandatory, not optional - but after
+folds 9/10 are unlocked, it still waits on telling Parth first (the bug
+rule above)**: the fix itself is not optional, the timing of it is not
+unilateral.
 
 **Not a real bug:** a result this plan didn't expect or didn't want - a
 crossing-zero interval, G losing to H on some slice, the ResNet
@@ -165,8 +201,9 @@ disagreeing with Ribeiro, Chapman showing no gain. None of these are fixed
 by changing code; they are the test working as intended and are reported
 as stated in "Report bad results too" (CLAUDE.md).
 
-**Both versions are reported if a real bug is found and fixed after
-folds 9/10 are already unlocked** - the before-fix numbers (labeled as
+**Both versions are reported if a real bug is found and fixed, after that
+stop-and-tell conversation, once folds 9/10 are already unlocked** - the
+before-fix numbers (labeled as
 having had the bug) and the after-fix numbers (labeled as the corrected,
 final result), not just the fixed one with the earlier one erased. This
 makes a fix visible as a fix, not as a second, unexplained attempt at the
@@ -213,9 +250,8 @@ per-diagnosis regardless of the pooled outcome, but a weak or crossing-zero
 criterion is pooled, not per-diagnosis.
 
 **H/C/E are reported, not scored against a pass mark here** - their numbers
-go in the same table, described plainly (e.g. "C again underperforms G,
-consistent with folds 1-8"), since they already failed their own gates and
-this test is not a second chance for them.
+go in the same table, described plainly, since they already failed their
+own gates and this test is not a second chance for them.
 
 ## Expected precision - stated in advance
 
@@ -227,7 +263,7 @@ Folds 9+10 combined are about **4,381 records** (fold 9: 2,183; fold 10:
 every CV number elsewhere in this plan is drawn from. A narrower test set
 gives a wider bootstrap interval for the exact same underlying effect,
 nothing more. This is not a guess: the dress rehearsal below
-(`results/31_final_test_rehearsal.json`) tests exactly this, on a
+(`results/31_final_test_score_rehearsal_f1to6.json`) tests exactly this, on a
 same-sized slice (4,349 records, folds 7+8) drawn from the same population
 where the full-folds-1-8 numbers are already known. Pooled G NET there is
 31 [6, 54] - still above zero, but far narrower and closer to crossing it
@@ -305,12 +341,16 @@ closely with each other on QRS (within 2 ms of each other), and the wave
 model reads QRS wider than *both* of them, by a similar amount for each
 (+26 ms vs Uni-G, +28 ms vs 12SL) - this is the wave model carrying a real,
 consistent QRS bias against two independent tools that agree with each
-other, not an artifact of Uni-G specifically. ECGDeli disagrees with the
-wave model by yet more, in the same direction (−37 ms, i.e. ECGDeli's own
-QRS reads wider still than the wave model's) - this is a *separate, third*
-disagreement, not evidence that the wave model's own bias against Uni-G/
-12SL is somehow an ECGDeli artifact; the two findings sit side by side, the
-second does not cancel the first. PR shows the same pattern at smaller
+other, not an artifact of Uni-G specifically. **ECGDeli disagrees with the
+wave model in the opposite direction** from the Uni-G/12SL finding above
+(wave-minus-ECGDeli = −37 ms, i.e. ECGDeli's own QRS reads *wider* than the
+wave model's, where the wave model itself read *wider* than Uni-G/12SL) -
+the wave model's QRS bias flips sign depending on which tool it is
+compared against (wider than Uni-G/12SL, narrower than ECGDeli), so this
+is a *separate, third* disagreement in its own direction, not the same
+bias showing up twice; it is also not evidence that the wave model's bias
+against Uni-G/12SL is somehow an ECGDeli artifact - the two findings sit
+side by side, neither cancels the other. PR shows the same pattern at smaller
 scale: Uni-G and 12SL agree closely on PR (+12.4 ms, +11.8 ms wave-minus-
 each, within 1 ms of each other), so the wave model's ~12 ms PR bias is
 real and consistent against both. ECGDeli disagrees by roughly 100 ms,
@@ -347,52 +387,145 @@ The earlier draft of this mapping listed alternate codes (713427006,
 733534002) that do **not** appear in Chapman's own file at all - corrected
 here after checking, per CLAUDE.md's "never invent results."
 
-Only after the folds-9+10 test is scored and reported:
+Only after the folds-9+10 test is scored and reported (the commit is
+already tagged `frozen-v1` by this point - before folds 9/10 were ever
+unlocked, per the Freezing procedure section above, not after Chapman, as
+an earlier draft of this plan had it):
 
-1. Tag the commit `frozen-v1` (PDF 7.5) - code and settings do not change
-   after this point for the Chapman run.
-2. Choose a measurement tool for Chapman (PTB-XL+ does not cover it -
-   `NeuroKit2` is the PDF's own suggestion, PDF 7.6) and report its
-   agreement with the PTB-XL+ measurements it is meant to approximate,
-   before trusting it on Chapman.
-3. Exclude any Chapman record that overlaps the Ribeiro model's own
-   training data (already confirmed no overlap exists, `reports/04`) and
-   any record used to build the measurement tool itself, if applicable.
-4. Run the frozen systems once, no retraining, no threshold changes,
+1. The measurement tool is the wave model (WP5), unchanged - **not
+   NeuroKit2**. PTB-XL+ does not cover Chapman, but the wave model already
+   does not need it: it is the same tool already fit and frozen above (the
+   same-tool G-lite fit), so there is no separate tool-choice or
+   agreement-reporting step left to do here - that question was already
+   answered by the same-tool test in this plan's background section.
+2. Record exclusions and label mapping, decided from Chapman's own label
+   file only (see "Chapman success, failure, record exclusions and file
+   reading" below) - none excluded by overlap, LBBB mapped with its
+   fascicular-block caveat stated.
+3. Run the frozen systems once, no retraining, no threshold changes,
    exactly as scored on folds 9+10.
-5. Chapman is reported as an **external test only** - CLAUDE.md's standing
+4. Chapman is reported as an **external test only** - CLAUDE.md's standing
    rule. It does not feed back into any design choice, cut-off, or rule,
    regardless of what it shows. A bad Chapman result is reported as a
    generalization failure, not as a reason to retune anything retroactively.
 
+### Chapman success, failure, record exclusions and file reading - stated in advance
+
+**Main success criterion, mirroring folds 9/10 above: pooled NET of
+Ribeiro + G-lite(wave model) vs its own A0 has a 95% interval entirely
+above zero, on all of Chapman.** Same joint-bootstrap method as folds
+9/10, computed by record rather than by patient (see the bootstrap note
+below). **Partial:** the pooled point estimate is positive and points the
+same direction as folds 1-8/9/10, but the 95% interval includes zero.
+**Failure:** the pooled NET interval includes zero and the point estimate
+is non-positive, or is entirely below zero - reported as a generalization
+failure without qualification, same as folds 9/10's own failure
+definition above.
+
+**Record exclusions - none needed, decided from the label file alone.**
+Chapman (Shaoxing People's Hospital, China) was collected independently of
+PTB-XL and of LUDB (the wave model's own training source) - different
+country, different institution, years apart - so no patient or record
+overlap with either the Ribeiro model's training data or the wave model's
+training data is possible, and no exclusion is applied on that basis.
+Every Chapman record is scored: ground truth is read only from its own
+`#Dx` header field, cross-checked against the dataset's own
+`ConditionNames_SNOMED-CT.csv` - never from signal shape, 12SL automatic
+statements, or any model's prediction, per CLAUDE.md's no-label-leakage
+rule (which governs prediction time, not scoring ground truth).
+
+**LBBB mapping may include fascicular block.** Chapman's `LBBB` SNOMED
+code (164909002) is also used for `LBBBB` ("left back bundle branch
+block") and `LFBBB` ("left front bundle branch block") in its own
+condition file - both read as fascicular-block variants, not true LBBB. A
+Chapman record labeled LBBB is therefore not guaranteed to be pure LBBB in
+the sense this project's CLBBB trains against; this is reported as a
+caveat on the CLBBB result, not corrected or filtered, since there is no
+way to tell the variants apart from the label file alone. CRBBB's mapping
+to Chapman's `RBBB` has no equivalent split in Chapman's file and carries
+no comparable caveat.
+
+**Bootstrap without patient IDs.** Chapman's header carries no patient-ID
+field distinct from the record ID (`#Age #Sex #Dx #Rx #Hx #Sx` are the
+only per-record fields in the actual downloaded headers) - PhysioNet's own
+page states only a patient count (45,152 patients) and uses "patient" and
+"ECG" interchangeably, which implies but does not confirm one record per
+patient. Because records cannot be grouped by patient, Chapman's bootstrap
+draws **by record**, not by patient - still 1000 resamples, still seed 42,
+but each resample draws whole records with replacement rather than whole
+patients. This is a weaker independence guarantee than every other
+bootstrap in this plan: if some patients in fact contributed more than one
+record, record-level resampling would understate the true uncertainty for
+them. This is reported as a stated limitation of the external test, not
+papered over by assuming a patient structure the source does not document.
+
+**Unit conversion, lead order and resampling - verified against a real
+downloaded header file (`WFDBRecords/01/010/JS00001.hea`), not the
+PhysioNet page's prose alone.** Chapman is WFDB format (`.hea`+`.mat`),
+500 Hz, 5000 samples (10 s) - identical to PTB-XL's own high-resolution
+records and to the wave model's trained sampling rate, so **no resampling
+is needed at all**. Lead order is `I, II, III, aVR, aVL, aVF, V1-V6` - the
+same order as `PTBXL_LEAD_ORDER` (case aside), so **no lead reordering is
+needed either**, only the same lowercase-name lead matching the wave model
+already does. Gain is 1000 ADC units/mV (1 unit = 1 µV), 16-bit - the
+**same convention as PTB-XL's own `.dat` files** (gain 1000, baseline 0,
+format 16) - so unit conversion is the same divide-by-1000 already used
+everywhere else in this project, not a new conversion. **This contradicts
+a separate claim on the PhysioNet page's own prose** ("4.88 µV/32-bit
+resolution") - the real downloaded header is what this plan follows,
+flagged here as a real inconsistency in the source's own documentation,
+not as an error in this write-up.
+
+**Reading 5 records, without looking at labels or predictions - not yet
+executable.** No Chapman signal data exists on this machine yet (confirmed
+by searching for it - no local files found). This test cannot be run
+until the dataset (or a 5-record sample of it) is downloaded - reported
+here as **blocked**, not skipped or assumed to pass. It must be run and
+its result recorded before any Chapman scoring happens, per this plan's
+own "test each [script]... by reproducing saved predictions" standard for
+every other folds-9/10 script above.
+
 ## Dress rehearsal (software test, not a result)
 
-`scripts/31_final_test.py --mode rehearsal` runs the **exact** final-test
-script end to end, with folds 1-6 as the fit folds and folds 7, 8 as a
-pretend test (both inside the already-unlocked 1-8 range - no lock
-touched). Output: `results/31_final_test_rehearsal.json`, never cited as a
-finding. It checked:
+`scripts/31_final_test.py freeze --tag rehearsal_f1to6 --fit-folds
+1,2,3,4,5,6` followed by `score --tag rehearsal_f1to6 --test-folds 7,8`
+run the **exact** final-test code end to end, as the same two separate
+commands the real run will use, with folds 1-6 as the fit folds and folds
+7, 8 as a pretend test (both inside the already-unlocked 1-8 range - no
+lock touched). Output: `results/freeze/rehearsal_f1to6/` (frozen artifacts
++ manifest) and `results/31_final_test_score_rehearsal_f1to6.json`,
+neither ever cited as a finding. It checked:
 
+- **Checksums**: all 6 frozen files (3 diagnoses x 2 classifiers) verified
+  against the manifest before scoring - the same refusal-on-mismatch check
+  the real score step will run.
 - **Row counts**: 13,069 fit / 4,349 test records - matches folds 1-6 and
   7+8's known sizes exactly.
 - **Patient overlap**: 0 patients shared between the fit and test sets
   (11,271 fit patients, 3,752 test patients) - the exact check the real
   freeze must also pass.
-- **Labels**: positive counts per diagnosis in both fit and test are within
-  the expected range for each fold's known prevalence (e.g. 1AVB: 474
-  fit / 160 test).
-- **Missing values**: Uni-G's per-column missing counts in both fit and
-  test are tiny and consistent with the full-data numbers already reported
-  (`results/02_measurement_source_missingness.json`) - nothing broke when
-  the data was re-sliced into this fit/test split.
+- **Labels**: positive counts per diagnosis in the test fold are within
+  the expected range for each fold's known prevalence (e.g. 1AVB: 160
+  test positives out of 4,349).
+- **Missing values**: Uni-G's per-column missing counts in the test fold
+  are tiny (3-5 out of 4,349) and consistent with the full-data numbers
+  already reported (`results/02_measurement_source_missingness.json`) -
+  nothing broke when the data was re-sliced into this fit/test split.
 - **Cut-offs**: every system's frozen decision threshold (chosen once, by a
   nested search strictly inside the fit folds) came back inside (0, 1), in
-  a plausible range (0.22-0.57) - no degenerate always-0/always-1 threshold.
+  a plausible range (0.22-0.57 on Ribeiro) - no degenerate always-0/
+  always-1 threshold.
+- **Example selection**: `select_examples()`'s fixed-seed draw produced
+  10 fixed / 10 broken records for Ribeiro 1AVB and ResNet 1AVB (both
+  pools large enough), and fewer than 10 where a pool was genuinely
+  smaller (e.g. 5 broken for Ribeiro CLBBB, 4 for Ribeiro CRBBB) - capped,
+  not padded, which is the correct behavior.
 - **Output tables**: the same pooled NET/AUPRC-diff table the real test
   will produce rendered correctly, with the expected-precision effect
   already visible (pooled G NET 31 [6, 54] on Ribeiro vs the full-data 150
-  [103, 196]; 12 [−5, 28], crossing zero, on the ResNet) - this is the
-  basis for the "Expected precision" section above, not a separate guess.
+  [103, 196]; 12 [−5, 28], crossing zero, on the ResNet vs the full-data 53
+  [21, 85]) - this is the basis for the "Expected precision" section
+  above, not a separate guess.
 
 **This is a software test. None of its numbers are a result** - the fit/
 test split (1-6 / 7,8) is not folds 9/10, and is never to be reported as
@@ -403,11 +536,13 @@ if it were.
 Everything needed to run the real final test once, and to show afterward
 exactly what ran:
 
-- **Commit**: this plan and `scripts/31_final_test.py` are committed
-  together; the commit hash is in `git log` for this file at the time of
-  this revision (not restated here as a literal string, since restating a
-  hash inside the file it names would go stale the moment the file changes
-  again - `git log --oneline -- final_test_plan.md` finds it).
+- **Commit**: this plan and `scripts/31_final_test.py`,
+  `scripts/32_predict_ribeiro_folds.py`, `scripts/33_predict_resnet_folds.py`
+  and `scripts/34_predict_wave_model_folds.py` are committed together; the
+  commit hash is in `git log` for this file at the time of this revision
+  (not restated here as a literal string, since restating a hash inside
+  the file it names would go stale the moment the file changes again -
+  `git log --oneline -- final_test_plan.md` finds it).
 - **Model checksums** (sha256, computed directly, not copied from any
   release page):
   - Ribeiro model (`data/raw/ribeiro_model_extracted/model/model.hdf5`,
@@ -416,9 +551,12 @@ exactly what ran:
     `11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba`
 - **Cut-offs**: **not fixed yet** - the real freeze (folds 1-8 combined)
   has not been run; only the rehearsal's folds-1-6 thresholds exist so far
-  (`results/31_final_test_rehearsal.json`'s `thresholds` block). The real
-  thresholds are produced by, and committed alongside, the real run itself
-  (`results/31_final_test_real.json`), not chosen in advance of it.
+  (`results/31_final_test_score_rehearsal_f1to6.json`'s `thresholds`
+  block, e.g. Ribeiro 1AVB: A0 0.215, C 0.350, E 0.355, G 0.315, H 0.247,
+  G-lite(wave) 0.305). The real thresholds are produced by, and committed
+  alongside, the real freeze step itself
+  (`results/freeze/<real-tag>/manifest.json` + each system's saved
+  threshold), not chosen in advance of it.
 - **Inputs**: G = `["logit(neural_prob)"] + [PR_Int_Global, QRS_Dur_Global,
   HR__Global, R_Amp_V1, S_Amp_V1, Rp_Amp_V1, R_Amp_V6, S_Amp_V6, Q_Amp_V6]`,
   each with its own `_missing` flag (19 features total, from Uni-G).
@@ -429,37 +567,46 @@ exactly what ran:
 - **Package versions** (this machine, pinned, not re-resolved):
   torch 2.9.1+cu126, scikit-learn 1.7.1, pandas 2.3.1, numpy 2.3.1, scipy
   1.15.3, wfdb 5.18.0.
-- **The one command**: `python scripts/31_final_test.py --mode real
-  --i-have-go-ahead`.
+- **The one command, split into two**:
+  1. `python scripts/31_final_test.py freeze --tag frozen_f1to8
+     --fit-folds 1,2,3,4,5,6,7,8` - reads folds 1-8 only, fits every
+     system once, writes `results/freeze/frozen_f1to8/*.joblib` +
+     `manifest.json`. Commit and tag `frozen-v1` right after this, before
+     step 2.
+  2. (after Parth's go-ahead, folds 9/10 unlocked) `python
+     scripts/31_final_test.py score --tag frozen_f1to8 --test-folds 9,10
+     --allow-fold9 --allow-fold10` - loads the frozen files, verifies
+     their checksums, scores folds 9+10, fits nothing.
 
-  **Two prerequisites this command does not itself satisfy, flagged
-  plainly rather than glossed over:**
-  1. The Ribeiro prediction CSV it reads
-     (`results/10_ribeiro_predictions_folds1to9.csv`) covers only folds
-     1-9 - fold 10 has never been run through the (frozen, unretrained)
-     Ribeiro model, because fold 10 has never been unlocked. Generating
-     those predictions for the first time is itself part of "unlock folds
-     9/10" (step 1 of the one-shot test above) - it needs a small, not yet
-     written extension of `scripts/10_run_ribeiro_folds1to9.py` (pass
-     `allow_fold10=True` and add fold 10 to its fold list), not a new
-     design.
-  2. The ResNet OOF predictions CSV
-     (`results/23_resnet_oof_predictions_folds1to8.csv`) covers only folds
-     1-8, by construction (it is out-of-fold on the CV splits, which never
-     touch 9/10). Scoring the ResNet on folds 9+10 needs a **new inference
-     script**, not yet written, that loads `checkpoints/resnet/final.pt`
-     (with its saved `mean`/`std` normalization) and runs it on folds
-     9+10's raw signals once. This script does not exist yet and must be
-     written and reviewed before `--mode real` can include the ResNet.
-  3. **H's frozen hyperparameters are a known open item**, not yet
-     reconciled with the "Freezing procedure" table above: that table says
-     H uses the modal hyperparameter combination from the 8 original
-     per-fold grid searches, but those searches' `best_params_` were never
-     saved to disk (only their predictions). `scripts/31_final_test.py`
-     substitutes a fresh nested grid search strictly inside the fit folds
-     as a stand-in, used in the rehearsal above - Parth should confirm
-     this substitution before `--mode real` is run, or ask for the modal
-     value to be recovered/recorded first.
+  **The three prerequisites flagged in the previous draft of this plan are
+  now resolved:**
+  1. Ribeiro folds-9/10 predictions: `scripts/32_predict_ribeiro_folds.py`
+     - tested by reproducing `results/10_ribeiro_predictions_folds1to9.csv`
+     on 50 sampled folds-1-9 records (max|diff| = 5e-7, 0 mismatches).
+     Not yet run on folds 9/10 for real.
+  2. ResNet folds-9/10 predictions: `scripts/33_predict_resnet_folds.py`
+     - loads `checkpoints/resnet/final.pt` with its saved `mean`/`std`,
+     builds raw signals on the fly (same per-record assertions as
+     `scripts/22_build_signal_cache.py`, extended past folds 1-8). Tested
+     by running each of the 4 CV checkpoints on a 100-record sample of its
+     *own* held-out fold pair and diffing against
+     `results/23_resnet_oof_predictions_folds1to8.csv` (max|diff| across
+     the 4 checkpoints: 3.1e-5 to 6.4e-5, 0 mismatches at the 1e-4
+     tolerance). **Confirmed the final model never used fold 9 or 10,
+     including for stopping**: `scripts/23_train_resnet.py`'s final run
+     passes `val_idx=None`, so no validation metric of any kind is
+     computed during it, and its training data is already restricted to
+     folds 1-8 by the fold-lock mechanism before the run starts - read
+     directly from the code, not assumed.
+  3. Wave-model G-lite folds-9/10 measurements:
+     `scripts/34_predict_wave_model_folds.py` - tested by re-measuring a
+     20-record sample of already-measured folds-1-8 records and diffing
+     against `results/03_wave_model_predictions_folds1to8.csv`
+     (max|diff| = 0.0, 0 mismatches). Not yet run on folds 9/10 for real.
+  4. H's frozen hyperparameters - resolved, no longer an open item: the
+     "Freezing procedure" table above now fits H fresh at freeze time via
+     one nested grid search, recorded in `manifest.json` (see the
+     rehearsal's `H_best_params` and `H_hyperparameter_note`).
 
 ## What this plan deliberately does not include
 

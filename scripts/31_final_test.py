@@ -1,38 +1,40 @@
-"""The final test script - freeze on FIT_FOLDS, score once on TEST_FOLDS.
+"""The final test, split into two steps per Parth's ordering correction:
 
-Two modes:
-  --mode rehearsal (default): FIT=(1..6), TEST=(7,8). Both inside folds 1-8,
-    no lock involved. This is a SOFTWARE TEST of the mechanics (row counts,
-    labels, cutoffs, missing values, output tables) - never reported as a
-    result.
-  --mode real: FIT=(1..8), TEST=(9,10). Requires --i-have-go-ahead, and the
-    prediction CSVs passed in must already contain folds 9 and 10 (this
-    script does not run any model inference itself). Calls filter_folds
-    with allow_fold9=True, allow_fold10=True explicitly - the single,
-    logged unlock act the plan describes. NOT to be run until Parth says GO.
+  --mode freeze --tag <tag> --fit-folds 1,2,3,4,5,6,7,8
+      Fits every system ONCE on FIT_FOLDS combined. Reads FIT_FOLDS only -
+      never touches, imports, or needs anything about the test folds.
+      Saves every fitted model/coefficient/threshold to
+      results/freeze/<tag>/*.joblib, plus a manifest.json with per-file
+      sha256 checksums, the git commit, package versions, and the exact
+      feature lists. This is the step that gets tagged `frozen-v1` in git,
+      BEFORE folds 9/10 are ever unlocked - freezing and scoring are now
+      two separate commands precisely so the freeze can be committed and
+      tagged first, with nothing left to decide afterward.
 
-Freezes, for each classifier's neural score: A0, G, C, E, H, and
-G-lite(wave model) (Ribeiro only - G-lite is the version that goes to
-Chapman, carried here for its own folds-9+10 report per final_test_plan.md
-step 2). Each system is refit ONCE on all of FIT_FOLDS combined (never
-per-outer-fold), with its decision threshold chosen by a nested
-GroupKFold search strictly inside FIT_FOLDS - exactly the "Freezing
-procedure" table in final_test_plan.md.
+  --mode score --tag <tag> --test-folds 7,8 [--allow-fold9 --allow-fold10]
+      Loads the saved files for <tag>, re-verifies their checksums, and
+      scores them on TEST_FOLDS. Fits nothing - every number here comes
+      from objects already frozen in the first step. --allow-fold9/10 are
+      required, explicit, separate flags (not implied by --mode) for the
+      one real run that actually needs them.
 
-H's exact hyperparameters: the original 8 per-fold grid searches
-(scripts/21, scripts/29) never saved their best_params to disk, only the
-already-tuned predictions - so there is no recorded modal value to reuse
-here. This script instead runs one more small grid search, strictly
-inside FIT_FOLDS via nested GroupKFold, same grid as before. This is a
-STAND-IN for the "modal of the 8 original runs" rule in
-final_test_plan.md's freezing table and should be reconciled with that
-table (either by saving best_params next time scripts/21/29 run, or by
-formally adopting this fresh-search rule) before --mode real is used for
-real. Flagged plainly, not glossed over.
+H's hyperparameters: the "Freezing procedure" table's original rule (modal
+value of the 8 original per-fold grid searches) cannot be followed - those
+searches' best_params_ were never saved to disk, only their predictions.
+--mode freeze instead runs ONE grid search, inside FIT_FOLDS via nested
+GroupKFold, at freeze time, and saves the result. This supersedes the
+"modal of 8" rule; both the result and this change are saved in the
+manifest, not glossed over.
 """
 import argparse
+import hashlib
 import json
+import subprocess
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+import joblib
 import numpy as np
 import pandas as pd
 from sklearn.tree import DecisionTreeClassifier
@@ -55,6 +57,7 @@ RESNET_CSV = "results/23_resnet_oof_predictions_folds1to8.csv"
 WAVE_CSV = "results/03_wave_model_predictions_folds1to8.csv"
 PTBXL_DIR = "data/raw/ptbxl"
 PTBXLPLUS_DIR = "data/raw/ptbxlplus"
+FREEZE_DIR = Path("results/freeze")
 N_BOOTSTRAP = 1000
 
 DIAGNOSES = [("1dAVb", "1AVB", "1AVB"), ("RBBB", "CRBBB", "CRBBB"), ("LBBB", "CLBBB", "CLBBB")]
@@ -113,34 +116,6 @@ def lr_pipeline_factory():
     return Pipeline([("scale", StandardScaler()), ("lr", LogisticRegression(max_iter=2000, random_state=42))])
 
 
-def fit_frozen_lr(X_fit, y_fit, g_fit, X_test):
-    """Freeze: one LR fit on all of X_fit/y_fit; threshold from a nested
-    GroupKFold search strictly inside the fit folds. Returns (frozen test
-    prob, frozen test pred, chosen threshold)."""
-    inner_cv = GroupKFold(n_splits=len(np.unique(g_fit)))
-    inner_oof_prob = cross_val_predict(lr_pipeline_factory(), X_fit, y_fit, cv=inner_cv,
-                                        groups=g_fit, method="predict_proba", n_jobs=1)[:, 1]
-    threshold = best_f1_threshold(y_fit, inner_oof_prob)
-    model = lr_pipeline_factory(); model.fit(X_fit, y_fit)
-    test_prob = model.predict_proba(X_test)[:, 1]
-    test_pred = (test_prob >= threshold).astype(int)
-    return test_prob, test_pred, float(threshold)
-
-
-def fit_frozen_gbm(X_fit, y_fit, g_fit, X_test):
-    inner_cv = GroupKFold(n_splits=len(np.unique(g_fit)))
-    base = HistGradientBoostingClassifier(random_state=42)
-    search = GridSearchCV(base, GBM_PARAM_GRID, cv=inner_cv, scoring="average_precision", n_jobs=2, refit=True)
-    search.fit(X_fit, y_fit, groups=g_fit)
-    tuned = HistGradientBoostingClassifier(random_state=42, **search.best_params_)
-    inner_oof_prob = cross_val_predict(tuned, X_fit, y_fit, cv=inner_cv, groups=g_fit,
-                                        method="predict_proba", n_jobs=1)[:, 1]
-    threshold = best_f1_threshold(y_fit, inner_oof_prob)
-    test_prob = search.best_estimator_.predict_proba(X_test)[:, 1]
-    test_pred = (test_prob >= threshold).astype(int)
-    return test_prob, test_pred, float(threshold), search.best_params_
-
-
 def leaf_evidence_table(tree, X_train_vals, y_train, missing_mask_train):
     ok = ~missing_mask_train
     leaf_id = tree.apply(X_train_vals[ok]); y_ok = y_train[ok]
@@ -153,16 +128,11 @@ def leaf_evidence_table(tree, X_train_vals, y_train, missing_mask_train):
     return table
 
 
-def frozen_tree_evidence(X_raw_fit, missing_any_fit, y_fit, depth, X_raw_test, missing_any_test):
-    tree = DecisionTreeClassifier(max_depth=depth, min_samples_leaf=MIN_LEAF, random_state=42)
-    ok = ~missing_any_fit
-    tree.fit(X_raw_fit[ok], y_fit[ok])
-    table = leaf_evidence_table(tree, X_raw_fit, y_fit, missing_any_fit)
-    leaf_id_fit = tree.apply(X_raw_fit)
-    ev_fit = np.array([table.get(int(l), 0.0) for l in leaf_id_fit]); ev_fit[missing_any_fit] = 0.0
-    leaf_id_test = tree.apply(X_raw_test)
-    ev_test = np.array([table.get(int(l), 0.0) for l in leaf_id_test]); ev_test[missing_any_test] = 0.0
-    return ev_fit, ev_test
+def tree_evidence_apply(tree, leaf_table, X_raw, missing_any):
+    leaf_id = tree.apply(X_raw)
+    ev = np.array([leaf_table.get(int(l), 0.0) for l in leaf_id])
+    ev[missing_any] = 0.0
+    return ev
 
 
 def build_reference_values(df, y, cols):
@@ -199,6 +169,153 @@ def build_matrix(df, neural_prob, cols):
     return np.hstack(parts)
 
 
+def load_fit_frame(label, folds):
+    """Loads one classifier's neural scores + Uni-G (+ wave model, ribeiro
+    only) for exactly the given folds. Used identically by freeze and
+    score - the only difference is which folds are passed in."""
+    neural_csv = RIBEIRO_CSV if label == "ribeiro" else RESNET_CSV
+    preds = pd.read_csv(neural_csv, index_col="ecg_id")
+    sub = filter_folds(preds, folds, allow_fold9=(9 in folds), allow_fold10=(10 in folds))
+    meta = load_metadata(PTBXL_DIR).loc[sub.index]
+    unig_full = load_source(PTBXLPLUS_DIR, "unig")
+    all_cols = sorted(set(G_COLS) | set(sum(ONTOLOGY_FEATURES.values(), [])))
+    cols = {}
+    for col in all_cols:
+        vals = unig_full[col].reindex(sub.index).to_numpy() if col in unig_full.columns else np.full(len(sub), np.nan)
+        cols[col] = vals
+        cols[f"{col}_missing"] = np.isnan(vals).astype(int)
+    unig = pd.DataFrame(cols, index=sub.index)
+
+    wave_df = None
+    if label == "ribeiro":
+        wave = pd.read_csv(WAVE_CSV, index_col="ecg_id").reindex(sub.index)
+        hr_wave = np.where(wave["rr_ms"].to_numpy() > 0, 60000.0 / wave["rr_ms"].to_numpy(), np.nan)
+        wave_vals = {"PR_Int_Global": wave["pr_ms"].to_numpy(), "QRS_Dur_Global": wave["qrs_ms"].to_numpy(), "HR__Global": hr_wave}
+        wave_df = pd.DataFrame(index=sub.index)
+        for col in GLITE_COLS:
+            wave_df[col] = wave_vals[col]
+            wave_df[f"{col}_missing"] = np.isnan(wave_vals[col]).astype(int)
+
+    return sub, meta, unig, wave_df
+
+
+def sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def git_commit():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    except Exception:
+        return None
+
+
+def package_versions():
+    import sklearn
+    return {"numpy": np.__version__, "pandas": pd.__version__, "sklearn": sklearn.__version__}
+
+
+def cmd_freeze(args):
+    fit_folds = tuple(sorted(int(x) for x in args.fit_folds.split(",")))
+    out_dir = FREEZE_DIR / args.tag
+    out_dir.mkdir(parents=True, exist_ok=True)
+    manifest = {
+        "tag": args.tag, "fit_folds": list(fit_folds), "created_at": datetime.now(timezone.utc).isoformat(),
+        "git_commit": git_commit(), "package_versions": package_versions(),
+        "G_exact_inputs": ["logit(neural_prob)"] + sum([[c, f"{c}_missing"] for c in G_COLS], []),
+        "glite_exact_inputs": ["logit(neural_prob)"] + sum([[c, f"{c}_missing"] for c in GLITE_COLS], []),
+        "H_hyperparameter_note": (
+            "Fit fresh via one nested GridSearchCV inside the fit folds, at freeze time - "
+            "NOT the 'modal of the 8 original per-fold runs' rule in final_test_plan.md's "
+            "original Freezing procedure table, because those runs' best_params_ were never "
+            "saved to disk. This supersedes that rule; the actual params used are below."
+        ),
+        "H_best_params": {}, "files": {},
+    }
+
+    for label in ["ribeiro", "resnet"]:
+        print(f"[freeze:{label}] fit_folds={fit_folds}", flush=True)
+        _, meta, unig, wave_df = load_fit_frame(label, fit_folds)
+        preds = pd.read_csv(RIBEIRO_CSV if label == "ribeiro" else RESNET_CSV, index_col="ecg_id")
+        preds = filter_folds(preds, fit_folds)
+        g_fit_folds = preds["strat_fold"].to_numpy()
+        neural_cols = {"1dAVb": "1dAVb", "RBBB": "RBBB", "LBBB": "LBBB"}
+        manifest["H_best_params"][label] = {}
+
+        for model_cls, scp_code, name in DIAGNOSES:
+            y = positive_label(meta, scp_code).to_numpy().astype(int)
+            np_score = preds[neural_cols[model_cls]].to_numpy()
+            artifact = {}
+
+            inner_cv = GroupKFold(n_splits=len(np.unique(g_fit_folds)))
+
+            def frozen_lr(X):
+                oof = cross_val_predict(lr_pipeline_factory(), X, y, cv=inner_cv, groups=g_fit_folds,
+                                         method="predict_proba", n_jobs=1)[:, 1]
+                thr = best_f1_threshold(y, oof)
+                pipe = lr_pipeline_factory(); pipe.fit(X, y)
+                return pipe, float(thr)
+
+            # A0
+            X_a0 = np_score.reshape(-1, 1)
+            pipe, thr = frozen_lr(X_a0)
+            artifact["A0"] = {"pipeline": pipe, "threshold": thr}
+
+            # C: tree evidence + LR
+            X_raw_tree = np.nan_to_num(unig[G_COLS].to_numpy(), nan=0.0)
+            miss_any = (unig[[f"{c}_missing" for c in G_COLS]].to_numpy().sum(axis=1) > 0)
+            tree = DecisionTreeClassifier(max_depth=TREE_DEPTH[name], min_samples_leaf=MIN_LEAF, random_state=42)
+            ok = ~miss_any
+            tree.fit(X_raw_tree[ok], y[ok])
+            leaf_table = leaf_evidence_table(tree, X_raw_tree, y, miss_any)
+            ev = tree_evidence_apply(tree, leaf_table, X_raw_tree, miss_any)
+            p_clip = np.clip(np_score, 1e-6, 1 - 1e-6)
+            X_c = np.column_stack([np.log(p_clip / (1 - p_clip)), ev])
+            pipe, thr = frozen_lr(X_c)
+            artifact["C"] = {"tree": tree, "leaf_table": leaf_table, "pipeline": pipe, "threshold": thr}
+
+            # E: ontology reference + LR
+            ref = build_reference_values(unig, y, ONTOLOGY_FEATURES[name])
+            X_e = build_E_matrix(unig, np_score, ONTOLOGY_FEATURES[name], ref)
+            pipe, thr = frozen_lr(X_e)
+            artifact["E"] = {"reference": ref, "pipeline": pipe, "threshold": thr}
+
+            # G
+            X_g = build_matrix(unig, np_score, G_COLS)
+            pipe, thr = frozen_lr(X_g)
+            artifact["G"] = {"pipeline": pipe, "threshold": thr}
+
+            # H: one grid search here, at freeze time
+            search = GridSearchCV(HistGradientBoostingClassifier(random_state=42), GBM_PARAM_GRID,
+                                   cv=inner_cv, scoring="average_precision", n_jobs=2, refit=True)
+            search.fit(X_g, y, groups=g_fit_folds)
+            tuned_oof = cross_val_predict(HistGradientBoostingClassifier(random_state=42, **search.best_params_),
+                                           X_g, y, cv=inner_cv, groups=g_fit_folds, method="predict_proba", n_jobs=1)[:, 1]
+            h_thr = best_f1_threshold(y, tuned_oof)
+            artifact["H"] = {"model": search.best_estimator_, "threshold": float(h_thr), "best_params": search.best_params_}
+            manifest["H_best_params"][label][name] = search.best_params_
+
+            # G-lite(wave model), Ribeiro only
+            if wave_df is not None:
+                X_gl = build_matrix(wave_df, np_score, GLITE_COLS)
+                pipe, thr = frozen_lr(X_gl)
+                artifact["G_lite_wave"] = {"pipeline": pipe, "threshold": thr}
+
+            path = out_dir / f"{label}_{name}.joblib"
+            joblib.dump(artifact, path)
+            manifest["files"][path.name] = sha256_file(path)
+            print(f"  {name}: saved {path.name} ({manifest['files'][path.name][:12]}...)", flush=True)
+
+    manifest_path = out_dir / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, default=str))
+    print(f"\nFroze '{args.tag}' on folds {fit_folds} -> {out_dir}/")
+    print("Nothing scored. No test fold read. Commit + tag before running --mode score for real.")
+
+
 def bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets):
     fm, ffa, bm, bfa = fixed_broken(a0_pred, pred, y)
     net_point = (fm + ffa) - (bm + bfa)
@@ -221,182 +338,183 @@ def bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets):
     return stats, net_boot, auprc_diff_boot
 
 
-def run_pipeline(label, neural_csv, neural_cols, fit_folds, test_folds, allow_fold9, allow_fold10, checks):
-    preds = pd.read_csv(neural_csv, index_col="ecg_id")
-    preds_fit = filter_folds(preds, fit_folds)
-    preds_test = filter_folds(preds, test_folds, allow_fold9=allow_fold9, allow_fold10=allow_fold10)
-    meta_fit = load_metadata(PTBXL_DIR).loc[preds_fit.index]
-    meta_test = load_metadata(PTBXL_DIR).loc[preds_test.index]
-    unig_full = load_source(PTBXLPLUS_DIR, "unig")
+def select_examples(seed, a0_pred, pred, y, n=10):
+    """10 fixed and 10 broken example records, chosen by a fixed seed - not
+    picked by hand (item 7 of Parth's 2026-12-27 fix list)."""
+    rng = np.random.RandomState(seed)
+    fixed_pool = np.where(((a0_pred == 0) & (y == 1) & (pred == 1)) | ((a0_pred == 1) & (y == 0) & (pred == 0)))[0]
+    broken_pool = np.where(((a0_pred == 1) & (y == 1) & (pred == 0)) | ((a0_pred == 0) & (y == 0) & (pred == 1)))[0]
+    fixed_sel = rng.choice(fixed_pool, size=min(n, len(fixed_pool)), replace=False) if len(fixed_pool) else fixed_pool
+    broken_sel = rng.choice(broken_pool, size=min(n, len(broken_pool)), replace=False) if len(broken_pool) else broken_pool
+    return fixed_sel, broken_sel
 
-    checks.append({
-        "classifier": label, "n_fit": len(preds_fit), "n_test": len(preds_test),
-        "fit_folds": list(fit_folds), "test_folds": list(test_folds),
-        "fit_patients": int(meta_fit["patient_id"].nunique()), "test_patients": int(meta_test["patient_id"].nunique()),
-        "patient_overlap_fit_test": int(len(set(meta_fit["patient_id"]) & set(meta_test["patient_id"]))),
-    })
 
-    all_cols = sorted(set(G_COLS) | set(sum(ONTOLOGY_FEATURES.values(), [])))
+def apply_artifact(sysname, art, unig_test, wave_test, np_score):
+    if sysname == "A0":
+        X = np_score.reshape(-1, 1)
+    elif sysname == "C":
+        X_raw = np.nan_to_num(unig_test[G_COLS].to_numpy(), nan=0.0)
+        miss_any = (unig_test[[f"{c}_missing" for c in G_COLS]].to_numpy().sum(axis=1) > 0)
+        ev = tree_evidence_apply(art["tree"], art["leaf_table"], X_raw, miss_any)
+        p_clip = np.clip(np_score, 1e-6, 1 - 1e-6)
+        X = np.column_stack([np.log(p_clip / (1 - p_clip)), ev])
+    elif sysname == "E":
+        X = build_E_matrix(unig_test, np_score, list(art["reference"].keys()), art["reference"])
+    elif sysname == "G":
+        X = build_matrix(unig_test, np_score, G_COLS)
+    elif sysname == "H":
+        X = build_matrix(unig_test, np_score, G_COLS)
+    elif sysname == "G_lite_wave":
+        X = build_matrix(wave_test, np_score, GLITE_COLS)
+    else:
+        raise ValueError(sysname)
+    model = art["model"] if sysname == "H" else art["pipeline"]
+    prob = model.predict_proba(X)[:, 1]
+    pred = (prob >= art["threshold"]).astype(int)
+    return prob, pred
 
-    def unig_frame(idx):
-        cols = {}
-        for col in all_cols:
-            vals = unig_full[col].reindex(idx).to_numpy() if col in unig_full.columns else np.full(len(idx), np.nan)
-            cols[col] = vals
-            cols[f"{col}_missing"] = np.isnan(vals).astype(int)
-        return pd.DataFrame(cols, index=idx)
 
-    unig_fit = unig_frame(preds_fit.index)
-    unig_test = unig_frame(preds_test.index)
-    checks.append({
-        "classifier": label, "unig_missing_counts_fit": {c: int(unig_fit[f"{c}_missing"].sum()) for c in G_COLS},
-        "unig_missing_counts_test": {c: int(unig_test[f"{c}_missing"].sum()) for c in G_COLS},
-    })
+def cmd_score(args):
+    test_folds = tuple(sorted(int(x) for x in args.test_folds.split(",")))
+    in_dir = FREEZE_DIR / args.tag
+    manifest = json.loads((in_dir / "manifest.json").read_text())
+    print(f"Loaded freeze '{args.tag}' (fit_folds={manifest['fit_folds']}, "
+          f"git_commit={manifest['git_commit']}, created {manifest['created_at']})")
 
-    g_lite_wave = None
-    if label == "ribeiro":
-        wave = pd.read_csv(WAVE_CSV, index_col="ecg_id")
-        hr_wave_fit = np.where(wave.reindex(preds_fit.index)["rr_ms"].to_numpy() > 0,
-                                60000.0 / wave.reindex(preds_fit.index)["rr_ms"].to_numpy(), np.nan)
-        hr_wave_test = np.where(wave.reindex(preds_test.index)["rr_ms"].to_numpy() > 0,
-                                 60000.0 / wave.reindex(preds_test.index)["rr_ms"].to_numpy(), np.nan)
-        wave_vals_fit = {"PR_Int_Global": wave.reindex(preds_fit.index)["pr_ms"].to_numpy(),
-                          "QRS_Dur_Global": wave.reindex(preds_fit.index)["qrs_ms"].to_numpy(),
-                          "HR__Global": hr_wave_fit}
-        wave_vals_test = {"PR_Int_Global": wave.reindex(preds_test.index)["pr_ms"].to_numpy(),
-                           "QRS_Dur_Global": wave.reindex(preds_test.index)["qrs_ms"].to_numpy(),
-                           "HR__Global": hr_wave_test}
-        df_wave_fit = pd.DataFrame(index=preds_fit.index)
-        df_wave_test = pd.DataFrame(index=preds_test.index)
-        for col in GLITE_COLS:
-            df_wave_fit[col] = wave_vals_fit[col]; df_wave_fit[f"{col}_missing"] = np.isnan(wave_vals_fit[col]).astype(int)
-            df_wave_test[col] = wave_vals_test[col]; df_wave_test[f"{col}_missing"] = np.isnan(wave_vals_test[col]).astype(int)
-        g_lite_wave = (df_wave_fit, df_wave_test)
+    for fname, expected in manifest["files"].items():
+        actual = sha256_file(in_dir / fname)
+        if actual != expected:
+            print(f"CHECKSUM MISMATCH on {fname}: expected {expected}, got {actual}. Refusing to score.", file=sys.stderr)
+            sys.exit(1)
+    print(f"All {len(manifest['files'])} frozen files verified against their checksums.")
 
-    patient_to_idx, unique_patients = build_patient_index(meta_test["patient_id"].to_numpy())
-    rng_master = np.random.RandomState(42)
-    boot_index_sets = []
-    for _ in range(N_BOOTSTRAP):
-        sample_patients = rng_master.choice(unique_patients, size=len(unique_patients), replace=True)
-        boot_index_sets.append(np.concatenate([patient_to_idx[pid] for pid in sample_patients]))
+    fold_overlap = set(manifest["fit_folds"]) & set(test_folds)
+    if fold_overlap:
+        print(f"REFUSING: fit folds and test folds overlap: {fold_overlap}", file=sys.stderr)
+        sys.exit(1)
 
-    g_fit_folds = preds_fit["strat_fold"].to_numpy()
-    out = {"per_diagnosis": {}, "thresholds": {}}
-    pooled_net_boot = {s: np.zeros(N_BOOTSTRAP) for s in ["C", "E", "G", "H", "G_lite_wave"]}
-    pooled_auprc_diff_boot = {s: [] for s in ["C", "E", "G", "H", "G_lite_wave"]}
-    pooled_fixed = {s: 0 for s in ["C", "E", "G", "H", "G_lite_wave"]}
-    pooled_broken = {s: 0 for s in ["C", "E", "G", "H", "G_lite_wave"]}
+    checks = []
+    examples = []
+    report = {"tag": args.tag, "fit_folds": manifest["fit_folds"], "test_folds": list(test_folds)}
+    for label in ["ribeiro", "resnet"]:
+        print(f"[score:{label}] test_folds={test_folds}", flush=True)
+        sub, meta, unig_test, wave_test = load_fit_frame(label, test_folds)
+        _, fit_meta, _, _ = load_fit_frame(label, tuple(manifest["fit_folds"]))
+        neural_cols = {"1dAVb": "1dAVb", "RBBB": "RBBB", "LBBB": "LBBB"}
 
-    for model_cls, scp_code, name in DIAGNOSES:
-        print(f"[{label}] === {name} ===", flush=True)
-        y_fit = positive_label(meta_fit, scp_code).to_numpy().astype(int)
-        y_test = positive_label(meta_test, scp_code).to_numpy().astype(int)
-        np_fit = preds_fit[neural_cols[model_cls]].to_numpy()
-        np_test = preds_test[neural_cols[model_cls]].to_numpy()
+        patient_overlap = int(len(set(fit_meta["patient_id"]) & set(meta["patient_id"])))
+        if patient_overlap:
+            print(f"REFUSING: {patient_overlap} patients appear in both the frozen fit folds "
+                  f"and the test folds. Refusing to score.", file=sys.stderr)
+            sys.exit(1)
+        checks.append({"classifier": label, "n_fit": len(fit_meta), "n_test": len(sub), "test_folds": list(test_folds),
+                        "fit_patients": int(fit_meta["patient_id"].nunique()),
+                        "test_patients": int(meta["patient_id"].nunique()),
+                        "patient_overlap_fit_test": patient_overlap,
+                        "unig_missing_counts_test": {c: int(unig_test[f"{c}_missing"].sum()) for c in G_COLS}})
 
-        checks.append({"classifier": label, "diagnosis": name, "n_pos_fit": int(y_fit.sum()),
-                        "n_pos_test": int(y_test.sum()), "n_fit": len(y_fit), "n_test": len(y_test)})
+        patient_to_idx, unique_patients = build_patient_index(meta["patient_id"].to_numpy())
+        rng_master = np.random.RandomState(42)
+        boot_index_sets = []
+        for _ in range(N_BOOTSTRAP):
+            sample_patients = rng_master.choice(unique_patients, size=len(unique_patients), replace=True)
+            boot_index_sets.append(np.concatenate([patient_to_idx[pid] for pid in sample_patients]))
 
-        a0_prob, a0_pred, a0_thr = fit_frozen_lr(np_fit.reshape(-1, 1), y_fit, g_fit_folds, np_test.reshape(-1, 1))
+        out = {"per_diagnosis": {}, "thresholds": {}}
+        systems_present = ["C", "E", "G", "H"] + (["G_lite_wave"] if label == "ribeiro" else [])
+        pooled_net_boot = {s: np.zeros(N_BOOTSTRAP) for s in systems_present}
+        pooled_auprc_diff_boot = {s: [] for s in systems_present}
+        pooled_fixed = {s: 0 for s in systems_present}
+        pooled_broken = {s: 0 for s in systems_present}
 
-        X_raw_tree_fit = np.nan_to_num(unig_fit[G_COLS].to_numpy(), nan=0.0)
-        miss_any_fit = (unig_fit[[f"{c}_missing" for c in G_COLS]].to_numpy().sum(axis=1) > 0)
-        X_raw_tree_test = np.nan_to_num(unig_test[G_COLS].to_numpy(), nan=0.0)
-        miss_any_test = (unig_test[[f"{c}_missing" for c in G_COLS]].to_numpy().sum(axis=1) > 0)
-        ev_fit, ev_test = frozen_tree_evidence(X_raw_tree_fit, miss_any_fit, y_fit, TREE_DEPTH[name],
-                                                X_raw_tree_test, miss_any_test)
-        p_clip_fit = np.clip(np_fit, 1e-6, 1 - 1e-6)
-        X_c_fit = np.column_stack([np.log(p_clip_fit / (1 - p_clip_fit)), ev_fit])
-        p_clip_test = np.clip(np_test, 1e-6, 1 - 1e-6)
-        X_c_test = np.column_stack([np.log(p_clip_test / (1 - p_clip_test)), ev_test])
-        c_prob, c_pred, c_thr = fit_frozen_lr(X_c_fit, y_fit, g_fit_folds, X_c_test)
+        for model_cls, scp_code, name in DIAGNOSES:
+            art = joblib.load(in_dir / f"{label}_{name}.joblib")
+            y = positive_label(meta, scp_code).to_numpy().astype(int)
+            np_score = sub[neural_cols[model_cls]].to_numpy()
+            checks.append({"classifier": label, "diagnosis": name, "n_pos_test": int(y.sum()), "n_test": len(y)})
 
-        ref = build_reference_values(unig_fit, y_fit, ONTOLOGY_FEATURES[name])
-        X_e_fit = build_E_matrix(unig_fit, np_fit, ONTOLOGY_FEATURES[name], ref)
-        X_e_test = build_E_matrix(unig_test, np_test, ONTOLOGY_FEATURES[name], ref)
-        e_prob, e_pred, e_thr = fit_frozen_lr(X_e_fit, y_fit, g_fit_folds, X_e_test)
+            out["thresholds"][name] = {s: art[s]["threshold"] for s in ["A0"] + systems_present}
 
-        X_g_fit = build_matrix(unig_fit, np_fit, G_COLS)
-        X_g_test = build_matrix(unig_test, np_test, G_COLS)
-        g_prob, g_pred, g_thr = fit_frozen_lr(X_g_fit, y_fit, g_fit_folds, X_g_test)
+            a0_prob, a0_pred = apply_artifact("A0", art["A0"], unig_test, wave_test, np_score)
+            diag_out = {"A0": {**confusion_counts(y, a0_pred), "AUPRC": float(average_precision_score(y, a0_prob))}}
+            for sysname in systems_present:
+                prob, pred = apply_artifact(sysname, art[sysname], unig_test, wave_test, np_score)
+                stats, net_boot, auprc_diff_boot = bootstrap_net_auprc(y, a0_pred, a0_prob, pred, prob, boot_index_sets)
+                cm = confusion_counts(y, pred)
+                diag_out[sysname] = {**cm, "AUPRC": float(average_precision_score(y, prob)), **stats}
+                pooled_net_boot[sysname] += net_boot
+                pooled_auprc_diff_boot[sysname].append(auprc_diff_boot)
+                pooled_fixed[sysname] += stats["fixed_total"]
+                pooled_broken[sysname] += stats["broken_total"]
+                print(f"  {name} {sysname}: F1={cm['F1']:.4f} NET={stats['net_point']} {stats['net_95ci']}", flush=True)
+                if sysname == "G":
+                    fixed_idx, broken_idx = select_examples(42, a0_pred, pred, y)
+                    for idx, kind in [(i, "fixed") for i in fixed_idx] + [(i, "broken") for i in broken_idx]:
+                        examples.append({
+                            "classifier": label, "diagnosis": name, "kind": kind,
+                            "ecg_id": int(sub.index[idx]),
+                            "measurements": {c: (None if pd.isna(unig_test[c].iloc[idx]) else float(unig_test[c].iloc[idx])) for c in G_COLS},
+                            "neural_score": float(np_score[idx]), "true_label": int(y[idx]),
+                            "A0_prob": float(a0_prob[idx]), "A0_pred": int(a0_pred[idx]),
+                            "G_prob": float(prob[idx]), "G_pred": int(pred[idx]),
+                        })
+            out["per_diagnosis"][name] = diag_out
 
-        h_prob, h_pred, h_thr, h_params = fit_frozen_gbm(X_g_fit, y_fit, g_fit_folds, X_g_test)
+        pooled = {}
+        for sysname in systems_present:
+            pooled_net = pooled_net_boot[sysname]
+            macro_auprc_diff_boot = np.nanmean(np.array(pooled_auprc_diff_boot[sysname]), axis=0)
+            pooled[sysname] = {
+                "fixed_total": pooled_fixed[sysname], "broken_total": pooled_broken[sysname],
+                "net_point": pooled_fixed[sysname] - pooled_broken[sysname],
+                "net_95ci": [float(np.percentile(pooled_net, 2.5)), float(np.percentile(pooled_net, 97.5))],
+                "auprc_diff_point": float(np.nanmean(macro_auprc_diff_boot)),
+                "auprc_diff_95ci": [float(np.nanpercentile(macro_auprc_diff_boot, 2.5)),
+                                    float(np.nanpercentile(macro_auprc_diff_boot, 97.5))],
+            }
+        out["pooled"] = pooled
+        report[label] = out
 
-        systems = {"C": (c_prob, c_pred), "E": (e_prob, e_pred), "G": (g_prob, g_pred), "H": (h_prob, h_pred)}
-        if g_lite_wave is not None:
-            df_wave_fit, df_wave_test = g_lite_wave
-            X_gl_fit = build_matrix(df_wave_fit, np_fit, GLITE_COLS)
-            X_gl_test = build_matrix(df_wave_test, np_test, GLITE_COLS)
-            gl_prob, gl_pred, gl_thr = fit_frozen_lr(X_gl_fit, y_fit, g_fit_folds, X_gl_test)
-            systems["G_lite_wave"] = (gl_prob, gl_pred)
-            out["thresholds"].setdefault(name, {})["G_lite_wave"] = gl_thr
-
-        out["thresholds"].setdefault(name, {}).update({"A0": a0_thr, "C": c_thr, "E": e_thr, "G": g_thr, "H": h_thr})
-        out.setdefault("H_params", {})[name] = h_params
-
-        diag_out = {"A0": {**confusion_counts(y_test, a0_pred), "AUPRC": float(average_precision_score(y_test, a0_prob))}}
-        for sysname, (prob, pred) in systems.items():
-            stats, net_boot, auprc_diff_boot = bootstrap_net_auprc(y_test, a0_pred, a0_prob, pred, prob, boot_index_sets)
-            cm = confusion_counts(y_test, pred)
-            diag_out[sysname] = {**cm, "AUPRC": float(average_precision_score(y_test, prob)), **stats}
-            pooled_net_boot[sysname] += net_boot
-            pooled_auprc_diff_boot[sysname].append(auprc_diff_boot)
-            pooled_fixed[sysname] += stats["fixed_total"]
-            pooled_broken[sysname] += stats["broken_total"]
-            print(f"  {sysname}: F1={cm['F1']:.4f} NET={stats['net_point']} {stats['net_95ci']}", flush=True)
-        out["per_diagnosis"][name] = diag_out
-
-    # pooled NET/AUPRC-diff via a proper joint bootstrap (same draws reused across diagnoses)
-    pooled = {}
-    for sysname in ["C", "E", "G", "H", "G_lite_wave"]:
-        if not any(sysname in out["per_diagnosis"][name] for _, _, name in DIAGNOSES):
-            continue
-        pooled_net = pooled_net_boot[sysname]
-        macro_auprc_diff_boot = np.nanmean(np.array(pooled_auprc_diff_boot[sysname]), axis=0)
-        pooled[sysname] = {
-            "fixed_total": pooled_fixed[sysname], "broken_total": pooled_broken[sysname],
-            "net_point": pooled_fixed[sysname] - pooled_broken[sysname],
-            "net_95ci": [float(np.percentile(pooled_net, 2.5)), float(np.percentile(pooled_net, 97.5))],
-            "auprc_diff_point": float(np.nanmean(macro_auprc_diff_boot)),
-            "auprc_diff_95ci": [float(np.nanpercentile(macro_auprc_diff_boot, 2.5)),
-                                float(np.nanpercentile(macro_auprc_diff_boot, 97.5))],
-        }
-    out["pooled"] = pooled
-    return out, checks
+    report["sanity_checks"] = checks
+    report["examples_g_vs_a0"] = examples
+    out_path = f"results/31_final_test_score_{args.tag}.json"
+    with open(out_path, "w") as f:
+        json.dump(report, f, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
+    print(f"\nWrote {out_path}")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["rehearsal", "real"], default="rehearsal")
-    ap.add_argument("--i-have-go-ahead", action="store_true")
+    sub = ap.add_subparsers(dest="mode", required=True)
+
+    pf = sub.add_parser("freeze")
+    pf.add_argument("--tag", required=True)
+    pf.add_argument("--fit-folds", required=True, help="comma-separated, e.g. 1,2,3,4,5,6")
+
+    ps = sub.add_parser("score")
+    ps.add_argument("--tag", required=True)
+    ps.add_argument("--test-folds", required=True, help="comma-separated, e.g. 7,8")
+    ps.add_argument("--allow-fold9", action="store_true")
+    ps.add_argument("--allow-fold10", action="store_true")
+
     args = ap.parse_args()
 
-    if args.mode == "real" and not args.i_have_go_ahead:
-        print("Refusing: --mode real requires --i-have-go-ahead. Not running.", file=sys.stderr)
-        sys.exit(1)
-
-    if args.mode == "rehearsal":
-        fit_folds, test_folds = (1, 2, 3, 4, 5, 6), (7, 8)
-        allow9 = allow10 = False
-        label_note = "REHEARSAL - folds 1-6 fit / 7,8 pretend-test. Software test only, not a result."
+    if args.mode == "freeze":
+        fit_folds = [int(x) for x in args.fit_folds.split(",")]
+        if 9 in fit_folds or 10 in fit_folds:
+            print("Refusing: fit folds must be within 1-8 for the measurement-level freeze "
+                  "(the ResNet's own training already used folds 1-8 only, separately).", file=sys.stderr)
+            sys.exit(1)
+        cmd_freeze(args)
     else:
-        fit_folds, test_folds = (1, 2, 3, 4, 5, 6, 7, 8), (9, 10)
-        allow9, allow10 = True, True
-        label_note = "REAL FINAL TEST - folds 1-8 fit / 9+10 test. Requires prediction CSVs that already cover folds 9+10."
-
-    print(label_note)
-    checks = []
-    report = {"mode": args.mode, "note": label_note}
-    report["ribeiro"], checks = run_pipeline("ribeiro", RIBEIRO_CSV, {"1dAVb": "1dAVb", "RBBB": "RBBB", "LBBB": "LBBB"},
-                                              fit_folds, test_folds, allow9, allow10, checks)
-    report["resnet"], checks = run_pipeline("resnet", RESNET_CSV, {"1dAVb": "1dAVb", "RBBB": "RBBB", "LBBB": "LBBB"},
-                                             fit_folds, test_folds, allow9, allow10, checks)
-    report["sanity_checks"] = checks
-
-    out_path = f"results/31_final_test_{args.mode}.json"
-    with open(out_path, "w") as f:
-        json.dump(report, f, indent=2, default=lambda o: o.item() if hasattr(o, "item") else str(o))
-    print(f"\nWrote {out_path}")
+        test_folds = [int(x) for x in args.test_folds.split(",")]
+        if 9 in test_folds and not args.allow_fold9:
+            print("Refusing: test folds include 9 but --allow-fold9 was not passed.", file=sys.stderr)
+            sys.exit(1)
+        if 10 in test_folds and not args.allow_fold10:
+            print("Refusing: test folds include 10 but --allow-fold10 was not passed.", file=sys.stderr)
+            sys.exit(1)
+        cmd_score(args)
 
 
 if __name__ == "__main__":

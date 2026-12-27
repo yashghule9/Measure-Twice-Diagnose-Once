@@ -651,3 +651,81 @@ Append-only log. Each entry: date, decision, reason.
   The one command, once gaps 1-3 are closed and Parth says GO:
   `python scripts/31_final_test.py --mode real --i-have-go-ahead`. The
   `frozen-v1` git tag is explicitly **not** created - waiting on GO.
+
+- **2026-12-27: Parth's 8-item fix list applied to the freeze package -
+  not GO yet, tag still not created, folds 9/10/Chapman still locked.**
+  (1) `scripts/31_final_test.py` split into two subcommands, `freeze`
+  (reads folds 1-8 only, saves every fitted model/threshold +
+  sha256-checksummed `manifest.json`) and `score` (loads and
+  checksum-verifies the frozen files, refuses on fold or patient overlap
+  with the fit folds, fits nothing) - this is what lets the freeze step be
+  committed and tagged `frozen-v1` **before** folds 9/10 are unlocked,
+  reordering the tag from where it sat before (after the Chapman run) to
+  before folds 9/10 are touched at all. (2) H's hyperparameters: the old
+  "modal of 8 runs" rule (never actually recordable, since those runs'
+  `best_params_` were never saved) is retired, replaced by one
+  `GridSearchCV` run at freeze time, saved in `manifest.json`'s
+  `H_best_params` with an explicit note of the change. (3) Three
+  previously-missing scripts written and each reproduction-tested on
+  already-unlocked folds 1-8/1-9 before being trusted:
+  `scripts/32_predict_ribeiro_folds.py` (max|diff| 5e-7 vs
+  `results/10_ribeiro_predictions_folds1to9.csv` on 50 sampled records),
+  `scripts/33_predict_resnet_folds.py` (each of the 4 CV checkpoints
+  tested on its own held-out fold pair, max|diff| 3.1e-5 to 6.4e-5 vs
+  `results/23_resnet_oof_predictions_folds1to8.csv`; also confirms by
+  reading `scripts/23_train_resnet.py` directly that the final model's
+  `val_idx=None` run used no validation metric at all, so fold 9/10 played
+  no part in it, including stopping), and
+  `scripts/34_predict_wave_model_folds.py` (max|diff| 0.0 vs
+  `results/03_wave_model_predictions_folds1to8.csv` on 20 sampled
+  records). (4) Dress rehearsal rerun end to end with the new freeze/score
+  split; numbers unchanged from before the refactor (pooled Ribeiro G NET
+  31 [6, 54], ResNet G NET 12 [−5, 28]), confirming the split preserves
+  correctness - `results/31_final_test_score_rehearsal_f1to6.json`. (5)
+  Chapman section rewritten: NeuroKit2 removed (the wave model is already
+  the tool, via the same-tool fit already validated); main
+  success/partial/failure criteria stated, mirroring folds 9/10 (pooled
+  NET of Ribeiro+G-lite vs A0, 95% interval above zero); record exclusion
+  restated as "none needed" (Chapman, PTB-XL and LUDB are disjoint by
+  country/institution, confirmed from that fact alone, not a label-file
+  search) decided from the label file (`#Dx` + `ConditionNames_SNOMED-CT.csv`)
+  for ground truth only; LBBB mapping flagged as possibly including
+  fascicular block (Chapman's `LBBBB`/`LFBBB` share LBBB's SNOMED code);
+  bootstrap restated as record-level, not patient-level, since Chapman's
+  header has no patient-ID field distinct from the record id (confirmed
+  against a real downloaded header, `WFDBRecords/01/010/JS00001.hea`) -
+  flagged as a weaker independence guarantee than every other bootstrap in
+  this plan, not glossed over; unit/lead-order/resampling confirmed
+  against that same real header (500Hz, 5000 samples, lead order identical
+  to PTB-XL's own, gain 1000/mV same convention as PTB-XL - no resampling
+  and no lead reordering needed), also flagging a real contradiction in
+  the PhysioNet page's own prose (separately claims "4.88µV/32-bit",
+  which the real header does not match); the "read 5 records" test is
+  reported as **blocked**, not run - no Chapman signal data exists on this
+  machine yet. (6) Bug-handling rule changed: after folds 9/10 are
+  unlocked, any bug (even one of the kinds already named as "a real bug")
+  is now stop-and-tell-Parth-first, not auto-fix-and-redo. (7) The 10
+  fixed / 10 broken example records are now chosen by `select_examples()`,
+  a fixed-seed (42), without-replacement draw from each diagnosis's
+  fixed/broken pool, capped at 10 - not picked by hand; confirmed in the
+  rehearsal to cap correctly where a pool is smaller than 10 (e.g. 5
+  broken for Ribeiro CLBBB). (8) Three wording fixes: removed the
+  pre-written "C again underperforms G" example sentence; added that C
+  (56) and G (53) overlap heavily and are not distinguishable on the
+  ResNet, restricting "rules worse than raw measurements" to Ribeiro only;
+  and corrected the ECGDeli QRS-bias direction - **the 2026-12-27 "corrected
+  the wave-model-bias conclusion" entry above (same date, further up) is
+  itself WRONG in one respect**: it describes ECGDeli's extra QRS
+  disagreement as "the same direction" as the wave model's bias against
+  Uni-G/12SL. It is not. Wave-minus-Uni-G/12SL is positive (wave reads
+  wider than both); wave-minus-ECGDeli is negative (wave reads *narrower*
+  than ECGDeli) - the sign of the wave model's own bias flips depending on
+  which tool it is compared against (wider than Uni-G/12SL, narrower than
+  ECGDeli), which is an opposite-direction finding, not "more of the
+  same." The numbers in that entry are unchanged and correct; only the
+  word "same direction" in its description of ECGDeli was wrong, now
+  fixed in `final_test_plan.md`. Flagged here per this file's append-only
+  convention rather than editing that entry in place. No code,
+  hyperparameter, threshold, or design was changed by any of this - folds
+  9, 10 and Chapman remain locked, and the `frozen-v1` tag is still
+  **not** created.
