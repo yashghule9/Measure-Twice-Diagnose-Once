@@ -439,8 +439,8 @@ exactly what ran:
      1-9 - fold 10 has never been run through the (frozen, unretrained)
      Ribeiro model, because fold 10 has never been unlocked. Generating
      those predictions for the first time is itself part of "unlock folds
-     9/10" (step 1 of the one-shot test above) - it needs a small, already
-     party-written extension of `scripts/10_run_ribeiro_folds1to9.py` (pass
+     9/10" (step 1 of the one-shot test above) - it needs a small, not yet
+     written extension of `scripts/10_run_ribeiro_folds1to9.py` (pass
      `allow_fold10=True` and add fold 10 to its fold list), not a new
      design.
   2. The ResNet OOF predictions CSV
