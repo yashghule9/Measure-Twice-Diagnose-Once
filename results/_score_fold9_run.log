@@ -1,0 +1,40 @@
+Loaded freeze 'frozen-v1.2' (fit_folds=[1, 2, 3, 4, 5, 6, 7, 8], git_commit=6138d5777397fd34244ad2d834e33e918d38013a, created 2026-12-27T10:36:29.273763+00:00)
+All 6 frozen files verified against their checksums.
+[score:ribeiro] test_folds=(9,)
+  unig_features: 0/2183 (0.000%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  1AVB C: F1=0.5217 spec=0.9815 NET=1 [0.0, 3.0]
+  1AVB E: F1=0.5185 spec=0.9810 NET=0 [0.0, 0.0]
+  1AVB G: F1=0.5424 spec=0.9767 NET=-3 [-16.0, 9.0] [POSSIBLE HARM: net negative (-3)]
+  1AVB H: F1=0.5917 spec=0.9815 NET=9 [-4.0, 22.0]
+  1AVB G_lite_wave: F1=0.5393 spec=0.9762 NET=-4 [-15.0, 6.0] [POSSIBLE HARM: net negative (-4)]
+  CRBBB C: F1=0.8034 spec=0.9930 NET=-1 [-8.0, 5.0] [POSSIBLE HARM: sensitivity down -0.036 vs A0; F1 down -0.013 vs A0; net negative (-1)]
+  CRBBB E: F1=0.8214 spec=0.9948 NET=2 [-4.0, 8.0] [POSSIBLE HARM: sensitivity down -0.055 vs A0]
+  CRBBB G: F1=0.8364 spec=0.9958 NET=4 [-3.0, 11.0] [POSSIBLE HARM: sensitivity down -0.055 vs A0]
+  CRBBB H: F1=0.8246 spec=0.9944 NET=2 [-4.0, 8.0] [POSSIBLE HARM: sensitivity down -0.036 vs A0]
+  CRBBB G_lite_wave: F1=0.8571 spec=0.9958 NET=6 [0.0, 12.0] [POSSIBLE HARM: sensitivity down -0.018 vs A0]
+  CLBBB C: F1=0.7925 spec=0.9953 NET=2 [-8.0, 11.0]
+  CLBBB E: F1=0.7843 spec=0.9962 NET=2 [-4.0, 8.0]
+  CLBBB G: F1=0.8302 spec=0.9962 NET=6 [-1.0, 13.024999999999977]
+  CLBBB H: F1=0.8302 spec=0.9962 NET=6 [-1.0, 14.0]
+  CLBBB G_lite_wave: F1=0.8350 spec=0.9972 NET=7 [0.0, 14.0]
+[score:resnet] test_folds=(9,)
+  unig_features: 0/2183 (0.000%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  1AVB C: F1=0.5574 spec=0.9753 NET=2 [-9.024999999999999, 14.0] [POSSIBLE HARM: sensitivity down -0.150 vs A0; F1 down -0.045 vs A0]
+  1AVB E: F1=0.6117 spec=0.9700 NET=3 [-3.0, 9.0]
+  1AVB G: F1=0.6010 spec=0.9705 NET=2 [-7.0, 11.0] [POSSIBLE HARM: sensitivity down -0.025 vs A0; F1 down -0.002 vs A0]
+  1AVB H: F1=0.6256 spec=0.9743 NET=10 [2.0, 18.024999999999977] [POSSIBLE HARM: sensitivity down -0.025 vs A0]
+  1AVB G_lite_wave: F1=0.6020 spec=0.9729 NET=5 [-2.0, 12.0] [POSSIBLE HARM: sensitivity down -0.050 vs A0; F1 down -0.001 vs A0]
+  CRBBB C: F1=0.8276 spec=0.9939 NET=1 [-7.0, 9.0] [POSSIBLE HARM: sensitivity down -0.073 vs A0; F1 down -0.004 vs A0]
+  CRBBB E: F1=0.8621 spec=0.9948 NET=5 [-1.0, 12.0] [POSSIBLE HARM: sensitivity down -0.036 vs A0]
+  CRBBB G: F1=0.8644 spec=0.9944 NET=5 [-1.0, 11.024999999999977] [POSSIBLE HARM: sensitivity down -0.018 vs A0]
+  CRBBB H: F1=0.8667 spec=0.9939 NET=5 [0.0, 10.0]
+  CRBBB G_lite_wave: F1=0.8571 spec=0.9939 NET=4 [-2.0, 10.0] [POSSIBLE HARM: sensitivity down -0.018 vs A0]
+  CLBBB C: F1=0.7885 spec=0.9958 NET=-1 [-7.0, 5.0] [POSSIBLE HARM: net negative (-1)]
+  CLBBB E: F1=0.7755 spec=0.9972 NET=-1 [-6.0, 4.0] [POSSIBLE HARM: F1 down -0.008 vs A0; net negative (-1)]
+  CLBBB G: F1=0.7921 spec=0.9967 NET=0 [-6.0, 6.0]
+  CLBBB H: F1=0.8113 spec=0.9958 NET=1 [-6.0, 8.0]
+  CLBBB G_lite_wave: F1=0.7778 spec=0.9944 NET=-3 [-10.0, 3.0] [POSSIBLE HARM: F1 down -0.006 vs A0; net negative (-3)]
+
+Wrote results/31_final_test_score_frozen-v1.2.json
