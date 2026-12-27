@@ -355,3 +355,12 @@ Append-only log. Each entry: date, decision, reason.
   (`nodes.yaml`/`edges.yaml`, Disease/Finding/Symptom/... types) is the source for
   *relationships* (SUGGESTS/DIFFERENTIATES_FROM/etc). Both copied into `kb/` as
   separate files.
+
+- **2026-12-27: ResNet training approved by Parth, settings fixed in
+  `configs/resnet.yaml` before the first training run.** Two points the
+  proposal left open are now pinned down. (1) Validation for the learning-rate
+  schedule and early stopping is one of the six training folds, never the
+  held-out pair, so each CV network trains on 5 folds, not 6. (2) The final
+  folds-1-8 model has no validation part, so its epoch count and learning
+  rates come from the 4 CV runs by a written rule (median best epoch; lower
+  median learning rate per epoch). No setting will be changed to raise a score.

@@ -1,0 +1,32 @@
+# Second classifier (1D ResNet) - fixed 2026-12-27, before any training run.
+# Settings are reports/13_resnet_proposal.md's, plus Parth's approval conditions.
+# Not to be changed to get a higher score.
+model: src/neural/resnet1d.py   # unchanged, 3 outputs
+labels: [1AVB, CRBBB, CLBBB]    # code present at any likelihood, as everywhere else
+optimizer: AdamW
+lr: 0.001
+weight_decay: 0.01
+batch_size: 64
+loss: BCEWithLogitsLoss
+pos_weight: negatives / positives in the training part
+lr_schedule: {name: ReduceLROnPlateau, factor: 0.1, patience: 5, monitor: validation macro-AUPRC}
+early_stopping: {patience: 10, max_epochs: 50, monitor: validation macro-AUPRC}
+seed: 42
+
+# Validation is one of the six TRAINING folds. PTB-XL folds never share a patient,
+# so this is a split by patient (the script also asserts it). The held-out pair is
+# only predicted, once, with the best-validation weights, after training has ended.
+splits:
+  - {held_out: [1, 2], validation: 3}
+  - {held_out: [3, 4], validation: 5}
+  - {held_out: [5, 6], validation: 7}
+  - {held_out: [7, 8], validation: 1}
+normalization: per-lead mean/std from the training part only (validation excluded)
+
+# Final model: trained on all of folds 1-8, with no validation part to watch.
+final_model:
+  epochs: median of the 4 runs' best epochs, rounded half up
+  lr_per_epoch: >
+    at epoch e, the lower median of the 4 runs' learning rates at epoch e
+    (a run that stopped before e keeps its last learning rate)
+  selection: last epoch, no early stopping
