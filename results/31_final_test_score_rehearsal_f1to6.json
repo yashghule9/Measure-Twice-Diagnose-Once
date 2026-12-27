@@ -1164,6 +1164,54 @@
           ],
           "possible_harm": false,
           "harm_reasons": []
+        },
+        "G_lite_wave": {
+          "TP": 106,
+          "FP": 136,
+          "FN": 54,
+          "TN": 4053,
+          "F1": 0.527363184079602,
+          "sensitivity": 0.6625,
+          "specificity": 0.9675340176653139,
+          "precision": 0.4380165289256198,
+          "AUPRC": 0.5211344990295154,
+          "fixed_total": 4,
+          "broken_total": 6,
+          "net_point": -2,
+          "net_95ci": [
+            -9.0,
+            4.0
+          ],
+          "auprc_diff_point": -0.005309405295206848,
+          "auprc_diff_95ci": [
+            -0.015536062595391977,
+            0.00452982207091598
+          ],
+          "sensitivity_change_vs_A0": 0.0,
+          "sensitivity_change_95ci": [
+            -0.03290018299058899,
+            0.027972027972027916
+          ],
+          "specificity_change_vs_A0": -0.00047744091668655564,
+          "specificity_change_95ci": [
+            -0.0016706443914080743,
+            0.0007127668460111619
+          ],
+          "precision_change_vs_A0": -0.0036501377410468328,
+          "precision_change_95ci": [
+            -0.01767601909760808,
+            0.009748291295146198
+          ],
+          "F1_change_vs_A0": -0.0026368159203979946,
+          "F1_change_95ci": [
+            -0.021409307311397285,
+            0.015341290409783598
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "F1 down -0.003 vs A0",
+            "net negative (-2)"
+          ]
         }
       },
       "CRBBB": {
@@ -1392,6 +1440,54 @@
           "harm_reasons": [
             "sensitivity down -0.074 vs A0",
             "F1 down -0.014 vs A0",
+            "net negative (-1)"
+          ]
+        },
+        "G_lite_wave": {
+          "TP": 103,
+          "FP": 30,
+          "FN": 5,
+          "TN": 4211,
+          "F1": 0.8547717842323651,
+          "sensitivity": 0.9537037037037037,
+          "specificity": 0.9929261966517331,
+          "precision": 0.7744360902255639,
+          "AUPRC": 0.904808313426621,
+          "fixed_total": 1,
+          "broken_total": 2,
+          "net_point": -1,
+          "net_95ci": [
+            -4.0,
+            2.0
+          ],
+          "auprc_diff_point": 0.004863894859355566,
+          "auprc_diff_95ci": [
+            -0.02035403162679273,
+            0.029470772099223948
+          ],
+          "sensitivity_change_vs_A0": 0.0,
+          "sensitivity_change_95ci": [
+            -0.02728535353535349,
+            0.02729184367034828
+          ],
+          "specificity_change_vs_A0": -0.00023579344494217835,
+          "specificity_change_95ci": [
+            -0.0007095679409739319,
+            0.0
+          ],
+          "precision_change_vs_A0": -0.005866940077466354,
+          "precision_change_95ci": [
+            -0.020033979341033417,
+            0.003024206346643043
+          ],
+          "F1_change_vs_A0": -0.0035615491009681755,
+          "F1_change_95ci": [
+            -0.018873085115100927,
+            0.010047289137422172
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "F1 down -0.004 vs A0",
             "net negative (-1)"
           ]
         }
@@ -1626,6 +1722,54 @@
             "F1 down -0.006 vs A0",
             "net negative (-1)"
           ]
+        },
+        "G_lite_wave": {
+          "TP": 102,
+          "FP": 22,
+          "FN": 6,
+          "TN": 4219,
+          "F1": 0.8793103448275862,
+          "sensitivity": 0.9444444444444444,
+          "specificity": 0.994812544211271,
+          "precision": 0.8225806451612904,
+          "AUPRC": 0.9149953729297775,
+          "fixed_total": 1,
+          "broken_total": 3,
+          "net_point": -2,
+          "net_95ci": [
+            -6.0,
+            2.0
+          ],
+          "auprc_diff_point": 0.005486602608815949,
+          "auprc_diff_95ci": [
+            -0.01794888565684665,
+            0.03678873112856752
+          ],
+          "sensitivity_change_vs_A0": 0.00925925925925919,
+          "sensitivity_change_95ci": [
+            0.0,
+            0.03361580587291095
+          ],
+          "specificity_change_vs_A0": -0.0007073803348266461,
+          "specificity_change_95ci": [
+            -0.001441000218479202,
+            0.0
+          ],
+          "precision_change_vs_A0": -0.019086021505376305,
+          "precision_change_95ci": [
+            -0.04401319816989674,
+            0.001528398767955466
+          ],
+          "F1_change_vs_A0": -0.006654567453115545,
+          "F1_change_95ci": [
+            -0.0219526999728813,
+            0.009755377375407309
+          ],
+          "possible_harm": true,
+          "harm_reasons": [
+            "F1 down -0.007 vs A0",
+            "net negative (-2)"
+          ]
         }
       }
     },
@@ -1635,21 +1779,24 @@
         "C": 0.31992469124456496,
         "E": 0.26976005842655115,
         "G": 0.2665940385496078,
-        "H": 0.2494024902800549
+        "H": 0.2494024902800549,
+        "G_lite_wave": 0.275286015282227
       },
       "CRBBB": {
         "A0": 0.5536778359941302,
         "C": 0.43273986180137636,
         "E": 0.44599999999879725,
         "G": 0.4,
-        "H": 0.44471020609080175
+        "H": 0.44471020609080175,
+        "G_lite_wave": 0.3791487708848646
       },
       "CLBBB": {
         "A0": 0.7490471971081741,
         "C": 0.37503583256522893,
         "E": 0.41571405850446236,
         "G": 0.5857277792490059,
-        "H": 0.4932660362993406
+        "H": 0.4932660362993406,
+        "G_lite_wave": 0.4136040057502075
       }
     },
     "pooled": {
@@ -1723,6 +1870,24 @@
         "F1_macro": 0.7561873638344226,
         "sensitivity_macro": 0.8300154320987655,
         "specificity_macro": 0.9859545198030938,
+        "any_diagnosis_possible_harm": true
+      },
+      "G_lite_wave": {
+        "fixed_total": 6,
+        "broken_total": 11,
+        "net_point": -5,
+        "net_95ci": [
+          -13.0,
+          3.0
+        ],
+        "auprc_diff_point": 0.0019004475923461203,
+        "auprc_diff_95ci": [
+          -0.010153172628077918,
+          0.01587085273886956
+        ],
+        "F1_macro": 0.7538151043798512,
+        "sensitivity_macro": 0.8535493827160495,
+        "specificity_macro": 0.9850909195094394,
         "any_diagnosis_possible_harm": true
       },
       "A0": {

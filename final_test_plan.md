@@ -879,14 +879,43 @@ exactly what ran:
     25,826,560 bytes): `93232c0dcecf2ac62cfa17758b86beb6bbf1fff36a4fb228f383b03af181a661`
   - ResNet final model (`checkpoints/resnet/final.pt`, 222,311,579 bytes):
     `11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba`
-- **Cut-offs**: **not fixed yet** - the real freeze (folds 1-8 combined)
-  has not been run; only the rehearsal's folds-1-6 thresholds exist so far
-  (`results/31_final_test_score_rehearsal_f1to6.json`'s `thresholds`
-  block, e.g. Ribeiro 1AVB: A0 0.215, C 0.350, E 0.355, G 0.315, H 0.247,
-  G-lite(wave) 0.305). The real thresholds are produced by, and committed
-  alongside, the real freeze step itself
-  (`results/freeze/<real-tag>/manifest.json` + each system's saved
-  threshold), not chosen in advance of it.
+- **Cut-offs: fixed.** The real freeze on folds 1-8 has run twice:
+  **`frozen-v1`** (commit `3af43cb`, tag `frozen-v1`) first, then
+  **`frozen-v1.1`** (commit below, tag `frozen-v1.1`) after Parth's
+  professor found two gaps in `frozen-v1` - see "Two gaps closed, folds
+  1-8 still" just below. `frozen-v1` is preserved, untouched, not deleted
+  or moved; `frozen-v1.1` is the version carried forward into scoring.
+  Every threshold that existed in `frozen-v1` came back byte-identical in
+  `frozen-v1.1` (confirmed by direct comparison of every `.joblib`'s
+  saved threshold, not just inspection) - e.g. Ribeiro 1AVB: A0 0.1788, C
+  0.3558, E 0.3416, G 0.2987, H 0.3225, G-lite(wave) 0.2967, G's
+  equal-sens threshold 0.3480.
+
+**Two gaps closed, folds 1-8 still (professor's third review,
+2026-12-27):**
+1. **ResNet + G-lite(wave) had no saved cut-off in `frozen-v1`**, even
+   though this plan already reports ResNet+G-lite(wave) on folds 1-8
+   (the "Then: Chapman-Shaoxing" section above, and the CRBBB
+   trade-off table). Root cause: `load_fit_frame()` in
+   `scripts/31_final_test.py` loaded the wave-model measurements for
+   Ribeiro only - an arbitrary restriction, since those measurements are
+   ECG-derived, not classifier-derived. Fixed by loading them for both
+   labels; `frozen-v1.1` now has a `G_lite_wave` artifact for the ResNet
+   on every diagnosis, with cut-offs 0.2927 (1AVB), 0.3932 (CRBBB),
+   0.4058 (CLBBB) - plausible, non-degenerate.
+2. **Checksums added** for the wave-delineation model's own trained
+   weights (`resunet_ludb_best.pt` - previously only its pipeline *code*
+   was checksummed, not the weights it loads), the ResNet's
+   preprocessing (`scripts/22_build_signal_cache.py`, which
+   `scripts/33`'s signal-loading is explicitly built to match; the
+   mean/std normalization itself lives inside `resnet_final_pt`, already
+   checksummed), and the three folds-9/10 prediction scripts themselves
+   (`scripts/32/33/34`) - 15 `input_checksums` entries total in
+   `frozen-v1.1`'s manifest, none missing.
+
+Both gaps were closed with the freeze+score rehearsal (folds 1-6/7-8)
+and `pytest tests/` (17/17) re-run afterward, confirming no number
+changed beyond the two new additions above.
 - **Inputs**: G = `["logit(neural_prob)"] + [PR_Int_Global, QRS_Dur_Global,
   HR__Global, R_Amp_V1, S_Amp_V1, Rp_Amp_V1, R_Amp_V6, S_Amp_V6, Q_Amp_V6]`,
   each with its own `_missing` flag (19 features total, from Uni-G).
@@ -897,16 +926,17 @@ exactly what ran:
 - **Package versions** (this machine, pinned, not re-resolved):
   torch 2.9.1+cu126, scikit-learn 1.7.1, pandas 2.3.1, numpy 2.3.1, scipy
   1.15.3, wfdb 5.18.0.
-- **The one command, split into two**:
-  1. `python scripts/31_final_test.py freeze --tag frozen_f1to8
+- **The one command, split into two - step 1 has now run, twice**:
+  1. `python scripts/31_final_test.py freeze --tag frozen-v1.1
      --fit-folds 1,2,3,4,5,6,7,8` - reads folds 1-8 only, fits every
-     system once, writes `results/freeze/frozen_f1to8/*.joblib` +
-     `manifest.json`. Commit and tag `frozen-v1` right after this, before
-     step 2.
+     system once, writes `results/freeze/frozen-v1.1/*.joblib` +
+     `manifest.json`. Run once already as `frozen-v1`, then again (same
+     fit folds, two gaps closed, every old number unchanged) as
+     `frozen-v1.1`; both are committed and tagged, `frozen-v1` untouched.
   2. (after Parth's go-ahead, folds 9/10 unlocked) `python
-     scripts/31_final_test.py score --tag frozen_f1to8 --test-folds 9,10
+     scripts/31_final_test.py score --tag frozen-v1.1 --test-folds 9,10
      --allow-fold9 --allow-fold10` - loads the frozen files, verifies
-     their checksums, scores folds 9+10, fits nothing.
+     their checksums, scores folds 9+10, fits nothing. Not yet run.
 
   **The three prerequisites flagged in the previous draft of this plan are
   now resolved:**

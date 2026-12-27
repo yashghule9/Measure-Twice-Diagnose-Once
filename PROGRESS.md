@@ -346,8 +346,22 @@ ending in the real freeze):
 - [x] (Mid-task) `Answer_sheet.xlsx` built to replace the unclear
       `answer_form.csv`, same 70 ECGs/order, verified clean of leaks.
 
+Part A, two gaps closed in `frozen-v1`, 2026-12-27 (`frozen-v1` not
+moved or deleted; `frozen-v1.1` carried forward):
+- [x] ResNet + G-lite(wave) cut-off fitted and saved (was missing -
+      `load_fit_frame()` loaded wave-model measurements for Ribeiro
+      only; fixed).
+- [x] Checksums added for the wave model's own weights
+      (`resunet_ludb_best.pt`), the ResNet preprocessing
+      (`scripts/22_build_signal_cache.py`), and `scripts/32/33/34`.
+- [x] Confirmed every pre-existing threshold unchanged (direct diff,
+      `frozen-v1` vs `frozen-v1.1`) - byte-identical.
+- [x] All tests re-run (17/17) and freeze+score rehearsal re-run on
+      folds 1-6/7-8 - byte-identical to the prior rehearsal.
+- [x] Real freeze, folds 1-8, tag `frozen-v1.1`.
+
 ## Later phases
-- [ ] Phase 5/final test (plan drafted in `final_test_plan.md`; `frozen-v1`
-      now exists and is tagged - scoring on folds 9/10/Chapman still
-      waits on Parth's explicit unlock, not yet given), Phase 6+ — not
-      started
+- [ ] Phase 5/final test (plan drafted in `final_test_plan.md`;
+      `frozen-v1.1` now exists and is tagged - scoring on folds
+      9/10/Chapman still waits on Parth's explicit unlock), Phase 6+ —
+      not started

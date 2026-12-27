@@ -8,8 +8,8 @@
     5,
     6
   ],
-  "created_at": "2026-12-27T09:00:00.222472+00:00",
-  "git_commit": "78e9cb1124ea87845f2f0e13355b0b797b56f781",
+  "created_at": "2026-12-27T09:27:59.919112+00:00",
+  "git_commit": "33b6fdaece57735e32afa2d65b787c71a598ff2c",
   "package_versions": {
     "numpy": "2.3.1",
     "pandas": "2.3.1",
@@ -23,6 +23,10 @@
     "resnet_final_pt": {
       "path": "checkpoints/resnet/final.pt",
       "sha256": "11e4accc7c62a8a7d7a683205da317adeb2d8e30af5e35358e125b496feaa8ba"
+    },
+    "wave_model_weights_pt": {
+      "path": "C:\\Users\\physi\\ecgenius-specialist-experts\\ecgenius-wp5\\results\\resunet_ludb_best.pt",
+      "sha256": "679f1c14111c1c6b3777db8f9ec74a4e800fd159773f531f9dbbe1d0c1a67ce6"
     },
     "ribeiro_predictions_csv": {
       "path": "results/10_ribeiro_predictions_folds1to9.csv",
@@ -42,15 +46,31 @@
     },
     "evaluation_script": {
       "path": "C:\\Users\\physi\\Measure-Twice-Diagnose-Once\\scripts\\31_final_test.py",
-      "sha256": "3768ae5e67a6e14148e264b4fcc2920f2ef37f68c58fc75adae4d475fc7225f5"
+      "sha256": "6c8743705d6aa984cb9cbb74f99ef09dfb0d3d144804d2aa90df603c69e3a38b"
     },
     "ribeiro_preprocessing_script": {
       "path": "src/neural/ribeiro_convert.py",
       "sha256": "e1c0761bed2464ccd41e10f83b5f3a08105db04dade3d2c96e543d28862d4202"
     },
+    "resnet_preprocessing_script": {
+      "path": "scripts/22_build_signal_cache.py",
+      "sha256": "fca38f850c86471914c74aac660a6546b4ec5171984fb1fbecddc02ac62b0d67"
+    },
     "resnet_architecture_script": {
       "path": "src/neural/resnet1d.py",
       "sha256": "992375f37dd976181f860e99dc444e5c200a34a2cb000bef9f13b96ec5181819"
+    },
+    "folds910_predict_ribeiro_script": {
+      "path": "scripts/32_predict_ribeiro_folds.py",
+      "sha256": "e6c07bed7ba56f1b98e0edca1bd0e519f20b12fbd336f9f681bc7a9a190a50a7"
+    },
+    "folds910_predict_resnet_script": {
+      "path": "scripts/33_predict_resnet_folds.py",
+      "sha256": "1637ec7a1fcb80a139370ab83702af21825cf45460e29c63663994e67aea2a46"
+    },
+    "folds910_predict_wave_model_script": {
+      "path": "scripts/34_predict_wave_model_folds.py",
+      "sha256": "1a5b8f513b4011a0b8cbf4d93219d7f419f633f83b295e5bc58f15cfb61c6ee8"
     },
     "wave_model_pipeline_script": {
       "path": "C:\\Users\\physi\\ecgenius-specialist-experts\\ecgenius-wp5\\src\\ecgenius\\measure\\pipeline.py",
@@ -134,9 +154,9 @@
     "ribeiro_1AVB.joblib": "c7026b350fcc123f9829917939845572f75e809094a241e21347d2dbc941f746",
     "ribeiro_CRBBB.joblib": "91054a816a4acc24d351056d1686676ee0c3db90b20578d5c8f4fa466330a59d",
     "ribeiro_CLBBB.joblib": "8e7b4cc90ab690cc8ac72efc057384a2877f515b2e60d7ab00e0d32d21ea0ba7",
-    "resnet_1AVB.joblib": "c29a8066a7c55ef3aa841d521e2217b5be8455a6757f166d36709bd722cfb245",
-    "resnet_CRBBB.joblib": "7e9b27db3609527e3a1d88576f244de1a0b0f93007d544bfd0209cef04eccb4c",
-    "resnet_CLBBB.joblib": "705b7ac813499436f33bed52b0d71430d7cc60d57b6e20ef06358a82dc29484a"
+    "resnet_1AVB.joblib": "07f27e79b8abe0c82a820c25ad155fc26c9b2b1ee5f01635d55c9a0caa7bc99e",
+    "resnet_CRBBB.joblib": "d3109bb6d33438677da2bd420b447492c6a9994853fd599725203cd14f00c5ad",
+    "resnet_CLBBB.joblib": "86a1b9a4c761dd3eea9e4ba29c722d700231561c85132f17bd96bd364b151e5a"
   },
   "G_equal_sensitivity_note": "Secondary analysis only (professor's second review, item 2). A second threshold for G, 'equal_sens_threshold' in each G artifact, chosen inside the fit folds (nested GroupKFold OOF, same scheme as the main best-F1 threshold) to match A0's own fit-fold sensitivity at A0's main threshold. Scored separately at --mode score as 'G_equal_sensitivity'; does not touch G's own main threshold, the main test, or any pooled stat."
 }

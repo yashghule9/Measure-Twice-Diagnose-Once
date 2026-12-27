@@ -189,9 +189,13 @@ def build_matrix(df, neural_prob, cols):
 
 
 def load_fit_frame(label, folds):
-    """Loads one classifier's neural scores + Uni-G (+ wave model, ribeiro
-    only) for exactly the given folds. Used identically by freeze and
-    score - the only difference is which folds are passed in."""
+    """Loads one classifier's neural scores + Uni-G + wave model for
+    exactly the given folds. Used identically by freeze and score - the
+    only difference is which folds are passed in. Wave-model measurements
+    are ECG-derived, not classifier-derived, so they are loaded for both
+    labels (fixed 2026-12-27: an earlier version loaded them for Ribeiro
+    only, leaving the ResNet with no G_lite_wave artifact even though
+    final_test_plan.md reports ResNet+G-lite(wave) on folds 1-8)."""
     neural_csv = RIBEIRO_CSV if label == "ribeiro" else RESNET_CSV
     preds = pd.read_csv(neural_csv, index_col="ecg_id")
     sub = filter_folds(preds, folds, allow_fold9=(9 in folds), allow_fold10=(10 in folds))
@@ -205,15 +209,13 @@ def load_fit_frame(label, folds):
         cols[f"{col}_missing"] = np.isnan(vals).astype(int)
     unig = pd.DataFrame(cols, index=sub.index)
 
-    wave_df = None
-    if label == "ribeiro":
-        wave = pd.read_csv(WAVE_CSV, index_col="ecg_id").reindex(sub.index)
-        hr_wave = np.where(wave["rr_ms"].to_numpy() > 0, 60000.0 / wave["rr_ms"].to_numpy(), np.nan)
-        wave_vals = {"PR_Int_Global": wave["pr_ms"].to_numpy(), "QRS_Dur_Global": wave["qrs_ms"].to_numpy(), "HR__Global": hr_wave}
-        wave_df = pd.DataFrame(index=sub.index)
-        for col in GLITE_COLS:
-            wave_df[col] = wave_vals[col]
-            wave_df[f"{col}_missing"] = np.isnan(wave_vals[col]).astype(int)
+    wave = pd.read_csv(WAVE_CSV, index_col="ecg_id").reindex(sub.index)
+    hr_wave = np.where(wave["rr_ms"].to_numpy() > 0, 60000.0 / wave["rr_ms"].to_numpy(), np.nan)
+    wave_vals = {"PR_Int_Global": wave["pr_ms"].to_numpy(), "QRS_Dur_Global": wave["qrs_ms"].to_numpy(), "HR__Global": hr_wave}
+    wave_df = pd.DataFrame(index=sub.index)
+    for col in GLITE_COLS:
+        wave_df[col] = wave_vals[col]
+        wave_df[f"{col}_missing"] = np.isnan(wave_vals[col]).astype(int)
 
     return sub, meta, unig, wave_df
 
@@ -246,17 +248,31 @@ def input_checksums():
     preprocessing, cut-offs, measurement extraction, hyperparameters and
     evaluation code are all covered by the freeze and its checksums").
     Cut-offs and hyperparameters are already covered per-system, in the
-    artifacts and H_best_params below - this covers the rest."""
+    artifacts and H_best_params below - this covers the rest.
+
+    Extended per Parth's second close-the-gaps review (2026-12-27): the
+    wave-delineation model's own weights (previously only its pipeline
+    *code* was checksummed, not the trained weights it loads), the
+    ResNet's preprocessing script (scripts/22_build_signal_cache.py -
+    scripts/33's load_signals() is explicitly built to match it; the
+    mean/std normalization itself lives inside resnet_final_pt, already
+    checksummed), and the three folds-9/10 prediction scripts
+    (scripts/32/33/34) that Part B of that review will actually run."""
     paths = {
         "ribeiro_model_hdf5": "data/raw/ribeiro_model_extracted/model/model.hdf5",
         "resnet_final_pt": "checkpoints/resnet/final.pt",
+        "wave_model_weights_pt": r"C:\Users\physi\ecgenius-specialist-experts\ecgenius-wp5\results\resunet_ludb_best.pt",
         "ribeiro_predictions_csv": RIBEIRO_CSV,
         "resnet_oof_predictions_csv": RESNET_CSV,
         "wave_model_predictions_csv": WAVE_CSV,
         "unig_features_csv": f"{PTBXLPLUS_DIR}/features/unig_features.csv",
         "evaluation_script": __file__,
         "ribeiro_preprocessing_script": "src/neural/ribeiro_convert.py",
+        "resnet_preprocessing_script": "scripts/22_build_signal_cache.py",
         "resnet_architecture_script": "src/neural/resnet1d.py",
+        "folds910_predict_ribeiro_script": "scripts/32_predict_ribeiro_folds.py",
+        "folds910_predict_resnet_script": "scripts/33_predict_resnet_folds.py",
+        "folds910_predict_wave_model_script": "scripts/34_predict_wave_model_folds.py",
         "wave_model_pipeline_script": r"C:\Users\physi\ecgenius-specialist-experts\ecgenius-wp5\src\ecgenius\measure\pipeline.py",
     }
     out = {}
@@ -364,11 +380,10 @@ def cmd_freeze(args):
             artifact["H"] = {"model": search.best_estimator_, "threshold": float(h_thr), "best_params": search.best_params_}
             manifest["H_best_params"][label][name] = search.best_params_
 
-            # G-lite(wave model), Ribeiro only
-            if wave_df is not None:
-                X_gl = build_matrix(wave_df, np_score, GLITE_COLS)
-                pipe, thr = frozen_lr(X_gl)
-                artifact["G_lite_wave"] = {"pipeline": pipe, "threshold": thr}
+            # G-lite(wave model), both classifiers
+            X_gl = build_matrix(wave_df, np_score, GLITE_COLS)
+            pipe, thr = frozen_lr(X_gl)
+            artifact["G_lite_wave"] = {"pipeline": pipe, "threshold": thr}
 
             path = out_dir / f"{label}_{name}.joblib"
             joblib.dump(artifact, path)
@@ -517,7 +532,7 @@ def cmd_score(args):
             boot_index_sets.append(np.concatenate([patient_to_idx[pid] for pid in sample_patients]))
 
         out = {"per_diagnosis": {}, "thresholds": {}}
-        systems_present = ["C", "E", "G", "H"] + (["G_lite_wave"] if label == "ribeiro" else [])
+        systems_present = ["C", "E", "G", "H", "G_lite_wave"]
         pooled_net_boot = {s: np.zeros(N_BOOTSTRAP) for s in systems_present}
         pooled_auprc_diff_boot = {s: [] for s in systems_present}
         pooled_fixed = {s: 0 for s in systems_present}

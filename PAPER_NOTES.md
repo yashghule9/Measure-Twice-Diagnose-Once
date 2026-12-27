@@ -904,3 +904,45 @@ Append-only log. Each entry: date, decision, reason.
   "STOP there" instruction.** Cut-offs and the equal-sensitivity
   thresholds are recorded in each `.joblib`'s artifact dict and were
   shown to Parth directly, not just referenced.
+
+- **2026-12-27 (same day, Part A of Parth's next message) - two real
+  gaps found in `frozen-v1` before any folds-9/10 work, closed without
+  touching `frozen-v1` itself:**
+  1. **ResNet + G-lite(wave) had no saved cut-off**, even though
+     `final_test_plan.md` already reports ResNet+G-lite(wave) results on
+     folds 1-8 (from the CV-based scripts 29/36, which never had this
+     restriction). Root cause: `load_fit_frame()` in
+     `scripts/31_final_test.py` only loaded wave-model measurements
+     `if label == "ribeiro"` - an arbitrary restriction left over from
+     early work, since the wave model's PR/QRS/HR readings are
+     ECG-derived, not classifier-derived, and the exact same
+     `results/03_wave_model_predictions_folds1to8.csv` applies to both.
+     Fixed by removing the restriction; `cmd_score`'s `systems_present`
+     also no longer excludes `G_lite_wave` for the ResNet.
+  2. **Checksums were missing** for the wave-delineation model's own
+     trained weights (`ecgenius-wp5/results/resunet_ludb_best.pt` -
+     previously only its pipeline *code* was checksummed, not the
+     weights that code loads), the ResNet's preprocessing
+     (`scripts/22_build_signal_cache.py`, which `scripts/33`'s own
+     signal-loading explicitly mirrors), and the three folds-9/10
+     prediction scripts (`scripts/32/33/34`) that the next part of this
+     review will actually run. 15 `input_checksums` entries now, all
+     resolved, none missing.
+  3. **Confirmed nothing old changed**: froze a fresh tag `frozen-v1.1`
+     on folds 1-8 and diff-checked every threshold against `frozen-v1`
+     directly (not just by eye) - all of A0/C/E/G/H and Ribeiro's
+     G-lite(wave) and every equal-sens threshold came back byte-
+     identical; Ribeiro's three `.joblib` files hashed identically too.
+     Only the ResNet's three `.joblib` files changed (new `G_lite_wave`
+     key added), with plausible new cut-offs (0.29-0.41).
+  4. **Tests re-run (17/17 passed)** and the **freeze+score rehearsal
+     re-run on folds 1-6/7-8** with everything above in place: every old
+     number byte-identical again (Ribeiro G net 31 [6,54], ResNet G net
+     12 [-5,28]); the new ResNet G-lite(wave) pooled net on this small
+     rehearsal slice is -5 [-13,3] - crosses zero, consistent with the
+     already-known finding that G-lite's correction does not replicate
+     on the ResNet.
+  5. **Real freeze, folds 1-8, tag `frozen-v1.1`** - `frozen-v1` was
+     **not** moved, deleted, or overwritten; both tags exist, `frozen-v1.1`
+     is the version carried forward. Nothing was scored in this step
+     either - still no test fold read, folds 9/10/Chapman still locked.
