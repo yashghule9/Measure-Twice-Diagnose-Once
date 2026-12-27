@@ -1260,3 +1260,65 @@ Append-only log. Each entry: date, decision, reason.
   - This closes the Chapman-Shaoxing work for this project, per the
     professor's fourth review: "Commit immediately, report every
     diagnosis with harm flags, AUPRC and matched cut-offs, then stop."
+
+- **2026-12-27 - Chapman post-hoc diagnostics (professor's fifth review:
+  "Diagnostic checks on Chapman. No refit, rescoring, new cut-offs or
+  fixes. The committed result stands."). Explains the already-committed
+  result; changes nothing in it.** Script: `scripts/49_chapman_diagnostics.py`.
+  Numbers: `results/49_chapman_diagnostics.json`. Full writeup:
+  `reports/16_chapman_diagnostics.md`. Re-verified `frozen-v1.2`'s
+  checksums before running, and cross-checked its own fixed/broken
+  breakdown against the committed `results/48_chapman_score.json` -
+  matched exactly.
+  - **Baseline AUROC (item 1):** A0's AUROC on Chapman is close to, or
+    (Ribeiro 1AVB) above, its PTB-XL folds-1-8 value for 1AVB and CRBBB -
+    plausible, the raw classifiers still discriminate. CLBBB AUROC drops
+    from 0.998 (PTB-XL) to ~0.90-0.89 on both classifiers - a real,
+    diagnosis-specific discrimination loss. **Likely cause, not proven:**
+    Chapman's LBBB SNOMED code (164909002) bundles true LBBB with
+    narrower-QRS fascicular-block variants, a caveat already on record in
+    `final_test_plan.md`.
+  - **Signals (item 2):** Einthoven/Goldberger identities (aVR/aVL/aVF
+    from I/II) hold almost perfectly in both a 1,000-record Chapman
+    sample and a 1,000-record PTB-XL folds-1-8 sample (corr >0.999 in
+    both) - no lead-order or polarity bug in either dataset, ruling that
+    out as an explanation. Chapman's precordial leads (V2-V6) run 10-30%
+    higher in amplitude than PTB-XL's, and its signals are measurably
+    noisier (relative RMSE on the identity check 1.6-2.5% vs PTB-XL's
+    0.4-0.5%) - a real device/population difference, though not one that
+    feeds G-lite's inputs (PR/QRS/HR) directly.
+  - **Measurements (item 3):** the expected clinical direction holds in
+    both datasets for every diagnosis (PR longer in 1AVB, QRS wider in
+    RBBB/LBBB) - the rule's premise is not violated on Chapman. But the
+    baselines differ: Chapman's non-1AVB PR median is 160ms vs PTB-XL's
+    174ms; Chapman's CLBBB-positive QRS median is 164ms vs PTB-XL's
+    190ms. **Likely cause, not proven:** G-lite(wave)'s PTB-XL-fit
+    decision boundary, built on PTB-XL's measurement scale, plausibly
+    misplaces on Chapman's shifted scale even though the clinical
+    direction is unchanged - this is reasoned, not independently
+    confirmed (would need a refit-on-Chapman ablation, which
+    `configs/chapman_decision_rule.yaml`'s `not_included` clause forbids).
+  - **Exclusions (item 4):** the 1,786 excluded records were not
+    disproportionately diagnosis-positive - loss rates were 1.49% (1AVB),
+    0.62% (CRBBB), 0.83% (CLBBB), all at or below the overall 3.96%
+    exclusion rate. Ruled out as an explanation.
+  - **Labels (item 5):** Chapman's prevalence is lower than PTB-XL's for
+    all three diagnoses, most severely CLBBB (0.55% vs 2.46%, 4.5x lower)
+    - mechanically lowers achievable AUPRC at matched discrimination,
+    independent of any real degradation.
+  - **Where it failed (item 6), the strongest finding:** decomposing the
+    already-known fixed/broken totals into missed-case vs false-alarm
+    counts shows, for ResNet, **zero** previously-missed 1AVB or CRBBB
+    cases were ever caught - its entire positive net on both of its
+    net-positive diagnoses is false-alarm removal (302 and 165 cases)
+    bought with 105 and 42 newly-missed true cases. This is a direct,
+    proven count, not an inference from aggregate metrics, and it
+    confirms the "sensitivity-for-specificity trade, not a discrimination
+    gain" framing already used for ResNet in `reports/15`. Ribeiro's
+    dominant failure term (1AVB, net -151) breaks in both directions at
+    once (113 new misses AND 182 new false alarms), unlike ResNet's
+    one-directional trade.
+  - The committed FAILURE/SUCCESS-as-cutoff-trade verdicts in
+    `reports/15` are unchanged by this report. Per the professor's
+    instruction and `configs/chapman_decision_rule.yaml`, nothing is
+    refit, rescored, or re-cut from this analysis.
