@@ -729,3 +729,21 @@ Append-only log. Each entry: date, decision, reason.
   hyperparameter, threshold, or design was changed by any of this - folds
   9, 10 and Chapman remain locked, and the `frozen-v1` tag is still
   **not** created.
+
+- **2026-12-27: Chapman 5-record file-reading test run, passed - the
+  dataset is on this machine after all, found under the original
+  (read-only) `ECGenius-Ontology-CDSS` project, not downloaded fresh.**
+  The Phase 0 inventory's 4,447-record count
+  (`ECGenius-Ontology-CDSS/data/raw/physionet_test_set`) is confirmed
+  real and in the expected format. 5 records, chosen by a fixed seed (42,
+  not by hand), copied into this repo's own `data/raw/chapman_sample/`
+  and read with `wfdb` (`scripts/35_chapman_file_read_test.py`): all 5
+  pass every check - fs 500, 5000 samples (10s), 12 leads in exactly
+  PTB-XL's own order, units mV, gain 1000/mV with baseline 0 (same
+  convention as PTB-XL's `.dat` files), and fs already equal to the wave
+  model's `TRAINED_FS` (no resampling needed). No `#Dx` field was read, no
+  measurement or classifier was run, per Parth's explicit instruction -
+  file reading only. This upgrades the "blocked" item in the previous
+  entry's Chapman section to **done**; `final_test_plan.md` updated
+  accordingly. Folds 9, 10 and Chapman scoring remain untouched; no freeze
+  was run, no tag created.

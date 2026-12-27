@@ -287,6 +287,14 @@ still not unlocked, `frozen-v1` still not created):
       correction logged in `PAPER_NOTES.md`, append-only).
 - `frozen-v1` tag still **not created**; folds 9, 10 and Chapman still
   locked - nothing scored.
+- [x] Chapman 5-record file-reading test run and passed
+      (`scripts/35_chapman_file_read_test.py`) - the 4,447-record Phase 0
+      inventory was found at `ECGenius-Ontology-CDSS/data/raw/physionet_test_set`
+      (read-only source); 5 records (fixed seed 42) copied into
+      `data/raw/chapman_sample/` and read with `wfdb`. All pass: fs 500,
+      5000 samples, PTB-XL's own lead order, mV units, gain 1000/baseline
+      0, fs already == the wave model's `TRAINED_FS`. No `#Dx`, no
+      measurement, no classifier run - file reading only.
 
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -

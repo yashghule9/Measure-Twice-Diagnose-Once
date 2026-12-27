@@ -476,14 +476,20 @@ resolution") - the real downloaded header is what this plan follows,
 flagged here as a real inconsistency in the source's own documentation,
 not as an error in this write-up.
 
-**Reading 5 records, without looking at labels or predictions - not yet
-executable.** No Chapman signal data exists on this machine yet (confirmed
-by searching for it - no local files found). This test cannot be run
-until the dataset (or a 5-record sample of it) is downloaded - reported
-here as **blocked**, not skipped or assumed to pass. It must be run and
-its result recorded before any Chapman scoring happens, per this plan's
-own "test each [script]... by reproducing saved predictions" standard for
-every other folds-9/10 script above.
+**Reading 5 records, without looking at labels or predictions - done,
+passed.** The Phase 0 inventory already found 4,447 Chapman-Shaoxing/
+Ningbo records at `ECGenius-Ontology-CDSS/data/raw/physionet_test_set`
+(read-only source) - 5 were copied (fixed seed 42, not by hand) into this
+repo's own `data/raw/chapman_sample/` (gitignored, same convention as
+every other raw dataset here) and read with `wfdb`
+(`scripts/35_chapman_file_read_test.py`). All 5 passed every check: fs ==
+500, sig_len == 5000 (10 s), 12 leads in PTB-XL's own order, units mV,
+gain 1000/mV with baseline 0 (same convention as PTB-XL's own `.dat`
+files), `p_signal` shaped `(5000, 12)`, and fs already equal to the wave
+model's `TRAINED_FS` (no resampling needed). No `#Dx` field was read, and
+no measurement or classifier was run - file reading only, confirming the
+unit/lead-order/resampling write-up above against real files, not just
+the downloaded header checked earlier.
 
 ## Dress rehearsal (software test, not a result)
 
