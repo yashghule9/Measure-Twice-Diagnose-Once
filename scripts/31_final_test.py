@@ -55,6 +55,85 @@ np.random.seed(42)
 RIBEIRO_CSV = "results/10_ribeiro_predictions_folds1to9.csv"
 RESNET_CSV = "results/23_resnet_oof_predictions_folds1to8.csv"
 WAVE_CSV = "results/03_wave_model_predictions_folds1to8.csv"
+# Folds 9/10 sources: generated for real by scripts/32, 33, 34 (the
+# tested extension scripts), not present (or not present in full, for
+# Ribeiro's fold 9 only) in the folds-1-8(-9) files above. Picked by
+# load_fit_frame whenever 9 or 10 is in the requested folds - using the
+# old files for a 9/10 request would silently drop fold 10 entirely
+# (RIBEIRO_CSV's name says folds1to9, not folds1to10) or score against
+# a training-time file that was never meant to cover folds 9/10 at all.
+RIBEIRO_CSV_910 = "results/32_ribeiro_predictions_folds910.csv"
+RESNET_CSV_910 = "results/33_resnet_predictions_folds910.csv"
+WAVE_CSV_910 = "results/34_wave_model_predictions_folds910.csv"
+# Known PTB-XL fold sizes (professor's third review, 2026-12-27, item 3):
+# checked against every folds-9/10 source, not just one. Module-level, not
+# a literal inside the check function, so a test harness can point them at
+# a different, self-consistent value for a synthetic (non-fold-9/10) input
+# without touching the real check used for the real run.
+FOLD9_EXPECTED_N = 2183
+FOLD10_EXPECTED_N = 2198
+
+
+class SourceIntegrityError(Exception):
+    pass
+
+
+def verify_source_integrity(source_name, sub, folds):
+    """Stops the run if this one source (Ribeiro/ResNet/wave predictions,
+    all of which carry their own strat_fold column) doesn't look like
+    exactly what it should for the requested folds: no duplicate ecg_id,
+    and - whenever fold 9 or 10 is requested - exactly the known PTB-XL
+    fold size for each of them. Raises, not just logs - a failed check
+    here must stop the run, not be noticed afterward."""
+    if not sub.index.is_unique:
+        dupes = sub.index[sub.index.duplicated()].unique().tolist()
+        raise SourceIntegrityError(f"{source_name}: duplicate ecg_id in loaded rows: {dupes[:10]}")
+    if 9 in folds:
+        n9 = int((sub["strat_fold"] == 9).sum())
+        if n9 != FOLD9_EXPECTED_N:
+            raise SourceIntegrityError(f"{source_name}: fold 9 has {n9} records, expected {FOLD9_EXPECTED_N}")
+    if 10 in folds:
+        n10 = int((sub["strat_fold"] == 10).sum())
+        if n10 != FOLD10_EXPECTED_N:
+            raise SourceIntegrityError(f"{source_name}: fold 10 has {n10} records, expected {FOLD10_EXPECTED_N}")
+
+
+def verify_coverage(source_name, required_ids, available_index):
+    """Stops the run if a join is about to silently invent 'missing' data
+    for an id that was never in the source at all (reindex() does not
+    raise on this by itself - it just produces NaN, indistinguishable
+    from a genuinely missing measurement). Use for sources that are
+    specifically generated for exactly the requested ids (predictions,
+    PTB-XL's own metadata) - NOT for Uni-G, which is a third-party table
+    already documented to be missing a handful of records entirely
+    (final_test_plan.md: "4 records already known to be absent from
+    Uni-G's output entirely" on folds 1-8) - see verify_bounded_coverage."""
+    missing = set(required_ids) - set(available_index)
+    if missing:
+        raise SourceIntegrityError(
+            f"{source_name}: {len(missing)} requested ecg_id(s) are completely absent from this "
+            f"source (not just missing a value) - a join would silently invent NaN for them. "
+            f"Example ids: {sorted(missing)[:10]}"
+        )
+
+
+def verify_bounded_coverage(source_name, required_ids, available_index, max_missing_frac=0.01):
+    """Like verify_coverage, but allows the known, already-documented
+    small gap in a third-party source (Uni-G) instead of treating every
+    absence as a join bug. Still stops the run if the gap is far bigger
+    than the known ~0.02% background rate (folds 1-8) would predict -
+    that would mean something new and wrong, not the same known gap."""
+    missing = set(required_ids) - set(available_index)
+    frac = len(missing) / len(required_ids) if len(required_ids) else 0.0
+    print(f"  {source_name}: {len(missing)}/{len(required_ids)} ({frac*100:.3f}%) ids "
+          f"completely absent from source (reported as missing, not dropped - reindex "
+          f"keeps every requested row regardless).")
+    if frac > max_missing_frac:
+        raise SourceIntegrityError(
+            f"{source_name}: {len(missing)}/{len(required_ids)} ({frac*100:.3f}%) ids completely "
+            f"absent - far above the known ~0.02% background rate from folds 1-8. "
+            f"Example ids: {sorted(missing)[:10]}"
+        )
 PTBXL_DIR = "data/raw/ptbxl"
 PTBXLPLUS_DIR = "data/raw/ptbxlplus"
 FREEZE_DIR = Path("results/freeze")
@@ -196,11 +275,21 @@ def load_fit_frame(label, folds):
     labels (fixed 2026-12-27: an earlier version loaded them for Ribeiro
     only, leaving the ResNet with no G_lite_wave artifact even though
     final_test_plan.md reports ResNet+G-lite(wave) on folds 1-8)."""
-    neural_csv = RIBEIRO_CSV if label == "ribeiro" else RESNET_CSV
+    folds9or10 = (9 in folds) or (10 in folds)
+    if folds9or10:
+        neural_csv = RIBEIRO_CSV_910 if label == "ribeiro" else RESNET_CSV_910
+    else:
+        neural_csv = RIBEIRO_CSV if label == "ribeiro" else RESNET_CSV
     preds = pd.read_csv(neural_csv, index_col="ecg_id")
     sub = filter_folds(preds, folds, allow_fold9=(9 in folds), allow_fold10=(10 in folds))
-    meta = load_metadata(PTBXL_DIR).loc[sub.index]
+    verify_source_integrity(f"{label}_neural_predictions", sub, folds)
+
+    meta_full = load_metadata(PTBXL_DIR)
+    verify_coverage("ptbxl_metadata (label IDs)", sub.index, meta_full.index)
+    meta = meta_full.loc[sub.index]
+
     unig_full = load_source(PTBXLPLUS_DIR, "unig")
+    verify_bounded_coverage("unig_features", sub.index, unig_full.index)
     all_cols = sorted(set(G_COLS) | set(sum(ONTOLOGY_FEATURES.values(), [])))
     cols = {}
     for col in all_cols:
@@ -209,7 +298,17 @@ def load_fit_frame(label, folds):
         cols[f"{col}_missing"] = np.isnan(vals).astype(int)
     unig = pd.DataFrame(cols, index=sub.index)
 
-    wave = pd.read_csv(WAVE_CSV, index_col="ecg_id").reindex(sub.index)
+    wave_raw = pd.read_csv(WAVE_CSV_910 if folds9or10 else WAVE_CSV, index_col="ecg_id")
+    if folds9or10:
+        # Only the _910 file carries its own strat_fold column (the
+        # folds-1-8 wave CSV predates that and is never used for a 9/10
+        # request anyway) - the exact-count check applies here too.
+        verify_source_integrity("wave_model_predictions", wave_raw, folds)
+    elif not wave_raw.index.is_unique:
+        dupes = wave_raw.index[wave_raw.index.duplicated()].unique().tolist()
+        raise SourceIntegrityError(f"wave_model_predictions: duplicate ecg_id in loaded rows: {dupes[:10]}")
+    verify_coverage("wave_model_predictions", sub.index, wave_raw.index)
+    wave = wave_raw.reindex(sub.index)
     hr_wave = np.where(wave["rr_ms"].to_numpy() > 0, 60000.0 / wave["rr_ms"].to_numpy(), np.nan)
     wave_vals = {"PR_Int_Global": wave["pr_ms"].to_numpy(), "QRS_Dur_Global": wave["qrs_ms"].to_numpy(), "HR__Global": hr_wave}
     wave_df = pd.DataFrame(index=sub.index)
@@ -506,12 +605,21 @@ def cmd_score(args):
 
     checks = []
     examples = []
+    label_ecg_id_sets = {}
     report = {"tag": args.tag, "fit_folds": manifest["fit_folds"], "test_folds": list(test_folds)}
     for label in ["ribeiro", "resnet"]:
         print(f"[score:{label}] test_folds={test_folds}", flush=True)
         sub, meta, unig_test, wave_test = load_fit_frame(label, test_folds)
         _, fit_meta, _, _ = load_fit_frame(label, tuple(manifest["fit_folds"]))
         neural_cols = {"1dAVb": "1dAVb", "RBBB": "RBBB", "LBBB": "LBBB"}
+        label_ecg_id_sets[label] = set(sub.index)
+        if len(label_ecg_id_sets) > 1:
+            sets = list(label_ecg_id_sets.values())
+            mismatch = sets[0].symmetric_difference(sets[-1])
+            if mismatch:
+                print(f"REFUSING: ribeiro and resnet cover different ecg_id sets "
+                      f"({len(mismatch)} ids differ). Refusing to score.", file=sys.stderr)
+                sys.exit(1)
 
         patient_overlap = int(len(set(fit_meta["patient_id"]) & set(meta["patient_id"])))
         if patient_overlap:

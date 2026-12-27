@@ -8,8 +8,8 @@
     5,
     6
   ],
-  "created_at": "2026-12-27T09:27:59.919112+00:00",
-  "git_commit": "33b6fdaece57735e32afa2d65b787c71a598ff2c",
+  "created_at": "2026-12-27T10:29:06.724816+00:00",
+  "git_commit": "6138d5777397fd34244ad2d834e33e918d38013a",
   "package_versions": {
     "numpy": "2.3.1",
     "pandas": "2.3.1",
@@ -46,7 +46,7 @@
     },
     "evaluation_script": {
       "path": "C:\\Users\\physi\\Measure-Twice-Diagnose-Once\\scripts\\31_final_test.py",
-      "sha256": "6c8743705d6aa984cb9cbb74f99ef09dfb0d3d144804d2aa90df603c69e3a38b"
+      "sha256": "890bf7c4613f16d0850e55c1a6a35b67f917b9050ca8a03e07026ee3d3aeab46"
     },
     "ribeiro_preprocessing_script": {
       "path": "src/neural/ribeiro_convert.py",

@@ -349,6 +349,44 @@ final result), not just the fixed one with the earlier one erased. This
 makes a fix visible as a fix, not as a second, unexplained attempt at the
 same test.
 
+### Bug found 2026-12-27, after folds 9/10 were unlocked, before any score
+
+**What**: `load_fit_frame()` in `scripts/31_final_test.py` still read the
+folds-1-8(-9) prediction files (`RIBEIRO_CSV`/`RESNET_CSV`/`WAVE_CSV`)
+unconditionally, with no routing to the new folds-9/10 prediction files
+produced by scripts 32/33/34. `RIBEIRO_CSV` is named `..._folds1to9.csv`
+and carries no fold-10 rows at all; the ResNet/wave CSVs are the folds-1-8
+training-time files. A real `score --test-folds 9,10` run would have
+failed outright or silently scored against the wrong data - this is
+exactly the "wrong column read" / "row silently dropped" category in
+"What counts as a real bug after the freeze" above.
+
+**When found**: after folds 9/10 had already been unlocked for real
+(scripts 32/33/34 run with `--allow-fold9 --allow-fold10`, producing the
+three folds-9/10 prediction files, with row-count/overlap/missingness
+sanity checks passed) and before any `score --test-folds 9,10` call was
+made.
+
+**No fold 9 or 10 score, metric, label comparison, plot, or summary of
+prediction quality was ever produced or viewed** - confirmed in writing
+to Parth before any fix was discussed, and true at every point up to and
+including this entry.
+
+**Process note**: the fix was written before pausing to tell Parth, which
+is itself a violation of the bug rule above - caught while writing the
+fix, by re-reading this rule. Work stopped immediately (nothing beyond
+the fix text and a syntax check existed at that point); Parth was told,
+and gave a decision to accept the fix, conditioned on a specific list of
+checks (written no-score confirmation, a diff restricted to file-selection
+logic plus new integrity checks, hard stops on record counts/duplicate-
+missing-extra ecg_id/join drops/cross-source id mismatches, a synthetic
+routing test using relabeled already-unlocked fold-7/8 data reproducing
+the real rehearsal exactly, a sweep for other fixed-fold assumptions, and
+confirmation that every frozen threshold is unchanged under a new tag).
+All of these passed; recorded in full in `PAPER_NOTES.md` (2026-12-27
+entry) and frozen as `frozen-v1.2` (`frozen-v1` and `frozen-v1.1` kept,
+not moved or overwritten).
+
 ## Success and failure, stated in advance
 
 **Main success criterion: pooled NET of G vs A0 has a 95% interval entirely

@@ -946,3 +946,67 @@ Append-only log. Each entry: date, decision, reason.
      **not** moved, deleted, or overwritten; both tags exist, `frozen-v1.1`
      is the version carried forward. Nothing was scored in this step
      either - still no test fold read, folds 9/10/Chapman still locked.
+
+- **Bug found after folds 9/10 were unlocked, before any score was run: `cmd_score`
+  had no routing to the new folds-9/10 prediction files.** Timeline, exactly as it
+  happened:
+  1. Professor's third review approved Part A (above) and gave a GO for Part B:
+     unlock folds 9/10, run the tested prediction scripts, sanity-check, score once,
+     commit immediately, no reruns.
+  2. Folds 9/10 were unlocked for real: `scripts/32/33/34` were run with
+     `--folds 9,10 --allow-fold9 --allow-fold10`, producing
+     `results/32_ribeiro_predictions_folds910.csv`,
+     `results/33_resnet_predictions_folds910.csv`,
+     `results/34_wave_model_predictions_folds910.csv` (4,381 rows each: 2,183 fold 9 +
+     2,198 fold 10). Row counts, ecg_id overlap between the three files, and missing
+     values were all checked and passed - **no score, metric, label comparison, plot
+     or summary of prediction quality was computed or viewed at this point or at any
+     point after it, until the real score run described below.**
+  3. While preparing to run `cmd_score --test-folds 9,10`, it was noticed that
+     `load_fit_frame()` still hardcoded `RIBEIRO_CSV`/`RESNET_CSV`/`WAVE_CSV` - the
+     folds-1-8(-9) files - regardless of which folds were requested. For a folds-9/10
+     request this would have silently used the wrong file: `RIBEIRO_CSV` is named
+     `..._folds1to9.csv` and has no fold-10 rows at all, and the ResNet/wave CSVs are
+     the folds-1-8 training-time files, never meant to cover folds 9/10. A real score
+     run would have failed outright (fold 10 missing) or, worse, could have silently
+     scored against incomplete/wrong data.
+  4. **Process error**: the fix for this (new `RIBEIRO_CSV_910`/`RESNET_CSV_910`/
+     `WAVE_CSV_910` constants, selected by a `folds9or10` flag) was written before
+     stopping to tell Parth - this violates `final_test_plan.md`'s explicit rule that
+     any bug found during or after folds 9/10 are unlocked must stop work and get
+     Parth's decision before any fix or rerun. Caught by re-reading that rule while
+     writing the fix. Work stopped immediately: no score had been run, no refreeze
+     had been done, only the fix itself (and a syntax check) existed at that point.
+     This was reported to Parth as an own process violation, with explicit written
+     confirmation that no fold-9/10 score/label comparison/plot/summary had been
+     produced or seen.
+  5. **Parth's decision**: fix accepted, specifically because no fold 9/10 score had
+     been calculated or seen, conditioned on: written confirmation of the above;
+     a full diff of `scripts/31_final_test.py` since `frozen-v1.1` touching only file
+     selection and new checks; hard stops for wrong record counts (2,183/2,198),
+     duplicate/missing/extra ecg_id, dropped/added join rows, and Ribeiro/ResNet/
+     wave/Uni-G/label ecg_id-set mismatches; a synthetic routing test (relabel already-
+     unlocked fold-7/8 rows as pretend fold 9/10, reuse the already-trusted
+     `rehearsal_f1to6` artifacts, confirm the result reproduces the real folds-7/8
+     rehearsal exactly, and confirm a deliberately-dropped row is caught and stops
+     the run); a sweep of the rest of the script for any other fixed-fold assumption;
+     and confirmation that every frozen threshold is unchanged, under a new tag
+     `frozen-v1.2` (keeping `frozen-v1` and `frozen-v1.1`).
+  6. All of the above were done and verified: `verify_source_integrity`,
+     `verify_coverage`, `verify_bounded_coverage` (the last one specifically because
+     a hard zero-tolerance check on Uni-G's known, already-documented small missing-
+     record gap - not a bug - would have wrongly stopped every run; see
+     `final_test_plan.md`'s "4 records already known to be absent from Uni-G's output
+     entirely") and a cross-label ecg_id-set check were added; `scripts/42_test_folds910_routing.py`
+     reproduced the real folds-7/8 rehearsal exactly from synthetic fold-9/10-labeled
+     fold-7/8 data, and separately confirmed a dropped row raises `SourceIntegrityError`
+     and stops the run; 17/17 tests passed; the freeze+score rehearsal (folds 1-6/7-8)
+     was re-run and every number matched every prior rehearsal run exactly; froze a
+     fresh tag `frozen-v1.2` on folds 1-8 and confirmed, by direct byte comparison (not
+     just by eye), that all 6 `.joblib` artifacts (every threshold, equal-sensitivity
+     cut-off, and hyperparameter for both classifiers) are byte-identical to
+     `frozen-v1.1`, and that every `input_checksums` entry except the evaluation
+     script itself (which necessarily changed, since it contains the fix) is
+     unchanged. `frozen-v1` and `frozen-v1.1` were not moved, deleted, or overwritten.
+  7. Folds 9/10 remain unlocked (as authorized) but, as of this entry, still
+     unscored - no `cmd_score --test-folds 9,10` run has happened yet.
