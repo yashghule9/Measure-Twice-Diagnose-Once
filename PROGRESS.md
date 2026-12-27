@@ -150,23 +150,32 @@ any run (commit before training, per project discipline).
       ResNet's OOF predictions, same code/settings as `reports/12` — blocked
       on training finishing.
 - [x] Chapman readiness, folds 1-8 only, Chapman data not touched -
-      `scripts/24_chapman_readiness.py`, `results/24_chapman_readiness.json`.
+      `scripts/24_chapman_readiness.py` + `scripts/25_same_tool_and_bias.py`,
+      `results/24_chapman_readiness.json`, `results/25_same_tool_and_bias.json`.
       Wave model covers 3 of G's 9 inputs (PR, QRS, HR-from-RR; no V1/V6).
-      G-lite's gain does NOT survive a Uni-G→wave-model source swap at a
-      fixed threshold (NET negative for all three diagnoses) — readiness
-      **not confirmed**. SBRAD's 47ms RR MAE traced to a 6.9% subset of
-      records where the wave model over-counts beats, not simple 2x/0.5x
-      miscounting.
+      A cross-source swap (fit on Uni-G, score with the wave model) fails
+      badly (pooled NET −186); the **same-tool test** (fit and score both
+      with the wave model) passes the pre-registered
+      `configs/chapman_decision_rule.yaml` pass mark — pooled NET 79
+      [41, 119], entirely above zero. **G-lite is used on Chapman**, refit
+      on Chapman's own tool. Root cause of the swap failure: PR's
+      wave-minus-UniG bias flips sign between NORM (+19ms) and 1AVB
+      (−19ms); QRS's bias is large but stable across diagnoses.
+      SBRAD's over-counted beats confirmed by direct plotting (10 records,
+      `results/27_overcounted_plots/`) as mostly the wave model flagging a
+      T-wave as a second QRS; a per-record "amplitude < 40% of the record's
+      own max peak" quality-check proposed (not yet applied, awaiting Parth).
 - [x] `final_test_plan.md` revised: main success criterion is now pooled
       NET(G vs A0) 95% interval above zero (G already clears this on folds
       1-8: 150 [103, 196]); the 2-to-1 ratio is stated as the earlier gate's
       mark, not re-imposed; Ribeiro stated as the main classifier, ResNet as
-      second; Chapman section states G-lite will be used and its label
-      mapping to Chapman's SNOMED vocabulary (not yet verified against
-      Chapman's own label file).
+      second; Chapman section states G-lite is used (same-tool test passed)
+      and its label mapping to Chapman's SNOMED vocabulary, verified against
+      Chapman's own `ConditionNames_SNOMED-CT.csv` (1AVB exact; CRBBB/CLBBB
+      map to Chapman's generic RBBB/LBBB, no complete/incomplete split there).
 - [x] `PAPER_NOTES.md` updated: training script rewrite, Chapman readiness
-      result, SBRAD RR finding, and why H beat G in `reports/09` but not in
-      `reports/12`.
+      (both tests), bias/spread root cause, SBRAD beat-plotting finding, and
+      why H beat G in `reports/09` but not in `reports/12`.
 
 ## Later phases
 - [ ] Phase 5/final test (plan drafted in `final_test_plan.md`, not run -

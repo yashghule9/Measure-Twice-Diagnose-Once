@@ -423,3 +423,63 @@ Append-only log. Each entry: date, decision, reason.
   flexibility - tuned by nested grid search on this same ~13-17k-row,
   imbalanced, 8-outer-fold data - adds instability rather than signal, so G
   matches or beats H on every diagnosis and pooled.
+
+- **2026-12-27: same-tool G-lite test (fit AND scored with the wave model's
+  own measurements) passes the pre-registered Chapman decision rule -
+  this reframes, not reverses, the earlier readiness finding.**
+  `scripts/25_same_tool_and_bias.py` / `results/25_same_tool_and_bias.json`.
+  Matching the measuring tool, not a new method: G-lite (PR, QRS, heart
+  rate) was already defined in `results/24_chapman_readiness.json`; this
+  just fits and scores it with one consistent source instead of mixing two.
+  Pooled NET(G-lite-on-wave-model vs A0) = 79, 95% CI **[41, 119]**, clearing
+  `configs/chapman_decision_rule.yaml`'s pre-registered pass mark (entirely
+  above zero) - better than G-lite-on-Uni-G's own pooled NET (56 [14, 99]).
+  Per diagnosis: 1AVB 27 [−3, 56] (crosses zero, same hardest-diagnosis
+  pattern as everywhere else), CRBBB 19 [3, 35], CLBBB 33 [15, 52]. The
+  earlier cross-source swap (fit on Uni-G, scored with the wave model) still
+  fails badly (pooled NET −186 [−238, −131]) and is **kept in the paper**
+  exactly as instructed - it is evidence that a model must be fit and scored
+  on the same measurement source, not evidence that the source itself is
+  unusable. Per the decision rule, **G-lite is used on Chapman**, refit on
+  whatever measurement tool Chapman actually uses there - never the
+  Uni-G-fitted coefficients.
+
+- **2026-12-27: why the cross-source swap fails - PR's bias flips sign
+  between NORM and 1AVB; QRS's bias is large but stable.** Same script.
+  Wave-model-minus-Uni-G, folds 1-8: QRS bias is +26 to +38 ms across every
+  group (NORM, 1AVB, CRBBB, CLBBB) - a roughly constant shift. PR is not
+  stable: +18.8 ms in NORM but **−18.5 ms in 1AVB** - the wave model reads
+  PR *longer* than Uni-G in the negative class and *shorter* in the positive
+  class, a sign flip no model calibrated on Uni-G's scale can survive. This
+  is the specific mechanism behind 1AVB's much worse cross-source NET (−140)
+  compared to CRBBB's (−12) or CLBBB's (−34), whose bias is QRS-driven and
+  stable.
+
+- **2026-12-27: SBRAD's over-counted beats are mostly the wave model
+  flagging a T-wave as a second QRS, confirmed by direct inspection, not
+  just inferred from RR statistics - but not in every case.**
+  `scripts/26_pick_overcounted_sbrad.py`, `scripts/27a_delineate_overcounted.py`,
+  `scripts/27b_plot_overcounted.py`, `results/27_overcounted_plots/`. A
+  "beat" in the wave model (`ecgenius-wp5`) is one QRS segment the ResUNet
+  classifies in lead II, after only a 200ms-refractory-period cleanup - no
+  other plausibility check exists. Re-running the model on 10 of the 35
+  over-counted SBRAD records and plotting lead II with every detected QRS
+  peak marked: most (e.g. ecg_id 10300, 15477) show a clear, regular pattern
+  of true QRS - low-amplitude secondary detection - true QRS - low-amplitude
+  secondary detection, the secondary one sitting where the T-wave (or
+  possibly a prominent U-wave) falls, roughly doubling the count. One of the
+  ten (ecg_id 21541) looks different: evenly spaced, similar-amplitude
+  detections at a non-bradycardic rate (~72 bpm) with no clear true/false
+  split - more consistent with a label/rate mismatch (PTB-XL's SBRAD call
+  may be low-likelihood or borderline for that record) than a wave-model
+  detection error.
+  Quantitatively, a per-record "amplitude < 40% of that record's own largest
+  detected peak" check flags the right beats in every visually-checked
+  example, including the worst case (10300: 11 of 17 detections flagged,
+  matching the visual count of spurious T-wave detections exactly) - a
+  simpler "RR interval < 60% of the record's own median RR" check also
+  works but misses records where the false detections alternate regularly
+  with true ones (e.g. 15477), since alternation keeps both RR values near
+  the median. Proposed to Parth, not yet applied to any result
+  (`final_test_plan.md`/chat record has the exact proposal and its measured
+  catch rate on these 10 examples).

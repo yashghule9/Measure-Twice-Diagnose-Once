@@ -140,27 +140,53 @@ this project already has produces only PR, QRS and a derivable heart rate -
 not the V1/V6 amplitude measurements full G needs (`results/24_chapman_readiness.json`'s
 coverage table). So only **G-lite** (PR, QRS, heart rate; full G cannot be
 run on Chapman at all without a different measurement source for V1/V6).
-The folds-1-8 readiness check (same file) found G-lite's gain does **not**
-survive a straight swap from Uni-G to the wave model's measurements at a
-fixed operating point: NET goes negative for all three diagnoses (1AVB
-−140, CRBBB −12, CLBBB −34) when G-lite's Uni-G-fitted model and threshold
-are applied to wave-model inputs, even though its AUPRC ranking partially
-survives (CRBBB +0.052, CLBBB +0.021 vs A0; 1AVB −0.020). **Chapman readiness
-is not confirmed.** Whatever measurement tool is chosen for Chapman (step 2
-below), G-lite must be refit and re-thresholded on that tool's own
-measurement scale before being trusted there - the Uni-G-fitted coefficients
-and threshold cannot be carried over as-is.
 
-**Label mapping, G-lite's three diagnoses to Chapman's own vocabulary**
-(Chapman-Shaoxing labels rhythms/conditions by SNOMED CT code, not PTB-XL's
-SCP codes): 1AVB maps to 1st-degree AV block (SNOMED 270492004); CRBBB to
-(complete) right bundle branch block (SNOMED 59118001 / 713427006); CLBBB to
-(complete) left bundle branch block (SNOMED 164909002 / 733534002). **Stated
-as a plan, not yet verified against Chapman's actual label file** - this
-project has not opened any Chapman data (per CLAUDE.md), so these codes are
-the standard public mapping and must be checked against Chapman's own
-`ConditionNames.csv`/label file for exact SNOMED-code matches before the
-run, not assumed correct from this plan alone.
+Two different tests were run on folds 1-8 (`results/24_chapman_readiness.json`,
+`results/25_same_tool_and_bias.json`), and they disagree, for a reason that
+is itself the finding: **a cross-source swap** (fit G-lite on Uni-G, score
+it with the wave model's values, same model and threshold) fails badly -
+NET goes negative for all three diagnoses (1AVB −140, CRBBB −12, CLBBB −34).
+**The same-tool test** (fit G-lite AND score it using *only* the wave
+model's own measurements, same leave-one-fold-out as every other system)
+does not fail - pooled NET(G-lite-on-wave-model vs A0) = 79, 95% CI
+[41, 119], entirely above zero, beating G-lite-on-Uni-G's own pooled NET
+(56 [14, 99]). Per diagnosis: 1AVB 27 [−3, 56] (crosses zero individually,
+same hardest-diagnosis pattern seen everywhere else in this project), CRBBB
+19 [3, 35], CLBBB 33 [15, 52]. Per `configs/chapman_decision_rule.yaml`,
+pre-registered before this test ran: **the pass mark is met - G-lite is
+used on Chapman**, refit on whatever measurement tool Chapman actually uses
+(step 2 below) with that tool's own coefficients and threshold - never the
+Uni-G-fitted ones. The lesson is not "the measurement tool is unusable," it
+is "a model must be fit and scored with the same measurement source" -
+ordinary, expected behavior for any statistical model, logged in
+`PAPER_NOTES.md` as confirming the tool matches, not as a new method.
+
+Why the cross-source swap specifically fails is in `results/25_same_tool_and_bias.json`'s
+bias/spread table: QRS has a large but *stable* wave-minus-UniG bias
+(+26 to +38 ms across NORM/1AVB/CRBBB/CLBBB) - a roughly constant shift a
+cross-source model tolerates reasonably well. PR does not: wave reads PR
+**longer** than Uni-G in NORM (+18.8 ms) but **shorter** in 1AVB (−18.5 ms) -
+a sign flip between the negative and positive class that a model calibrated
+on Uni-G's scale cannot survive, which is why 1AVB's cross-source NET (−140)
+is far worse than CRBBB's or CLBBB's.
+
+**Label mapping, G-lite's three diagnoses to Chapman's own vocabulary -
+verified against Chapman's own label file** (not signals, not any model
+result): `ConditionNames_SNOMED-CT.csv` on the dataset's own PhysioNet page
+(`physionet.org/content/ecg-arrhythmia/1.0.0/`), fetched and read in full.
+1AVB maps exactly - Chapman's own acronym is literally `1AVB` ("1 degree
+atrioventricular block", SNOMED 270492004). CRBBB maps to Chapman's `RBBB`
+("right bundle branch block", SNOMED 59118001) - **not an exact match**:
+Chapman's vocabulary has no separate complete/incomplete RBBB code, so this
+single label may include incomplete RBBB cases our CRBBB does not. CLBBB
+maps to Chapman's `LBBB` (SNOMED 164909002) - same caveat, and Chapman
+additionally lists `LBBBB` ("left back bundle branch block") and `LFBBB`
+("left front bundle branch block") at that *same* code, which look like
+fascicular-block variants folded into the same SNOMED code, not true LBBB
+subtypes - worth a second look before the Chapman run, not resolved here.
+The earlier draft of this mapping listed alternate codes (713427006,
+733534002) that do **not** appear in Chapman's own file at all - corrected
+here after checking, per CLAUDE.md's "never invent results."
 
 Only after the folds-9+10 test is scored and reported:
 
