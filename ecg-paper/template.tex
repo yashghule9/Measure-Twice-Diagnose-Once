@@ -1,0 +1,305 @@
+% -*- Mode:TeX -*-
+% LaTeX template for CinC papers                   v 1.1a 22 August 2010
+%
+% To use this template successfully, you must have downloaded and unpacked:
+%       http://www.cinc.org/authors_kit/papers/latex.tar.gz
+% or the same package in zip format:
+%       http://www.cinc.org/authors_kit/papers/latex.zip
+% See the README included in this package for instructions.
+%
+% If you have questions, comments or suggestions about this file, please
+% send me a note!  George Moody (george@mit.edu)
+%
+\documentclass[twocolumn]{cinc}
+\usepackage{graphicx}
+\begin{document}
+\bibliographystyle{cinc}
+
+% Keep the title short enough to fit on a single line if possible.
+% Don't end it with a full stop (period).  Don't use ALL CAPS.
+\title{The Title Should Be in this Format and Should Be \\
+Clear with no Abbreviations and no Period}
+
+% Both authors and affiliations go in the \author{ ... } block.
+% List initials and surnames of authors, no full stops (periods),
+%  titles, or degrees.
+% Don't use ALL CAPS, and don't use ``and'' before the name of the
+%  last author.
+% Leave an empty line between authors and affiliations.
+% List affiliations, city, [state or province,] country only
+%  (no street addresses or postcodes).
+% If there are multiple affiliations, use superscript numerals to associate
+%  each author with his or her affiliations, as in the example below.
+
+\author {  Ann Author$^{1}$, Charles D Coauthor$^{2}$ (note - no ``and", no periods, no degrees) \\
+\ \\ % leave an empty line between authors and affiliation
+ $^1$ Institution, City, Country (note - full address at end of paper) \\
+$^2$  Second Institution, Other City, Country  }
+
+\maketitle
+
+% LaTeX inserts the ``Abstract'' heading in the proper style and
+% sets the text of the abstract in italics as required.
+\begin{abstract}
+
+Center the word Abstract and print it in Times New Roman 11-point size and in bold.
+
+% Of course, you must insert blank lines
+% between the paragraphs of your LaTeX input file, since this is the
+% only way to indicate paragraph boundaries.  Make sure that no blank
+% lines appear between paragraphs in the formatted output, however.)
+% 
+% 
+The abstract and all other text (except where indicated in the instructions) is printed in a 10-point size. The text of the abstract (and only the abstract) should be in italics. Begin all paragraphs with a 1 pica (4 mm, 1/6 inch) indentation.
+
+When you come to additional paragraphs, do not add blank line spaces between paragraphs, here or anywhere else in your article.
+
+The abstract with its heading should not be more than 100 mm long. This is equivalent to 25 lines of text. Leave 2 line spaces at the bottom of the abstract before continuing with the next heading.
+
+
+
+
+\end{abstract}
+% LaTeX inserts the extra space here automatically.
+
+\section{Introduction}
+% Section numbering is automatic.  The examples on the next page
+% illustrate how to make subsections.
+
+Leave one line space above and below all headings from now on.
+
+Number your sections (e.g. 1.  1.1.  1.2.  - note the decimal points) as illustrated. Start the text of section headings after a 12 mm (0.5 inch) tab.
+
+
+
+
+
+% LaTeX converts the reference tag ('WP-89') into a reference number,
+% which it inserts in the formatted text as '[1]'.  If you use BibTeX
+% to handle references, BibTeX finds a reference with the tag 'WP-89'
+% in 'refs.bib', and inserts that reference into the ``References''
+% section in CinC style.
+% 
+
+\subsection{Print font}
+
+Please use Times New Roman font. Use of this font by all authors ensures that our papers are produced consistently with a professional appearance.
+
+
+ \subsection{ Print size}  
+
+
+Follow the information given in Table 1 for all font print sizes and styles.
+
+\section{Title block}
+ 
+ On the first page the title, authors and institution(s) should be positioned and aligned as above.
+
+
+
+
+ \subsection{Title} 
+ 
+ Do not use abbreviations and keep to one or two lines. Remember that the title should be easily understood when cited as a reference in another publication. Make sure the title is centered. Note the use of capital letters, as shown in the example above.
+   
+
+ \subsection{ Author line}  
+ 
+ No periods should appear in the author line or elsewhere in the title block. If it is essential to link authors to different institutions, use a small superscript at the end of each family name and link to each institution. Do not put line spaces between address lines.
+
+ No author degrees should be included, and no period (full stop) should appear anywhere on the author line.
+
+
+
+
+ \subsection{ Institution address} 
+ 
+ This address is to identify the institution(s). It is not a postal address and should not contain postal or zip codes. A full postal address can be given at the end of the paper under ``Address for correspondence".
+
+
+\section{ Tables and figures}
+\subsection{Tables} 
+\vspace{-4 mm}
+\begin{table}[htbp]
+\caption{Print sizes for different parts of the paper.}
+\vspace{4 mm}
+\centerline{\begin{tabular}{lcr} \hline\hline
+Text    & Point size    & Type \\ \hline
+Title   & 14 point      & Bold \\
+Author line     & 12 point      & \\
+Institution line        & 12 point      & \\
+Abstract heading        & 11 point      & Bold \\
+All other headings      & 12 point      & Bold \\
+Abstract text   & 10 point      & Italic \\
+References and address  & 9 point       & \\
+All other text  & 10 point      & \\ \hline\hline
+\end{tabular}}
+
+\end{table}
+
+Keep \ the layout of \ tables simple. Avoid the use of heavy lines and boxes.
+
+
+
+\subsection{ Figures}   
+
+Figures can fit across both columns if necessary. If possible include figures in the text document; otherwise paste them taking care to keep the page flat. To make sure that all labels are clearly legible use at least a 9 point font. Use a line thickness of at least 0.5 mm.
+
+   
+
+
+\begin{figure}[h]
+%\centering
+\includegraphics[width=7.9cm]{graph.png}
+\caption{Put the figure legend here, clearly describing the figure.}
+\label{FIGURA1}
+\end{figure}
+
+Always leave a line space after a figure legend. Avoid background colors as they can make printed figures hard to read.
+
+\section{Final page}
+
+The text on the final page should be arranged so that both columns are approximately the same lengths.
+
+\balance
+
+\section{Style of references}     
+All references should be included in the text in square brackets in their order of appearance, e.g. [1] [1,2] [1-4]. In the reference list use the Vancouver style (see BMJ 1991;302:338-41 or New Engl J Med 1991;324:424-8).
+
+References to Computers in Cardiology or Computing in Cardiology proceedings should include the volume number. The reference style is printed at the foot of the first page of each paper. Check the formatting in the example below.
+
+\section{ Final checks }     
+ 
+Print this template without resizing or centering and compare with your final paper to ensure that you have not accidentally changed margins and layout. Your paper must remain in US ``letter" page size.
+
+
+\section*{Acknowledgements}  
+% This section is not numbered.
+% 
+Give any acknowledgements here.
+
+
+% LateX generates the ``References'' heading automatically and switches
+% to 9 point type for the bibliography.  If you use BibTeX (recommended),
+% follow the examples in the sample 'refs.bib' file to enter your references,
+% and leave the following line unchanged.
+\bibliography{refs}
+
+% If you don't use BibTeX, comment out or remove the previous line, and
+% uncomment the following line and the ``}\end{bibliography}'' line below:
+\begin{thebibliography}{99}{ %\small
+
+%% If you don't use BibTex, type your references here, following the
+%% style of these examples.
+
+\bibitem{tag}  Name A, Name AB. Title of the paper. Journal Name year;volume:first page - last page.
+
+\bibitem{AS-91}Smith A, Jones XCV.  A very interesting paper with
+lots of information.  J Facts 1991;21:201--9.
+
+\bibitem{AS-99}Smith A, Brown AS, Green JKL.  Title of paper.
+Computers in Cardiology 1999;26:821--4.
+
+\bibitem{AA-90} Author A, Author B. Title of paper. In: Editor A, editors. Book title or proceedings title. Place Published: Publisher, 1990:621-4.
+
+% Uncomment the following line if you are not using BibTeX.
+}\end{thebibliography}
+
+% LaTeX inserts the ``Address for correspondence'' heading.
+\begin{correspondence}
+Name\\
+Full postal address\\
+E-mail address (optional)
+\end{correspondence}
+
+\end{document}
+
+
+% % Remove the '%' from the previous line before formatting the final
+% % version of your paper
+% 
+% \clearpage
+% \setcounter{section}{-1}
+% 
+% \section{Instructions for preparing your paper}
+% 
+% \subsection{This document}
+% 
+% Please save this document and use the outline on the first page to
+% prepare your paper.
+% 
+% Before formatting your paper, remove these
+% instructions by uncommenting the \verb+\end{document}+ line that you
+% will find in this document a few lines above this paragraph.
+% 
+% \subsection{Paper length}
+% 
+% Please limit your paper to no more than four pages.
+% 
+% \subsection{LaTeX formatting}
+% 
+% In order to use this template to create a paper in proper CinC
+% style, you will also need to have the CinC LaTeX macros, which
+% can be downloaded from http://www.cinc.org/authors\_kit/ in either
+% .tar.gz or .zip format.  These files include instructions on
+% how to use them, together with complete example papers
+% illustrating how to include equations, figures, tables, and
+% references.
+% 
+% \subsection{Title}
+% 
+% Avoid abbreviations and keep to one or two lines. Remember that the
+% title should be easily understood when cited as a reference in another
+% publication.
+% 
+% \balance % equalize column lengths -- see comments on final page below
+% 
+% \subsection{Section numbering}
+% 
+% Number your sections as illustrated, \emph{starting with 1.}
+% % LaTeX does this automatically.
+% 
+% 
+% \subsection{Tables and figures}
+% 
+% Tables and figures can fit across both columns if necessary.  Captions go
+% above tables, but beneath figures.
+% 
+% 
+% 
+% 
+% \subsection{Citations and references}
+% 
+% All references should be included in the text in square brackets in
+% their order of appearance, e.g. [1] [1,2] [1--4]. In the reference list
+% use the Vancouver style (see BMJ 1991;302:338--41 or New Engl J Med
+% 1991;324:424--8).
+% 
+% References to Computers in Cardiology proceedings should now include
+% the volume number. For volumes before 1997, set out as for book
+% chapters giving publisher and place of publication, noting that the
+% publisher changed from IEEE Computer Society Press to IEEE in 1995.
+% 
+% There are (at least) two ways to prepare references.  We recommend
+% that you use BibTeX if you can, since it automatically numbers your
+% citations and generates a properly sorted reference list in
+% CinC format, complete with a section heading.
+% 
+% If you do not use BibTeX, prepare your list of references following
+% the commented-out examples on the first page of this document.
+% 
+% 
+% \subsection{Final page}
+% 
+% The text on the final page should be arranged so that both columns
+% are approximately the same height.   Insert \verb+\balance+ anywhere
+% within the first column, and LaTeX will
+% even out the columns automatically.
+% 
+% 
+% \subsection{End of instructions}
+% 
+% \emph{All of section 0 should be deleted before you format the
+% final version of your paper.}
+% 
+\end{document}

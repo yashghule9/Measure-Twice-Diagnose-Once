@@ -1,0 +1,28 @@
+'frozen-v1.2' checksums verified (6 files). fit_folds=[1, 2, 3, 4, 5, 6, 7, 8]
+Chapman records to score: 43366
+
+=== ribeiro ===
+  1AVB: n_pos=1123/43366  A0 F1=0.6908  G-lite F1=0.6249  NET=-151 [-192.0, -113.97500000000002] [POSSIBLE HARM: sensitivity down -0.048 vs A0; F1 down -0.066 vs A0; net negative (-151)]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.631): FA removed -3, real cases lost 155
+  CRBBB: n_pos=645/43366  A0 F1=0.4701  G-lite F1=0.4645  NET=25 [-4.0, 52.0] [POSSIBLE HARM: sensitivity down -0.034 vs A0; F1 down -0.006 vs A0]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.954): FA removed -70, real cases lost -18
+  CLBBB: n_pos=238/43366  A0 F1=0.3386  G-lite F1=0.3473  NET=-10 [-28.0, 9.0] [POSSIBLE HARM: net negative (-10)]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.857): FA removed -14, real cases lost -4
+  POOLED NET = -136 [-190.025, -83.0] -> FAILURE
+
+=== resnet ===
+  1AVB: n_pos=1123/43366  A0 F1=0.5297  G-lite F1=0.5281  NET=180 [139.0, 222.0] [POSSIBLE HARM: sensitivity down -0.093 vs A0; F1 down -0.002 vs A0]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.677): FA removed 79, real cases lost 5
+  CRBBB: n_pos=645/43366  A0 F1=0.4595  G-lite F1=0.4591  NET=97 [65.0, 125.0] [POSSIBLE HARM: sensitivity down -0.065 vs A0; F1 down -0.000 vs A0]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.947): FA removed 97, real cases lost 28
+  CLBBB: n_pos=238/43366  A0 F1=0.3614  G-lite F1=0.3307  NET=-72 [-91.0, -53.0] [POSSIBLE HARM: F1 down -0.031 vs A0; net negative (-72)]
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+    matched cut-offs (dev-sensitivity 0.883): FA removed -7, real cases lost 12
+  POOLED NET = 205 [152.0, 258.025] -> SUCCESS
+
+wrote results\48_chapman_score.json

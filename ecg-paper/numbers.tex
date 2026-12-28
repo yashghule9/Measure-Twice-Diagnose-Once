@@ -1,0 +1,467 @@
+% numbers.tex
+% Every macro below is a number used in main.tex. The comment above each
+% macro (or group) names the exact results file it was read from. No number
+% here was computed by hand; each traces to a file this project's own code
+% wrote under results/ in Measure-Twice-Diagnose-Once (read-only source for
+% this paper).
+%
+% A few numbers that have no real source yet (none remain, since all
+% experiments are finished) would be defined with \TODONum{...}, printed in
+% red - see the definition below. None are used in the current draft.
+
+\usepackage{xcolor}
+\newcommand{\TODONum}[1]{\textcolor{red}{TODO: #1}}
+
+% ---------------------------------------------------------------------
+% Dataset / fold sizes. Source: reports/02_data.md, reports/07_ptbxl_folds1to9_results.md.
+% ---------------------------------------------------------------------
+\newcommand{\NPtbxlTotal}{21{,}799}
+\newcommand{\NPtbxlPatients}{18{,}869}
+\newcommand{\NFoldsOneToEight}{17{,}418}
+\newcommand{\NFoldNine}{2{,}183}
+\newcommand{\NFoldTen}{2{,}198}
+\newcommand{\NFoldsNineTen}{4{,}381}
+
+% Positive counts, folds 1-8. Source: reports/07_ptbxl_folds1to9_results.md (Table).
+\newcommand{\NPosOneAVBDev}{634}
+\newcommand{\NPosCRBBBDev}{432}
+\newcommand{\NPosCLBBBDev}{428}
+
+% ---------------------------------------------------------------------
+% Input conversion. Source: reports/06_unit_padding_and_scale.md.
+% ---------------------------------------------------------------------
+\newcommand{\ScaleFactor}{2.05}
+% Finer 5-point sweep, folds 1-8, all 17,418 records (reports/08_rerun_checks.md,
+% Sec.2, scripts/14_scale_sweep.py / results/14). Supersedes the old 3-point
+% {1.0, 2.05, 10.0} sweep: 1.0, 1.5, 2.05, 3.0, 5.0 is the real sweep.
+\newcommand{\ScaleOneFiveAurocMean}{0.9855}  \newcommand{\ScaleOneFiveAuprcMean}{0.8098}
+\newcommand{\ScaleFactorAurocMean}{0.9853}   \newcommand{\ScaleFactorAuprcMean}{0.8069}
+\newcommand{\ScaleOneAurocMean}{0.9842}      \newcommand{\ScaleOneAuprcMean}{0.7995}
+\newcommand{\ScaleThreeAurocMean}{0.9843}    \newcommand{\ScaleThreeAuprcMean}{0.7943}
+\newcommand{\ScaleFiveAurocMean}{0.9811}     \newcommand{\ScaleFiveAuprcMean}{0.7660}
+
+% ---------------------------------------------------------------------
+% Uni-G vs 12SL missingness. Source: reports/02_data.md.
+% ---------------------------------------------------------------------
+\newcommand{\TwelveSLPRMissing}{9.27\%}
+\newcommand{\UniGWorstMissing}{0.37\%}
+
+% ---------------------------------------------------------------------
+% Section Results.1 -- Development (folds 1-8), pooled and per-diagnosis.
+% Source: reports/12_unified_table.md (results/21_unified_table.json).
+% ---------------------------------------------------------------------
+% Pooled, Ribeiro
+\newcommand{\DevPooledNetA}{0}  % A0 is the reference, no NET of its own
+\newcommand{\DevPooledNetC}{25}      \newcommand{\DevPooledNetCCI}{[-6, 53]}
+\newcommand{\DevPooledNetE}{53}      \newcommand{\DevPooledNetECI}{[23, 81]}
+\newcommand{\DevPooledNetG}{150}     \newcommand{\DevPooledNetGCI}{[103, 196]}
+\newcommand{\DevPooledNetH}{120}     \newcommand{\DevPooledNetHCI}{[78, 163]}
+\newcommand{\DevPooledRatioG}{1.81}
+\newcommand{\DevPooledAuprcDiffG}{+0.040} \newcommand{\DevPooledAuprcDiffGCI}{[0.021, 0.057]}
+\newcommand{\DevPooledFOneA}{0.739}
+\newcommand{\DevPooledFOneG}{0.782}
+
+% Per diagnosis, Ribeiro, system G NET
+\newcommand{\DevGNetOneAVB}{74}  \newcommand{\DevGNetOneAVBCI}{[38, 109]}
+\newcommand{\DevGNetCRBBB}{42}   \newcommand{\DevGNetCRBBBCI}{[20, 64]}
+\newcommand{\DevGNetCLBBB}{34}   \newcommand{\DevGNetCLBBBCI}{[16, 53]}
+\newcommand{\DevGRatioOneAVB}{1.57}
+
+% G vs C, G vs E, G vs H direct comparisons, Ribeiro folds 1-8.
+% Source: final_test_plan.md Sec. "Direct comparisons" (results/30_direct_comparisons.json).
+\newcommand{\DevGvsCNetRibeiro}{125}   \newcommand{\DevGvsCNetRibeiroCI}{[83, 169]}
+\newcommand{\DevGvsENetRibeiro}{97}    \newcommand{\DevGvsENetRibeiroCI}{[57, 137]}
+\newcommand{\DevGvsHNetRibeiro}{30}    \newcommand{\DevGvsHNetRibeiroCI}{[-5, 66]}
+\newcommand{\DevGvsCNetResnet}{-3}     \newcommand{\DevGvsCNetResnetCI}{[-40, 34]}
+\newcommand{\DevGvsENetResnet}{8}      \newcommand{\DevGvsENetResnetCI}{[-20, 35]}
+\newcommand{\DevGvsHNetResnet}{13}     \newcommand{\DevGvsHNetResnetCI}{[-20, 43]}
+
+% Pooled, ResNet, folds 1-8. Source: PAPER_NOTES.md 2026-12-27 entry on
+% scripts/29_resnet_comparison.py (results/29_resnet_comparison.json).
+\newcommand{\DevPooledNetGResnet}{53}  \newcommand{\DevPooledNetGResnetCI}{[21, 85]}
+\newcommand{\DevPooledNetCResnet}{56}  \newcommand{\DevPooledNetCResnetCI}{[18, 95]}
+\newcommand{\DevPooledNetEResnet}{45}  \newcommand{\DevPooledNetEResnetCI}{[14, 74]}
+\newcommand{\DevPooledNetHResnet}{40}  \newcommand{\DevPooledNetHResnetCI}{[7, 75]}
+
+% G-lite(wave), same-tool vs cross-source. Source: PAPER_NOTES.md 2026-12-27
+% entries on scripts/25_same_tool_and_bias.py (results/25_same_tool_and_bias.json)
+% and scripts/24_chapman_readiness.py (results/24_chapman_readiness.json).
+\newcommand{\GliteSameToolNetRibeiro}{79}  \newcommand{\GliteSameToolNetRibeiroCI}{[41, 119]}
+\newcommand{\GliteCrossSourceNetRibeiro}{-186} \newcommand{\GliteCrossSourceNetRibeiroCI}{[-238, -131]}
+\newcommand{\GliteSameToolNetResnet}{0}    \newcommand{\GliteSameToolNetResnetCI}{[-26, 28]}
+
+% ---------------------------------------------------------------------
+% Headroom check (why not a flat cut-off). Source: reports/07, Table.
+% ---------------------------------------------------------------------
+\newcommand{\HeadroomOneAVBFalseAlarmRatio}{11.6}
+\newcommand{\HeadroomCRBBBFalseAlarmRatio}{111}
+\newcommand{\HeadroomCLBBBFalseAlarmRatio}{35}
+
+% ---------------------------------------------------------------------
+% Section Results.2/3 -- Main test, folds 9+10, frozen-v1.2.
+% Source: reports/14_final_test_folds910.md (results/31_final_test_score_frozen-v1.2.json,
+% results/40_effect_sizes.json, results/43_folds910_report_stats.json).
+% ---------------------------------------------------------------------
+\newcommand{\FinalRibeiroGNet}{25}        \newcommand{\FinalRibeiroGNetCI}{[5, 47]}
+\newcommand{\NDecisionsFinal}{13{,}143}
+
+\newcommand{\DevRateRibeiroGPerThousandECG}{8.6}     \newcommand{\DevRateRibeiroGPerThousandECGCI}{[5.91, 11.25]}
+\newcommand{\DevRateRibeiroGPerThousandDec}{2.87}    \newcommand{\DevRateRibeiroGPerThousandDecCI}{[1.97, 3.75]}
+\newcommand{\TestRateRibeiroGPerThousandECG}{5.71}
+\newcommand{\TestRateRibeiroGPerThousandDec}{1.90}
+\newcommand{\TestRateFractionOfDev}{two-thirds}
+
+% Per-diagnosis A0 baseline, final test, Ribeiro: F1/sens/spec.
+\newcommand{\FinalRibeiroAOneAVB}{0.519/0.522/0.982}
+\newcommand{\FinalRibeiroACRBBB}{0.822/0.908/0.992}
+\newcommand{\FinalRibeiroACLBBB}{0.794/0.731/0.997}
+% ResNet A0
+\newcommand{\FinalResnetAOneAVB}{0.578/0.780/0.965}
+\newcommand{\FinalResnetACRBBB}{0.827/0.963/0.991}
+\newcommand{\FinalResnetACLBBB}{0.781/0.694/0.998}
+
+% Per-diagnosis NET [CI], final test, Ribeiro, every method.
+\newcommand{\FinalRibeiroCOneAVB}{2}   \newcommand{\FinalRibeiroCOneAVBCI}{[-2, 7]}
+\newcommand{\FinalRibeiroEOneAVB}{1}   \newcommand{\FinalRibeiroEOneAVBCI}{[0, 3]}
+\newcommand{\FinalRibeiroGOneAVB}{13}  \newcommand{\FinalRibeiroGOneAVBCI}{[-4, 30]}
+\newcommand{\FinalRibeiroHOneAVB}{29}  \newcommand{\FinalRibeiroHOneAVBCI}{[12, 46]}
+\newcommand{\FinalRibeiroGliteOneAVB}{10} \newcommand{\FinalRibeiroGliteOneAVBCI}{[-5, 24]}
+
+\newcommand{\FinalRibeiroCCRBBB}{-4}   \newcommand{\FinalRibeiroCCRBBBCI}{[-14, 5]}
+\newcommand{\FinalRibeiroECRBBB}{2}    \newcommand{\FinalRibeiroECRBBBCI}{[-7, 11]}
+\newcommand{\FinalRibeiroGCRBBB}{3}    \newcommand{\FinalRibeiroGCRBBBCI}{[-7, 13]}
+\newcommand{\FinalRibeiroHCRBBB}{4}    \newcommand{\FinalRibeiroHCRBBBCI}{[-6, 14]}
+\newcommand{\FinalRibeiroGliteCRBBB}{7} \newcommand{\FinalRibeiroGliteCRBBBCI}{[-1, 16]}
+
+\newcommand{\FinalRibeiroCCLBBB}{4}    \newcommand{\FinalRibeiroCCLBBBCI}{[-7, 15]}
+\newcommand{\FinalRibeiroECLBBB}{3}    \newcommand{\FinalRibeiroECLBBBCI}{[-5, 11]}
+\newcommand{\FinalRibeiroGCLBBB}{9}    \newcommand{\FinalRibeiroGCLBBBCI}{[1, 17]}
+\newcommand{\FinalRibeiroHCLBBB}{6}    \newcommand{\FinalRibeiroHCLBBBCI}{[-2, 15]}
+\newcommand{\FinalRibeiroGliteCLBBB}{8} \newcommand{\FinalRibeiroGliteCLBBBCI}{[0, 17]}
+
+% Per-diagnosis NET [CI], final test, ResNet, every method.
+\newcommand{\FinalResnetCOneAVB}{20}   \newcommand{\FinalResnetCOneAVBCI}{[1, 38]}
+\newcommand{\FinalResnetEOneAVB}{7}    \newcommand{\FinalResnetEOneAVBCI}{[-7, 21]}
+\newcommand{\FinalResnetGOneAVB}{18}   \newcommand{\FinalResnetGOneAVBCI}{[3, 34]}
+\newcommand{\FinalResnetHOneAVB}{29}   \newcommand{\FinalResnetHOneAVBCI}{[15, 43]}
+\newcommand{\FinalResnetGliteOneAVB}{16} \newcommand{\FinalResnetGliteOneAVBCI}{[4, 30]}
+
+\newcommand{\FinalResnetCCRBBB}{-2}    \newcommand{\FinalResnetCCRBBBCI}{[-12, 8]}
+\newcommand{\FinalResnetECRBBB}{13}    \newcommand{\FinalResnetECRBBBCI}{[5, 22]}
+\newcommand{\FinalResnetGCRBBB}{13}    \newcommand{\FinalResnetGCRBBBCI}{[5, 22]}
+\newcommand{\FinalResnetHCRBBB}{8}     \newcommand{\FinalResnetHCRBBBCI}{[1, 15]}
+\newcommand{\FinalResnetGliteCRBBB}{8} \newcommand{\FinalResnetGliteCRBBBCI}{[1, 16]}
+
+\newcommand{\FinalResnetCCLBBB}{5}     \newcommand{\FinalResnetCCLBBBCI}{[-5, 15]}
+\newcommand{\FinalResnetECLBBB}{-4}    \newcommand{\FinalResnetECLBBBCI}{[-12, 3]}
+\newcommand{\FinalResnetGCLBBB}{2}     \newcommand{\FinalResnetGCLBBBCI}{[-5, 9]}
+\newcommand{\FinalResnetHCLBBB}{7}     \newcommand{\FinalResnetHCLBBBCI}{[-2, 17]}
+\newcommand{\FinalResnetGliteCLBBB}{-1} \newcommand{\FinalResnetGliteCLBBBCI}{[-11, 8]}
+
+% Pooled net, AUPRC change, macro-F1 change vs A0, final test.
+\newcommand{\FinalPooledGAuprcRibeiro}{+0.055}  \newcommand{\FinalPooledGAuprcRibeiroCI}{[0.022, 0.086]}
+\newcommand{\FinalPooledGAuprcResnet}{-0.011}   \newcommand{\FinalPooledGAuprcResnetCI}{[-0.034, 0.009]}
+\newcommand{\FinalPooledGFOneRibeiro}{+0.0419}  \newcommand{\FinalPooledGFOneRibeiroCI}{[0.016, 0.068]}
+\newcommand{\FinalPooledGFOneResnet}{+0.0259}   \newcommand{\FinalPooledGFOneResnetCI}{[0.006, 0.045]}
+\newcommand{\FinalPooledHFOneRibeiro}{+0.0455}  \newcommand{\FinalPooledHFOneRibeiroCI}{[0.016, 0.072]}
+\newcommand{\FinalPooledHFOneResnet}{+0.0372}   \newcommand{\FinalPooledHFOneResnetCI}{[0.015, 0.061]}
+
+% G vs H, development vs final test (the "neither consistently better" point).
+\newcommand{\FinalGminusHRibeiro}{-13.7}  \newcommand{\FinalGminusHRibeiroCI}{[-30, 0]}
+\newcommand{\FinalGminusHResnet}{-11.2}   \newcommand{\FinalGminusHResnetCI}{[-27, 5]}
+
+% Matched cut-offs, pooled totals, final test (reports/14 last table).
+\newcommand{\FinalEqFalseAlarmsRibeiro}{24}   \newcommand{\FinalEqFalseAlarmsRibeiroCI}{[8, 42]}
+\newcommand{\FinalEqFalseAlarmsResnet}{9}     \newcommand{\FinalEqFalseAlarmsResnetCI}{[-8, 26]}
+\newcommand{\FinalEqCasesLostRibeiro}{-12}    \newcommand{\FinalEqCasesLostRibeiroCI}{[-25, 3]}
+\newcommand{\FinalEqCasesLostResnet}{3}       \newcommand{\FinalEqCasesLostResnetCI}{[-7, 14]}
+\newcommand{\FinalEqSpecRibeiro}{0.9923}      \newcommand{\FinalEqSpecRibeiroCI}{[0.9906, 0.9939]}
+\newcommand{\FinalEqSpecResnet}{0.9854}       \newcommand{\FinalEqSpecResnetCI}{[0.9831, 0.9876]}
+
+% ---------------------------------------------------------------------
+% Section Results.4 -- Chapman-Shaoxing/Ningbo, full release, frozen-v1.2.
+% Source: reports/15_chapman_external_test.md (results/48_chapman_score.json).
+% ---------------------------------------------------------------------
+\newcommand{\NChapmanFull}{45{,}152}
+\newcommand{\NChapmanIncluded}{43{,}366}
+\newcommand{\NChapmanExcluded}{1{,}786}
+% The rejected development-time subset (PAPER_NOTES.md lines 1096-1111),
+% distinct from \NChapmanFull (the full release used once ready).
+\newcommand{\NChapmanSubset}{4{,}447}
+
+\newcommand{\ChapmanRibeiroGliteNet}{-136}   \newcommand{\ChapmanRibeiroGliteNetCI}{[-190, -83]}
+\newcommand{\ChapmanResnetGliteNet}{205}     \newcommand{\ChapmanResnetGliteNetCI}{[152, 258]}
+
+\newcommand{\ChapmanRibeiroFOneMacroA}{0.4998}
+\newcommand{\ChapmanRibeiroFOneMacroGlite}{0.4789}
+\newcommand{\ChapmanRibeiroFOneMacroChangeCI}{[-0.035, -0.009]}
+\newcommand{\ChapmanResnetFOneMacroA}{0.4502}
+\newcommand{\ChapmanResnetFOneMacroGlite}{0.4393}
+\newcommand{\ChapmanResnetFOneMacroChangeCI}{[-0.019, -0.003]}
+
+% Per-diagnosis, Chapman, Ribeiro: n_pos, A0 F1/sens/spec/AUPRC, G-lite F1/sens/spec/AUPRC, NET[CI].
+\newcommand{\ChapNOneAVB}{1{,}123} \newcommand{\ChapNCRBBB}{645} \newcommand{\ChapNCLBBB}{238}
+
+\newcommand{\ChapRibeiroAOneAVB}{0.691/0.630/0.995/0.743}
+\newcommand{\ChapRibeiroGliteOneAVB}{0.625/0.581/0.993/0.615}
+\newcommand{\ChapRibeiroNetOneAVB}{-151} \newcommand{\ChapRibeiroNetOneAVBCI}{[-192, -114]}
+
+\newcommand{\ChapRibeiroACRBBB}{0.470/0.780/0.977/0.345}
+\newcommand{\ChapRibeiroGliteCRBBB}{0.465/0.746/0.978/0.337}
+\newcommand{\ChapRibeiroNetCRBBB}{25} \newcommand{\ChapRibeiroNetCRBBBCI}{[-4, 52]}
+
+\newcommand{\ChapRibeiroACLBBB}{0.339/0.357/0.996/0.200}
+\newcommand{\ChapRibeiroGliteCLBBB}{0.347/0.382/0.995/0.195}
+\newcommand{\ChapRibeiroNetCLBBB}{-10} \newcommand{\ChapRibeiroNetCLBBBCI}{[-28, 9]}
+
+% Per-diagnosis, Chapman, ResNet.
+\newcommand{\ChapResnetAOneAVB}{0.530/0.624/0.981/0.452}
+\newcommand{\ChapResnetGliteOneAVB}{0.528/0.531/0.987/0.477}
+\newcommand{\ChapResnetNetOneAVB}{180} \newcommand{\ChapResnetNetOneAVBCI}{[139, 222]}
+
+\newcommand{\ChapResnetACRBBB}{0.460/0.874/0.971/0.318}
+\newcommand{\ChapResnetGliteCRBBB}{0.459/0.809/0.974/0.307}
+\newcommand{\ChapResnetNetCRBBB}{97} \newcommand{\ChapResnetNetCRBBBCI}{[65, 125]}
+
+\newcommand{\ChapResnetACLBBB}{0.361/0.424/0.995/0.200}
+\newcommand{\ChapResnetGliteCLBBB}{0.331/0.445/0.993/0.185}
+\newcommand{\ChapResnetNetCLBBB}{-72} \newcommand{\ChapResnetNetCLBBBCI}{[-91, -53]}
+
+% Ribeiro breakdown by diagnosis: fixed/broken, missed cases vs false alarms.
+% Source: reports/16_chapman_diagnostics.md Sec.6 (results/49_chapman_diagnostics.json).
+\newcommand{\ChapRibeiroFixedMissOneAVB}{59}   \newcommand{\ChapRibeiroFixedFAOneAVB}{85}
+\newcommand{\ChapRibeiroBrokenMissOneAVB}{113} \newcommand{\ChapRibeiroBrokenFAOneAVB}{182}
+\newcommand{\ChapRibeiroFixedMissCRBBB}{22}    \newcommand{\ChapRibeiroFixedFACRBBB}{101}
+\newcommand{\ChapRibeiroBrokenMissCRBBB}{44}   \newcommand{\ChapRibeiroBrokenFACRBBB}{54}
+\newcommand{\ChapRibeiroFixedMissCLBBB}{16}    \newcommand{\ChapRibeiroFixedFACLBBB}{24}
+\newcommand{\ChapRibeiroBrokenMissCLBBB}{10}   \newcommand{\ChapRibeiroBrokenFACLBBB}{40}
+% ResNet, same breakdown (used in Discussion/post-hoc: zero new catches).
+\newcommand{\ChapResnetFixedMissOneAVB}{0}     \newcommand{\ChapResnetFixedFAOneAVB}{302}
+\newcommand{\ChapResnetBrokenMissOneAVB}{105}  \newcommand{\ChapResnetBrokenFAOneAVB}{17}
+\newcommand{\ChapResnetFixedMissCRBBB}{0}      \newcommand{\ChapResnetFixedFACRBBB}{165}
+\newcommand{\ChapResnetBrokenMissCRBBB}{42}    \newcommand{\ChapResnetBrokenFACRBBB}{26}
+% ResNet CLBBB breakdown (results/49_chapman_diagnostics.json: item6_failure_breakdown.resnet.CLBBB).
+\newcommand{\ChapResnetFixedMissCLBBB}{6}      \newcommand{\ChapResnetFixedFACLBBB}{4}
+\newcommand{\ChapResnetBrokenMissCLBBB}{1}     \newcommand{\ChapResnetBrokenFACLBBB}{81}
+
+% Chapman NET re-expressed as a rate per 1,000 ECGs, same transform used for
+% \DevRateRibeiroGPerThousandECG and \TestRateRibeiroGPerThousandECG
+% (NET total x 1000 / N ECGs; N = \NChapmanIncluded = 43,366). Source: same
+% totals as \ChapmanRibeiroGliteNet / \ChapmanResnetGliteNet above.
+\newcommand{\ChapRateRibeiroGlitePerThousandECG}{-3.14} \newcommand{\ChapRateRibeiroGlitePerThousandECGCI}{[-4.38, -1.91]}
+\newcommand{\ChapRateResnetGlitePerThousandECG}{4.73}   \newcommand{\ChapRateResnetGlitePerThousandECGCI}{[3.51, 5.95]}
+
+% Matched cut-offs, Chapman, pooled totals.
+\newcommand{\ChapEqFalseAlarmsRibeiro}{-87}   \newcommand{\ChapEqFalseAlarmsRibeiroCI}{[-128, -47]}
+\newcommand{\ChapEqCasesLostRibeiro}{133}     \newcommand{\ChapEqCasesLostRibeiroCI}{[101, 172]}
+\newcommand{\ChapEqFalseAlarmsResnet}{169}    \newcommand{\ChapEqFalseAlarmsResnetCI}{[132, 208]}
+\newcommand{\ChapEqCasesLostResnet}{45}       \newcommand{\ChapEqCasesLostResnetCI}{[29, 62]}
+
+% ---------------------------------------------------------------------
+% Section Results.5 -- Post-hoc diagnostics. All labelled post-hoc in text.
+% Source: reports/16_chapman_diagnostics.md (results/49_chapman_diagnostics.json).
+% ---------------------------------------------------------------------
+% Item 1: baseline AUROC, A0, Chapman vs PTB-XL folds 1-8.
+\newcommand{\PHAurocRibeiroOneAVBDev}{0.9636} \newcommand{\PHAurocRibeiroOneAVBChap}{0.9774}
+\newcommand{\PHAurocRibeiroCRBBBDev}{0.9963}  \newcommand{\PHAurocRibeiroCRBBBChap}{0.9754}
+\newcommand{\PHAurocRibeiroCLBBBDev}{0.9978}  \newcommand{\PHAurocRibeiroCLBBBChap}{0.9051}
+\newcommand{\PHAurocResnetOneAVBDev}{0.9613}  \newcommand{\PHAurocResnetOneAVBChap}{0.9578}
+\newcommand{\PHAurocResnetCRBBBDev}{0.9919}   \newcommand{\PHAurocResnetCRBBBChap}{0.9718}
+\newcommand{\PHAurocResnetCLBBBDev}{0.9978}   \newcommand{\PHAurocResnetCLBBBChap}{0.8916}
+
+% Item 2: signal amplitude / lead-identity check (1,000-record samples).
+\newcommand{\PHLeadIdentityCorrChapman}{$>0.999$}
+\newcommand{\PHLeadIdentityCorrPtbxl}{$>0.9999$}
+\newcommand{\PHRelRmseChapman}{1.6--2.5\%}
+\newcommand{\PHRelRmsePtbxl}{0.4--0.5\%}
+
+% Item 3: measurement medians, positive vs negative, Chapman vs PTB-XL.
+\newcommand{\PHPROneAVBPosChap}{210} \newcommand{\PHPROneAVBNegChap}{160}
+\newcommand{\PHPROneAVBPosPtbxl}{206} \newcommand{\PHPROneAVBNegPtbxl}{174}
+\newcommand{\PHQRSCLBBBPosChap}{164}  \newcommand{\PHQRSCLBBBNegChap}{118}
+\newcommand{\PHQRSCLBBBPosPtbxl}{190} \newcommand{\PHQRSCLBBBNegPtbxl}{120}
+
+% Item 4: exclusion rate by diagnosis vs overall.
+\newcommand{\PHExclRateOneAVB}{1.49\%} \newcommand{\PHExclRateCRBBB}{0.62\%}
+\newcommand{\PHExclRateCLBBB}{0.83\%}  \newcommand{\PHExclRateOverall}{3.96\%}
+
+% Item 5: prevalence, Chapman (included) vs PTB-XL (all 10 folds).
+\newcommand{\PHPrevOneAVBChap}{2.59\%} \newcommand{\PHPrevOneAVBPtbxl}{3.64\%}
+\newcommand{\PHPrevCRBBBChap}{1.49\%}  \newcommand{\PHPrevCRBBBPtbxl}{2.48\%}
+\newcommand{\PHPrevCLBBBChap}{0.55\%}  \newcommand{\PHPrevCLBBBPtbxl}{2.46\%}
+
+% ---------------------------------------------------------------------
+% CRBBB sensitivity change vs A0, final test, every method, both classifiers.
+% Source: results/31_final_test_score_frozen-v1.2.json, per_diagnosis.CRBBB.<method>
+% .sensitivity_change_vs_A0 / .sensitivity_change_95ci.
+% ---------------------------------------------------------------------
+\newcommand{\SensCRBBBRibeiroC}{-0.046}  \newcommand{\SensCRBBBRibeiroCCI}{[-0.114, 0.019]}
+\newcommand{\SensCRBBBRibeiroE}{-0.055}  \newcommand{\SensCRBBBRibeiroECI}{[-0.117, 0.000]}
+\newcommand{\SensCRBBBRibeiroG}{-0.064}  \newcommand{\SensCRBBBRibeiroGCI}{[-0.129, 0.000]}
+\newcommand{\SensCRBBBRibeiroH}{-0.046}  \newcommand{\SensCRBBBRibeiroHCI}{[-0.106, 0.016]}
+\newcommand{\SensCRBBBRibeiroGlite}{-0.028} \newcommand{\SensCRBBBRibeiroGliteCI}{[-0.080, 0.026]}
+\newcommand{\SensCRBBBResnetC}{-0.073}  \newcommand{\SensCRBBBResnetCCI}{[-0.130, -0.022]}
+\newcommand{\SensCRBBBResnetE}{-0.018}  \newcommand{\SensCRBBBResnetECI}{[-0.046, 0.000]}
+\newcommand{\SensCRBBBResnetG}{0.000}   \newcommand{\SensCRBBBResnetGCI}{[-0.027, 0.028]}
+\newcommand{\SensCRBBBResnetH}{+0.009}  \newcommand{\SensCRBBBResnetHCI}{[-0.020, 0.043]}
+\newcommand{\SensCRBBBResnetGlite}{-0.009} \newcommand{\SensCRBBBResnetGliteCI}{[-0.038, 0.023]}
+
+% ---------------------------------------------------------------------
+% Wave-delineation model validation (point 10 / override wave-model-error
+% table). Read-only source: ecgenius-specialist-experts/ecgenius-wp5/results/
+% (a checked-reusable asset per CLAUDE.md, not this project's own code).
+% LUDB = the model's own training/held-out test split; QTDB = a fully
+% external set the model was never trained or tuned on.
+% ---------------------------------------------------------------------
+% LUDB (measurement_validation_ludb.json), n=30 records, vs LUDB's own
+% cardiologist-annotated ground truth (not Uni-G/12SL).
+\newcommand{\WaveLudbPrMae}{7.6}   \newcommand{\WaveLudbPrMed}{6.0}
+\newcommand{\WaveLudbQrsMae}{7.8}  \newcommand{\WaveLudbQrsMed}{6.0}
+\newcommand{\WaveLudbQtMae}{15.0}  \newcommand{\WaveLudbQtMed}{6.0}
+% QTDB (measurement_validation_qtdb.json), n=105 records, same LUDB-trained
+% pipeline applied with no refitting -- a true external-set check.
+\newcommand{\WaveQtdbPrMae}{17.0}  \newcommand{\WaveQtdbPrMed}{6.0}
+\newcommand{\WaveQtdbQrsMae}{18.2} \newcommand{\WaveQtdbQrsMed}{18.0}
+\newcommand{\WaveQtdbQtMae}{26.9}  \newcommand{\WaveQtdbQtMed}{12.0}
+% ResUNet1d delineator boundary sensitivity/error on LUDB (resunet_ludb.json),
+% i.e. the wave-detection step underlying the measurement engine above.
+\newcommand{\WaveResunetQrsSens}{0.996} \newcommand{\WaveResunetQrsOnsetMae}{6.5}
+\newcommand{\WaveResunetPSens}{0.992}   \newcommand{\WaveResunetPOnsetMae}{9.9}
+\newcommand{\WaveResunetTSens}{0.984}   \newcommand{\WaveResunetTOnsetMae}{16.7}
+% Bias against Uni-G and 12SL on PTB-XL+ (two independent clinical tools,
+% not a gold standard). Source: reports/03_wave_model_vs_ptbxlplus.md;
+% PROGRESS.md lines ~190-194 give the vs-12SL figure explicitly.
+\newcommand{\WaveQrsBiasVsUniG}{+26.3}  \newcommand{\WaveQrsBiasVsUniGMae}{26.5}
+\newcommand{\WaveQrsBiasVsTwelveSL}{+28}
+\newcommand{\WavePrBiasVsUniG}{+12.4}  \newcommand{\WavePrBiasVsTwelveSL}{+11.8}
+\newcommand{\WaveQrsBiasOneAVB}{+28.1} \newcommand{\WaveQrsBiasCRBBB}{+27.1}
+\newcommand{\WaveQrsBiasCLBBB}{+37.6}
+\newcommand{\WaveHrDisagreeOverall}{1.92\%} \newcommand{\WaveHrDisagreeSBRAD}{7.47\%}
+
+% ---------------------------------------------------------------------
+% Cardiologist review pack (no review result exists - pack composition only).
+% Source: results/38_cardiologist_review/summary.json,
+% scripts/38_cardiologist_review_pack.py line ~189 (PTB-XL field
+% `validated_by_human`, a per-record boolean flag set by PTB-XL's own
+% annotation process -- not PTB-XL's diagnostic/SCP labels themselves).
+% ---------------------------------------------------------------------
+\newcommand{\CardioReviewN}{70}
+\newcommand{\CardioReviewHumanValidatedPct}{70.0\%}
+
+% ---------------------------------------------------------------------
+% Patient separation / bootstrap methodology numbers.
+% Source: results/39_patient_separation_check.json, final_test_plan.md.
+% ---------------------------------------------------------------------
+\newcommand{\NBootstrap}{1{,}000}
+\newcommand{\NFoldPairsChecked}{45}
+
+% ---------------------------------------------------------------------
+% PR interval vs 1AVB label disagreement (point 10, Limitations). Source:
+% reports/08_rerun_checks.md lines 125-140.
+% ---------------------------------------------------------------------
+\newcommand{\NPrOverTwoHundred}{1{,}815}
+\newcommand{\NPrOverTwoHundredNotOneAVB}{1{,}364}
+\newcommand{\PctPrOverTwoHundredNotOneAVB}{75.2\%}
+\newcommand{\PctOneAVBPrUnderTwoHundred}{28.9\%}
+\newcommand{\NOneAVBPrUnderTwoHundred}{183}
+% ---------------------------------------------------------------------
+% Full final-test table (point 8 / override table 1): F1/sens/spec/prec/AUPRC,
+% fixed/broken, NET[CI], every method x diagnosis x classifier.
+% Source: results/31_final_test_score_frozen-v1.2.json -> <classifier>.per_diagnosis.<diag>.<method>
+% ---------------------------------------------------------------------
+\newcommand{\FTRibeiroAOneAVB}{0.519/0.522/0.982/0.516/0.552}
+\newcommand{\FTRibeiroCOneAVB}{0.519/0.516/0.982/0.522/0.550}  % fixed/broken=4/2 net=2~[-2, 7] harm=sensitivity down -0.006 vs A0
+\newcommand{\FTRibeiroCOneAVBFB}{4/2}
+\newcommand{\FTRibeiroCOneAVBNet}{2~[-2, 7]}
+\newcommand{\FTRibeiroEOneAVB}{0.523/0.528/0.982/0.519/0.553}  % fixed/broken=1/0 net=1~[0, 3] harm=none
+\newcommand{\FTRibeiroEOneAVBFB}{1/0}
+\newcommand{\FTRibeiroEOneAVBNet}{1~[0, 3]}
+\newcommand{\FTRibeiroGOneAVB}{0.591/0.642/0.980/0.548/0.615}  % fixed/broken=44/31 net=13~[-4, 30] harm=none
+\newcommand{\FTRibeiroGOneAVBFB}{44/31}
+\newcommand{\FTRibeiroGOneAVBNet}{13~[-4, 30]}
+\newcommand{\FTRibeiroHOneAVB}{0.613/0.623/0.985/0.604/0.632}  % fixed/broken=52/23 net=29~[12, 46] harm=none
+\newcommand{\FTRibeiroHOneAVBFB}{52/23}
+\newcommand{\FTRibeiroHOneAVBNet}{29~[12, 46]}
+\newcommand{\FTRibeiroGliteOneAVB}{0.581/0.629/0.980/0.541/0.594}  % fixed/broken=31/21 net=10~[-5, 24] harm=none
+\newcommand{\FTRibeiroGliteOneAVBFB}{31/21}
+\newcommand{\FTRibeiroGliteOneAVBNet}{10~[-5, 24]}
+\newcommand{\FTRibeiroACRBBB}{0.822/0.908/0.992/0.750/0.730}
+\newcommand{\FTRibeiroCCRBBB}{0.800/0.862/0.993/0.746/0.786}  % fixed/broken=8/12 net=-4~[-14, 5] harm=sensitivity down -0.046 vs A0;F1 down -0.022 vs A0;net negative (-4)
+\newcommand{\FTRibeiroCCRBBBFB}{8/12}
+\newcommand{\FTRibeiroCCRBBBNet}{-4~[-14, 5]}
+\newcommand{\FTRibeiroECRBBB}{0.819/0.853/0.994/0.788/0.845}  % fixed/broken=10/8 net=2~[-7, 11] harm=sensitivity down -0.055 vs A0;F1 down -0.002 vs A0
+\newcommand{\FTRibeiroECRBBBFB}{10/8}
+\newcommand{\FTRibeiroECRBBBNet}{2~[-7, 11]}
+\newcommand{\FTRibeiroGCRBBB}{0.821/0.844/0.995/0.800/0.848}  % fixed/broken=13/10 net=3~[-7, 13] harm=sensitivity down -0.064 vs A0;F1 down -0.000 vs A0
+\newcommand{\FTRibeiroGCRBBBFB}{13/10}
+\newcommand{\FTRibeiroGCRBBBNet}{3~[-7, 13]}
+\newcommand{\FTRibeiroHCRBBB}{0.828/0.862/0.994/0.797/0.847}  % fixed/broken=13/9 net=4~[-6, 14] harm=sensitivity down -0.046 vs A0
+\newcommand{\FTRibeiroHCRBBBFB}{13/9}
+\newcommand{\FTRibeiroHCRBBBNet}{4~[-6, 14]}
+\newcommand{\FTRibeiroGliteCRBBB}{0.842/0.881/0.995/0.807/0.829}  % fixed/broken=13/6 net=7~[-1, 16] harm=sensitivity down -0.028 vs A0
+\newcommand{\FTRibeiroGliteCRBBBFB}{13/6}
+\newcommand{\FTRibeiroGliteCRBBBNet}{7~[-1, 16]}
+\newcommand{\FTRibeiroACLBBB}{0.794/0.731/0.997/0.868/0.901}
+\newcommand{\FTRibeiroCCLBBB}{0.823/0.796/0.996/0.851/0.885}  % fixed/broken=16/12 net=4~[-7, 15] harm=none
+\newcommand{\FTRibeiroCCLBBBFB}{16/12}
+\newcommand{\FTRibeiroCCLBBBNet}{4~[-7, 15]}
+\newcommand{\FTRibeiroECLBBB}{0.816/0.778/0.997/0.857/0.911}  % fixed/broken=10/7 net=3~[-5, 11] harm=none
+\newcommand{\FTRibeiroECLBBBFB}{10/7}
+\newcommand{\FTRibeiroECLBBBNet}{3~[-5, 11]}
+\newcommand{\FTRibeiroGCLBBB}{0.848/0.824/0.997/0.873/0.894}  % fixed/broken=13/4 net=9~[1, 17] harm=none
+\newcommand{\FTRibeiroGCLBBBFB}{13/4}
+\newcommand{\FTRibeiroGCLBBBNet}{9~[1, 17]}
+\newcommand{\FTRibeiroHCLBBB}{0.831/0.796/0.997/0.869/0.904}  % fixed/broken=11/5 net=6~[-2, 15] harm=none
+\newcommand{\FTRibeiroHCLBBBFB}{11/5}
+\newcommand{\FTRibeiroHCLBBBNet}{6~[-2, 15]}
+\newcommand{\FTRibeiroGliteCLBBB}{0.837/0.787/0.998/0.895/0.905}  % fixed/broken=13/5 net=8~[0, 17] harm=none
+\newcommand{\FTRibeiroGliteCLBBBFB}{13/5}
+\newcommand{\FTRibeiroGliteCLBBBNet}{8~[0, 17]}
+\newcommand{\FTResnetAOneAVB}{0.578/0.780/0.965/0.459/0.603}
+\newcommand{\FTResnetCOneAVB}{0.561/0.648/0.975/0.495/0.599}  % fixed/broken=54/34 net=20~[1, 38] harm=sensitivity down -0.132 vs A0;F1 down -0.017 vs A0
+\newcommand{\FTResnetCOneAVBFB}{54/34}
+\newcommand{\FTResnetCOneAVBNet}{20~[1, 38]}
+\newcommand{\FTResnetEOneAVB}{0.576/0.742/0.968/0.470/0.621}  % fixed/broken=25/18 net=7~[-7, 21] harm=sensitivity down -0.038 vs A0;F1 down -0.002 vs A0
+\newcommand{\FTResnetEOneAVBFB}{25/18}
+\newcommand{\FTResnetEOneAVBNet}{7~[-7, 21]}
+\newcommand{\FTResnetGOneAVB}{0.594/0.748/0.971/0.492/0.620}  % fixed/broken=41/23 net=18~[3, 34] harm=sensitivity down -0.031 vs A0
+\newcommand{\FTResnetGOneAVBFB}{41/23}
+\newcommand{\FTResnetGOneAVBNet}{18~[3, 34]}
+\newcommand{\FTResnetHOneAVB}{0.608/0.742/0.974/0.515/0.613}  % fixed/broken=40/11 net=29~[15, 43] harm=sensitivity down -0.038 vs A0
+\newcommand{\FTResnetHOneAVBFB}{40/11}
+\newcommand{\FTResnetHOneAVBNet}{29~[15, 43]}
+\newcommand{\FTResnetGliteOneAVB}{0.578/0.711/0.972/0.487/0.598}  % fixed/broken=27/11 net=16~[4, 30] harm=sensitivity down -0.069 vs A0;F1 down -0.000 vs A0
+\newcommand{\FTResnetGliteOneAVBFB}{27/11}
+\newcommand{\FTResnetGliteOneAVBNet}{16~[4, 30]}
+\newcommand{\FTResnetACRBBB}{0.827/0.963/0.991/0.724/0.897}
+\newcommand{\FTResnetCCRBBB}{0.808/0.890/0.992/0.740/0.889}  % fixed/broken=11/13 net=-2~[-12, 8] harm=sensitivity down -0.073 vs A0;F1 down -0.018 vs A0;net negative (-2)
+\newcommand{\FTResnetCCRBBBFB}{11/13}
+\newcommand{\FTResnetCCRBBBNet}{-2~[-12, 8]}
+\newcommand{\FTResnetECRBBB}{0.869/0.945/0.994/0.805/0.901}  % fixed/broken=16/3 net=13~[5, 22] harm=sensitivity down -0.018 vs A0
+\newcommand{\FTResnetECRBBBFB}{16/3}
+\newcommand{\FTResnetECRBBBNet}{13~[5, 22]}
+\newcommand{\FTResnetGCRBBB}{0.871/0.963/0.994/0.795/0.888}  % fixed/broken=15/2 net=13~[5, 22] harm=none
+\newcommand{\FTResnetGCRBBBFB}{15/2}
+\newcommand{\FTResnetGCRBBBNet}{13~[5, 22]}
+\newcommand{\FTResnetHCRBBB}{0.855/0.972/0.992/0.763/0.846}  % fixed/broken=11/3 net=8~[1, 15] harm=none
+\newcommand{\FTResnetHCRBBBFB}{11/3}
+\newcommand{\FTResnetHCRBBBNet}{8~[1, 15]}
+\newcommand{\FTResnetGliteCRBBB}{0.852/0.954/0.993/0.770/0.903}  % fixed/broken=12/4 net=8~[1, 16] harm=sensitivity down -0.009 vs A0
+\newcommand{\FTResnetGliteCRBBBFB}{12/4}
+\newcommand{\FTResnetGliteCRBBBNet}{8~[1, 16]}
+\newcommand{\FTResnetACLBBB}{0.781/0.694/0.998/0.893/0.899}
+\newcommand{\FTResnetCCLBBB}{0.821/0.787/0.997/0.859/0.883}  % fixed/broken=13/8 net=5~[-5, 15] harm=none
+\newcommand{\FTResnetCCLBBBFB}{13/8}
+\newcommand{\FTResnetCCLBBBNet}{5~[-5, 15]}
+\newcommand{\FTResnetECLBBB}{0.768/0.704/0.997/0.844/0.874}  % fixed/broken=5/9 net=-4~[-12, 3] harm=F1 down -0.014 vs A0;net negative (-4)
+\newcommand{\FTResnetECLBBBFB}{5/9}
+\newcommand{\FTResnetECLBBBNet}{-4~[-12, 3]}
+\newcommand{\FTResnetGCLBBB}{0.800/0.741/0.997/0.870/0.858}  % fixed/broken=8/6 net=2~[-5, 9] harm=none
+\newcommand{\FTResnetGCLBBBFB}{8/6}
+\newcommand{\FTResnetGCLBBBNet}{2~[-5, 9]}
+\newcommand{\FTResnetHCLBBB}{0.834/0.815/0.996/0.854/0.886}  % fixed/broken=15/8 net=7~[-2, 17] harm=none
+\newcommand{\FTResnetHCLBBBFB}{15/8}
+\newcommand{\FTResnetHCLBBBNet}{7~[-2, 17]}
+\newcommand{\FTResnetGliteCLBBB}{0.798/0.787/0.995/0.810/0.884}  % fixed/broken=10/11 net=-1~[-11, 8] harm=net negative (-1)
+\newcommand{\FTResnetGliteCLBBBFB}{10/11}
+\newcommand{\FTResnetGliteCLBBBNet}{-1~[-11, 8]}

@@ -1,0 +1,12 @@
+verifying 90759 files...
+  10000/90759 checked, 32s elapsed
+  20000/90759 checked, 46s elapsed
+  30000/90759 checked, 59s elapsed
+  40000/90759 checked, 72s elapsed
+  50000/90759 checked, 86s elapsed
+  60000/90759 checked, 99s elapsed
+  70000/90759 checked, 112s elapsed
+  80000/90759 checked, 127s elapsed
+  90000/90759 checked, 143s elapsed
+
+DONE in 144s: ok=90759, mismatched=0, missing=0

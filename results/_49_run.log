@@ -1,0 +1,150 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08472 12 500 5000 24-Mar-2021 05:37:32'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08472 12 500 5000 24-Mar-2021 05:37:32'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08779 12 500 5000 24-Mar-2021 05:56:49'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08779 12 500 5000 24-Mar-2021 05:56:49'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08732 12 500 5000 24-Mar-2021 05:53:56'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08732 12 500 5000 24-Mar-2021 05:53:56'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08519 12 500 5000 24-Mar-2021 05:40:37'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08519 12 500 5000 24-Mar-2021 05:40:37'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08694 12 500 5000 24-Mar-2021 05:51:31'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08694 12 500 5000 24-Mar-2021 05:51:31'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS09361 12 500 5000 24-Mar-2021 06:33:59'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS09361 12 500 5000 24-Mar-2021 06:33:59'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08685 12 500 5000 24-Mar-2021 05:50:59'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08685 12 500 5000 24-Mar-2021 05:50:59'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08346 12 500 5000 24-Mar-2021 05:29:32'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08346 12 500 5000 24-Mar-2021 05:29:32'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS09320 12 500 5000 24-Mar-2021 06:31:22'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS09320 12 500 5000 24-Mar-2021 06:31:22'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08906 12 500 5000 24-Mar-2021 06:05:14'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08906 12 500 5000 24-Mar-2021 06:05:14'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08488 12 500 5000 24-Mar-2021 05:38:34'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08488 12 500 5000 24-Mar-2021 05:38:34'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08749 12 500 5000 24-Mar-2021 05:55:04'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08749 12 500 5000 24-Mar-2021 05:55:04'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08748 12 500 5000 24-Mar-2021 05:55:00'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08748 12 500 5000 24-Mar-2021 05:55:00'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08349 12 500 5000 24-Mar-2021 05:29:43'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08349 12 500 5000 24-Mar-2021 05:29:43'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08746 12 500 5000 24-Mar-2021 05:54:53'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08746 12 500 5000 24-Mar-2021 05:54:53'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08716 12 500 5000 24-Mar-2021 05:52:57'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08716 12 500 5000 24-Mar-2021 05:52:57'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08736 12 500 5000 24-Mar-2021 05:54:11'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08736 12 500 5000 24-Mar-2021 05:54:11'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS09150 12 500 5000 24-Mar-2021 06:20:51'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS09150 12 500 5000 24-Mar-2021 06:20:51'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08714 12 500 5000 24-Mar-2021 05:52:50'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08714 12 500 5000 24-Mar-2021 05:52:50'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08690 12 500 5000 24-Mar-2021 05:51:15'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08690 12 500 5000 24-Mar-2021 05:51:15'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08456 12 500 5000 24-Mar-2021 05:36:34'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08456 12 500 5000 24-Mar-2021 05:36:34'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08569 12 500 5000 24-Mar-2021 05:43:36'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08569 12 500 5000 24-Mar-2021 05:43:36'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS09342 12 500 5000 24-Mar-2021 06:32:44'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS09342 12 500 5000 24-Mar-2021 06:32:44'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\49_chapman_diagnostics.py:144: DeprecationWarning: rdrecord is deprecated; use read_record instead (see the migration guide). The legacy name will be removed in a future major release.
+  lambda item: wfdb.rdrecord(f"{PTBXL_DIR}/{item[1]['filename_hr']}").p_signal,
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS01052 12 500 500000/mV 16 0 15 31255 0 I'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'JS08755 12 500 5000 24-Mar-2021 05:55:26'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS08755 12 500 5000 24-Mar-2021 05:55:26'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base time is not a valid HH:MM:SS time, so it is ignored. Record line: 'S23074 12 500 5000 JS23074.mat 16+24 1000/mV 16 0 54 12431 0 I'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'S23074 12 500 5000 JS23074.mat 16+24 1000/mV 16 0 54 12431 0 I'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+'frozen-v1.2' checksums verified (6 files) - result unchanged.
+Chapman included records: 43366
+
+=== Item 1: baseline AUROC ===
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  ribeiro/1AVB: AUROC ptbxl(f1-8)=0.9636  chapman=0.9774
+  ribeiro/CRBBB: AUROC ptbxl(f1-8)=0.9963  chapman=0.9754
+  ribeiro/CLBBB: AUROC ptbxl(f1-8)=0.9978  chapman=0.9051
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  resnet/1AVB: AUROC ptbxl(f1-8)=0.9613  chapman=0.9578
+  resnet/CRBBB: AUROC ptbxl(f1-8)=0.9919  chapman=0.9718
+  resnet/CLBBB: AUROC ptbxl(f1-8)=0.9978  chapman=0.8916
+
+=== Item 2: signals (amplitude + lead identity) ===
+  Chapman (sample): n_read=1000 n_fail=0  lead-identity mean corr AVR/AVL/AVF = 0.9999/0.9998/0.9999
+  PTB-XL folds 1-8 (sample): n_read=1000 n_fail=0  lead-identity mean corr AVR/AVL/AVF = 1.0000/1.0000/1.0000
+
+=== Item 3: measurements (PR/QRS/HR, labelled vs unlabelled) ===
+  unig_features: 4/17418 (0.023%) ids completely absent from source (reported as missing, not dropped - reindex keeps every requested row regardless).
+  1AVB (PR_Int_Global): chapman pos_median=210.0 neg_median=160.0 (longer/wider in positives: True)  ptbxl pos_median=206.0 neg_median=174.0 (longer/wider in positives: True)
+  CRBBB (QRS_Dur_Global): chapman pos_median=163.0 neg_median=118.0 (longer/wider in positives: True)  ptbxl pos_median=172.0 neg_median=120.0 (longer/wider in positives: True)
+  CLBBB (QRS_Dur_Global): chapman pos_median=164.0 neg_median=118.0 (longer/wider in positives: True)  ptbxl pos_median=190.0 neg_median=120.0 (longer/wider in positives: True)
+
+=== Item 4: exclusions by reason and diagnosis ===
+  total excluded=1786  by_reason={'flat_or_invalid_lead': 1697, 'exact_duplicate_signal': 87, 'unreadable_file': 2}  no_dx_readable=2
+    1AVB positives among excluded: {'flat_or_invalid_lead': 16, 'exact_duplicate_signal': 1, 'unreadable_file': 0}
+    CRBBB positives among excluded: {'flat_or_invalid_lead': 1, 'exact_duplicate_signal': 3, 'unreadable_file': 0}
+    CLBBB positives among excluded: {'flat_or_invalid_lead': 1, 'exact_duplicate_signal': 1, 'unreadable_file': 0}
+
+=== Item 5: label prevalence ===
+  1AVB: chapman 1123/43366 (2.59%)  ptbxl(all 10 folds) 793/21799 (3.64%)
+  CRBBB: chapman 645/43366 (1.49%)  ptbxl(all 10 folds) 541/21799 (2.48%)
+  CLBBB: chapman 238/43366 (0.55%)  ptbxl(all 10 folds) 536/21799 (2.46%)
+
+=== Item 6: where it failed (fixed/broken split) ===
+  ribeiro/1AVB: fixed(miss->caught=59, FA->removed=85)  broken(case->missed=113, new FA=182)  net=-151
+  ribeiro/CRBBB: fixed(miss->caught=22, FA->removed=101)  broken(case->missed=44, new FA=54)  net=25
+  ribeiro/CLBBB: fixed(miss->caught=16, FA->removed=24)  broken(case->missed=10, new FA=40)  net=-10
+  resnet/1AVB: fixed(miss->caught=0, FA->removed=302)  broken(case->missed=105, new FA=17)  net=180
+  resnet/CRBBB: fixed(miss->caught=0, FA->removed=165)  broken(case->missed=42, new FA=26)  net=97
+  resnet/CLBBB: fixed(miss->caught=6, FA->removed=4)  broken(case->missed=1, new FA=81)  net=-72
+  item 6 breakdown matches results/48_chapman_score.json exactly (fixed_total, broken_total, net).
+
+wrote results\49_chapman_diagnostics.json

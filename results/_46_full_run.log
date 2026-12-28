@@ -1,0 +1,31 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798374580.369329   11012 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798374586.574852   11012 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798374589.376331   11012 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+45152 records in data\raw\chapman_full
+0 already processed (resuming), 45152 left to do
+  200/45152 done, 5.8 rec/s, ETA 129.6 min
+  400/45152 done, 5.8 rec/s, ETA 129.1 min
+  600/45152 done, 5.8 rec/s, ETA 127.2 min
+  800/45152 done, 5.8 rec/s, ETA 127.9 min
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\wfdb\io\_header.py:1663: UserWarning: The base date is not a valid DD/MM/YYYY date, so it is ignored. Record line: 'JS01052 12 500 500000/mV 16 0 15 31255 0 I'
+  record_fields = _ParsedRecordLine(**_parse_record_line(header_lines[0]))
+  1000/45152 done, 5.5 rec/s, ETA 132.9 min
+  1200/45152 done, 5.3 rec/s, ETA 137.8 min
+  1400/45152 done, 5.1 rec/s, ETA 142.2 min
+  1600/45152 done, 4.8 rec/s, ETA 150.4 min
+Traceback (most recent call last):
+  File "C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\46_chapman_measure_and_predict.py", line 212, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\physi\Measure-Twice-Diagnose-Once\scripts\46_chapman_measure_and_predict.py", line 172, in main
+    "rib_sig": ptbxl_to_ribeiro_input(rec["p_signal"]).astype(np.float32),
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\physi\Measure-Twice-Diagnose-Once\src\neural\ribeiro_convert.py", line 45, in ptbxl_to_ribeiro_input
+    return (reordered * RIBEIRO_SCALE_FACTOR).astype(np.float32)
+            ~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~
+numpy._core._exceptions._ArrayMemoryError: Unable to allocate 384. KiB for an array with shape (4096, 12) and data type float64

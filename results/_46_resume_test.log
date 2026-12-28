@@ -1,0 +1,21 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798371988.890598   24512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798371993.357122   24512 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798371995.875902   24512 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+=== RUN 1: process all 20 ===
+20 records in data\raw\chapman
+0 already processed (resuming), 20 left to do
+Done. 20 records processed this run in 284.2s
+after run 1: 20 predicted, 0 excluded (total 20, expected 20)
+
+=== Simulate a crash: truncate predictions to keep only the first 5 rows ===
+=== RUN 2: resume ===
+20 records in data\raw\chapman
+5 already processed (resuming), 15 left to do
+Done. 15 records processed this run in 257.5s
+after run 2 (resumed): 20 predicted, 0 excluded
+all 20 accounted for exactly once: True

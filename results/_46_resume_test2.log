@@ -1,0 +1,27 @@
+C:\Users\physi\AppData\Roaming\Python\Python313\site-packages\requests\__init__.py:109: RequestsDependencyWarning: urllib3 (2.5.0) or chardet (7.7.0)/charset_normalizer (3.4.2) doesn't match a supported version!
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798372923.039184   14140 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798372927.202199   14140 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1798372929.586052   14140 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 AVX_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+=== RUN 1: process all 25 (chunk size 7) ===
+25 records in data\raw\chapman
+0 already processed (resuming), 25 left to do
+  7/25 done, 2.9 rec/s, ETA 0.1 min
+  14/25 done, 4.0 rec/s, ETA 0.0 min
+  21/25 done, 4.4 rec/s, ETA 0.0 min
+  25/25 done, 4.4 rec/s, ETA 0.0 min
+Done. 25 records processed this run in 5.7s
+run1 wall time: 13.9s
+after run 1: 25 predicted, 0 excluded (total 25, expected 25)
+=== RUN 2: resume mid-chunk ===
+25 records in data\raw\chapman
+9 already processed (resuming), 16 left to do
+  7/16 done, 4.1 rec/s, ETA 0.0 min
+  14/16 done, 4.6 rec/s, ETA 0.0 min
+  16/16 done, 4.0 rec/s, ETA 0.0 min
+Done. 16 records processed this run in 4.0s
+after run 2: 25 predicted, 0 excluded
+all 25 accounted for exactly once: True
