@@ -63,6 +63,7 @@
 
 % Per diagnosis, Ribeiro, system G NET
 \newcommand{\DevGNetOneAVB}{74}  \newcommand{\DevGNetOneAVBCI}{[38, 109]}
+\newcommand{\DevHNetOneAVB}{79}  \newcommand{\DevHNetOneAVBCI}{[47, 112]}
 \newcommand{\DevGNetCRBBB}{42}   \newcommand{\DevGNetCRBBBCI}{[20, 64]}
 \newcommand{\DevGNetCLBBB}{34}   \newcommand{\DevGNetCLBBBCI}{[16, 53]}
 \newcommand{\DevGRatioOneAVB}{1.57}
@@ -104,6 +105,19 @@
 % ---------------------------------------------------------------------
 \newcommand{\FinalRibeiroGNet}{25}        \newcommand{\FinalRibeiroGNetCI}{[5, 47]}
 \newcommand{\NDecisionsFinal}{13{,}143}
+
+% Pooled NET [CI], final test, every method, both classifiers (point 8 /
+% override table: pooled net across all three diagnoses). Source:
+% results/31_final_test_score_frozen-v1.2.json -> <classifier>.pooled.<method>.net_point/net_95ci.
+\newcommand{\FinalPooledNetCRibeiro}{2}    \newcommand{\FinalPooledNetCRibeiroCI}{[-14, 16]}
+\newcommand{\FinalPooledNetERibeiro}{6}    \newcommand{\FinalPooledNetERibeiroCI}{[-7, 19]}
+\newcommand{\FinalPooledNetHRibeiro}{39}   \newcommand{\FinalPooledNetHRibeiroCI}{[16, 60]}
+\newcommand{\FinalPooledNetGliteRibeiro}{25} \newcommand{\FinalPooledNetGliteRibeiroCI}{[6, 43]}
+\newcommand{\FinalPooledNetCResnet}{23}    \newcommand{\FinalPooledNetCResnetCI}{[1, 46]}
+\newcommand{\FinalPooledNetEResnet}{16}    \newcommand{\FinalPooledNetEResnetCI}{[-1, 34]}
+\newcommand{\FinalPooledNetGResnet}{33}    \newcommand{\FinalPooledNetGResnetCI}{[14, 52]}
+\newcommand{\FinalPooledNetHResnet}{44}    \newcommand{\FinalPooledNetHResnetCI}{[26, 64]}
+\newcommand{\FinalPooledNetGliteResnet}{23} \newcommand{\FinalPooledNetGliteResnetCI}{[5, 41]}
 
 \newcommand{\DevRateRibeiroGPerThousandECG}{8.6}     \newcommand{\DevRateRibeiroGPerThousandECGCI}{[5.91, 11.25]}
 \newcommand{\DevRateRibeiroGPerThousandDec}{2.87}    \newcommand{\DevRateRibeiroGPerThousandDecCI}{[1.97, 3.75]}
@@ -177,6 +191,11 @@
 \newcommand{\FinalEqCasesLostResnet}{3}       \newcommand{\FinalEqCasesLostResnetCI}{[-7, 14]}
 \newcommand{\FinalEqSpecRibeiro}{0.9923}      \newcommand{\FinalEqSpecRibeiroCI}{[0.9906, 0.9939]}
 \newcommand{\FinalEqSpecResnet}{0.9854}       \newcommand{\FinalEqSpecResnetCI}{[0.9831, 0.9876]}
+% Same two numbers above, sign-flipped for plain-count prose ("N more cases
+% caught/lost" rather than "a negative value means..."). Ribeiro's
+% \FinalEqCasesLostRibeiro is -12 (more cases caught); ResNet's is +3 (cases lost).
+\newcommand{\FinalCasesCaughtRibeiro}{12}     \newcommand{\FinalCasesCaughtRibeiroCI}{[-3, 25]}
+\newcommand{\FinalCasesLostResnetPlain}{3}    \newcommand{\FinalCasesLostResnetCI}{[-7, 14]}
 
 % ---------------------------------------------------------------------
 % Section Results.4 -- Chapman-Shaoxing/Ningbo, full release, frozen-v1.2.
@@ -256,6 +275,9 @@
 \newcommand{\ChapEqCasesLostRibeiro}{133}     \newcommand{\ChapEqCasesLostRibeiroCI}{[101, 172]}
 \newcommand{\ChapEqFalseAlarmsResnet}{169}    \newcommand{\ChapEqFalseAlarmsResnetCI}{[132, 208]}
 \newcommand{\ChapEqCasesLostResnet}{45}       \newcommand{\ChapEqCasesLostResnetCI}{[29, 62]}
+% Same Ribeiro false-alarm number above, sign-flipped for plain-count prose
+% ("N more false alarms" rather than a negative removed-count).
+\newcommand{\ChapEqMoreFalseAlarmsRibeiro}{87} \newcommand{\ChapEqMoreFalseAlarmsRibeiroCI}{[47, 128]}
 
 % ---------------------------------------------------------------------
 % Section Results.5 -- Post-hoc diagnostics. All labelled post-hoc in text.
@@ -300,6 +322,10 @@
 \newcommand{\SensCRBBBRibeiroG}{-0.064}  \newcommand{\SensCRBBBRibeiroGCI}{[-0.129, 0.000]}
 \newcommand{\SensCRBBBRibeiroH}{-0.046}  \newcommand{\SensCRBBBRibeiroHCI}{[-0.106, 0.016]}
 \newcommand{\SensCRBBBRibeiroGlite}{-0.028} \newcommand{\SensCRBBBRibeiroGliteCI}{[-0.080, 0.026]}
+% Raw CRBBB sensitivity values (Ribeiro, A0 vs Measurements), for the abstract.
+% Same source file, per_diagnosis.CRBBB.A0/.G.sensitivity.
+\newcommand{\SensCRBBBRibeiroAVal}{0.908}
+\newcommand{\SensCRBBBRibeiroGVal}{0.844}
 \newcommand{\SensCRBBBResnetC}{-0.073}  \newcommand{\SensCRBBBResnetCCI}{[-0.130, -0.022]}
 \newcommand{\SensCRBBBResnetE}{-0.018}  \newcommand{\SensCRBBBResnetECI}{[-0.046, 0.000]}
 \newcommand{\SensCRBBBResnetG}{0.000}   \newcommand{\SensCRBBBResnetGCI}{[-0.027, 0.028]}

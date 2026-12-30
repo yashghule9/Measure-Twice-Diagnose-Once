@@ -4,14 +4,15 @@
 \citation{jin2024knowledgefused}
 \citation{irankhah2026ragtrace}
 \citation{cheng2016widedeep}
-\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{}\protected@file@percent }
+\citation{natarajan2020widedeep}
 \citation{ribeiro2020automatic}
 \citation{wagner2020ptbxl}
 \citation{strodthoff2023ptbxlplus}
 \citation{zheng2022chapman}
 \citation{kalyakulina2020ludb}
 \citation{laguna1997qtdb}
+\@writefile{toc}{\contentsline {section}{\numberline {I}Introduction}{1}{}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {II}Related Work}{1}{}\protected@file@percent }
 \citation{wagner2020ptbxl}
 \citation{zheng2022chapman}
 \citation{ribeiro2020automatic}
@@ -28,34 +29,35 @@
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-D}}Measurements}{3}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-E}}Wave-delineation model}{3}{}\protected@file@percent }
 \newlabel{sec:wavemodel}{{\mbox  {III-E}}{3}{}{subsection.3.5}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Methods compared: plain name, combiner, measurements used.}}{3}{}\protected@file@percent }
-\newlabel{tab:methods}{{I}{3}{}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-F}}Methods compared}{3}{}\protected@file@percent }
 \newlabel{sec:methodscompare}{{\mbox  {III-F}}{3}{}{subsection.3.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {I}{\ignorespaces Methods compared: plain name, combiner, measurements used.}}{3}{}\protected@file@percent }
+\newlabel{tab:methods}{{I}{3}{}{table.1}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-G}}How cut-offs were chosen}{4}{}\protected@file@percent }
 \newlabel{sec:cutoffs}{{\mbox  {III-G}}{4}{}{subsection.3.7}{}}
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-H}}Net gain and the patient-level bootstrap}{4}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {\mbox  {III-I}}Pass marks and the freeze}{4}{}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Pooled NET vs.\ Neural-only, per 1{,}000 ECGs, 95\% CI, for the full-measurement combiner (Measurements; Meas-3 on Chapman), across the three evaluations in this paper. Hatching distinguishes the ResNet bars.}}{4}{}\protected@file@percent }
+\newlabel{sec:passmarks}{{\mbox  {III-I}}{4}{}{subsection.3.9}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Pooled NET vs.\ Neural-only, per 1{,}000 ECGs, 95\% CI, across the three evaluations in this paper. Measurements and Meas-3 are shown as separate series; Measurements was never run on Chapman, so those two bars are absent there (Section~\ref {sec:methodscompare}), not zero. Shade distinguishes classifier (light: Ribeiro, dark: ResNet); hatching distinguishes method (plain: Measurements, hatched: Meas-3).}}{4}{}\protected@file@percent }
 \newlabel{fig:netgain}{{2}{4}{}{figure.2}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {IV}Development Results (Folds 1--8)}{4}{}\protected@file@percent }
 \newlabel{sec:devresults}{{IV}{4}{}{section.4}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Two real decisions, development data (fold 7, inside folds 1--8; never fold 9/10 or Chapman), pretrained classifier, 1AVB, from the same fixed-seed example list used throughout this paper. Fixed (top): record 18930, true label positive, Neural-only missed it (prob.\ 0.192, pred.\ 0), Measurements caught it (prob.\ 0.640, pred.\ 1), driven by a Uni-G PR interval of 254\,ms. Broken (bottom): record 1156, true label negative, Neural-only correctly called it negative (prob.\ 0.127, pred.\ 0), Measurements wrongly flipped it to positive (prob.\ 0.472, pred.\ 1), driven by a borderline-high PR interval (186\,ms) combined with a wide QRS (146\,ms). Brackets mark one representative beat's approximate onset span, placed by a simple search on the raw trace for this figure only; they are not Uni-G's own delineation and are illustrative, not a re-derivation of the measured values.}}{5}{}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Two real decisions, pretrained classifier, 1AVB, from a development rehearsal pass (fit on folds 1--6, tested on folds 7--8; inside folds 1--8, never fold 9/10 or Chapman). Both records were drawn from the pool of records where Measurements and Neural-only disagreed on this rehearsal test, using a fixed random seed set before this test ran (not hand-picked); the first fixed and first broken record in that seeded list are shown. Fixed (top): record 18930, true label positive, Neural-only missed it (prob.\ 0.192, pred.\ 0), Measurements caught it (prob.\ 0.640, pred.\ 1), driven by a Uni-G PR interval of 254\,ms. Broken (bottom): record 1156, true label negative, Neural-only correctly called it negative (prob.\ 0.127, pred.\ 0), Measurements wrongly flipped it to positive (prob.\ 0.472, pred.\ 1), driven by a PR interval of 186\,ms combined with a wide QRS (146\,ms). Brackets mark one representative beat's approximate onset span, placed by a simple search on the raw trace for this figure only; they are not Uni-G's own delineation and are illustrative, not a re-derivation of the measured values.}}{5}{}\protected@file@percent }
 \newlabel{fig:example}{{3}{5}{}{figure.3}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {V}Main Test Results (Folds 9 and 10)}{5}{}\protected@file@percent }
 \newlabel{sec:main-test}{{V}{5}{}{section.5}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {VI}Chapman-Shaoxing/Ningbo External Test}{5}{}\protected@file@percent }
-\newlabel{sec:chapman}{{VI}{5}{}{section.6}{}}
-\newlabel{sec:chapman-methods}{{VI}{5}{}{section.6}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Final test (folds 9+10), every method, by diagnosis and classifier. Metrics cells are F1/sensitivity/specificity/precision/AUPRC. Fixed/broken are raw decision counts; NET is fixed minus broken, 95\% CI. No cell's NET interval was entirely below zero.}}{6}{}\protected@file@percent }
-\newlabel{tab:full}{{II}{6}{}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {II}{\ignorespaces Pooled NET [95\% CI] vs.\ Neural-only, every method, both classifiers, summed across the three diagnoses, final test.}}{5}{}\protected@file@percent }
+\newlabel{tab:pooled-final}{{II}{5}{}{table.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Final test (folds 9+10), every method, by diagnosis and classifier. Metrics cells are F1/sensitivity/specificity/precision/AUPRC. Fixed/broken are raw decision counts; NET is fixed minus broken, 95\% CI. No cell's NET interval was entirely below zero.}}{6}{}\protected@file@percent }
+\newlabel{tab:full}{{III}{6}{}{table.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {VI}Chapman-Shaoxing/Ningbo External Test}{6}{}\protected@file@percent }
+\newlabel{sec:chapman}{{VI}{6}{}{section.6}{}}
+\newlabel{sec:chapman-methods}{{VI}{6}{}{section.6}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VII}Post-hoc Diagnostics}{6}{}\protected@file@percent }
 \newlabel{sec:posthoc}{{VII}{6}{}{section.7}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {III}{\ignorespaces Chapman-Shaoxing/Ningbo, per diagnosis and classifier: $n$ positive, Neural-only and Meas-3 (F1/sens/spec/AUPRC), NET [95\% CI], and the fixed/broken decomposition into newly-caught cases, false alarms removed, newly-missed cases, and new false alarms. $\dagger $ marks an interval entirely below zero.}}{7}{}\protected@file@percent }
-\newlabel{tab:chapman}{{III}{7}{}{table.3}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Chapman-Shaoxing/Ningbo, per diagnosis and classifier: $n$ positive, Neural-only and Meas-3 (F1/sens/spec/AUPRC), NET [95\% CI], and the fixed/broken decomposition into newly-caught cases, false alarms removed, newly-missed cases, and new false alarms. $\dagger $ marks an interval entirely below zero.}}{7}{}\protected@file@percent }
+\newlabel{tab:chapman}{{IV}{7}{}{table.4}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {VIII}Discussion}{7}{}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {IX}Limitations}{7}{}\protected@file@percent }
-\newlabel{sec:limitations}{{IX}{7}{}{section.9}{}}
 \citation{wagner2020ptbxl}
 \citation{strodthoff2023ptbxlplus}
 \citation{zheng2022chapman}
@@ -69,13 +71,16 @@
 \bibcite{jin2024knowledgefused}{3}
 \bibcite{irankhah2026ragtrace}{4}
 \bibcite{cheng2016widedeep}{5}
-\bibcite{wagner2020ptbxl}{6}
-\bibcite{strodthoff2023ptbxlplus}{7}
-\bibcite{zheng2022chapman}{8}
-\bibcite{kalyakulina2020ludb}{9}
-\bibcite{laguna1997qtdb}{10}
-\@writefile{lot}{\contentsline {table}{\numberline {IV}{\ignorespaces Wave-delineation model error (MAE, ms): own LUDB test split vs.\ the fully external QTDB, and bias vs.\ two clinical tools on PTB-XL+.}}{8}{}\protected@file@percent }
-\newlabel{tab:wavemodel}{{IV}{8}{}{table.4}{}}
+\bibcite{natarajan2020widedeep}{6}
+\bibcite{wagner2020ptbxl}{7}
+\bibcite{strodthoff2023ptbxlplus}{8}
+\bibcite{zheng2022chapman}{9}
+\bibcite{kalyakulina2020ludb}{10}
+\bibcite{laguna1997qtdb}{11}
+\@writefile{lot}{\contentsline {table}{\numberline {V}{\ignorespaces Wave-delineation model error (MAE, ms): own LUDB test split vs.\ the fully external QTDB, and bias vs.\ two clinical tools on PTB-XL+.}}{8}{}\protected@file@percent }
+\newlabel{tab:wavemodel}{{V}{8}{}{table.5}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {IX}Limitations}{8}{}\protected@file@percent }
+\newlabel{sec:limitations}{{IX}{8}{}{section.9}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {X}Conclusion}{8}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {XI}Data and Code Availability}{8}{}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{References}{8}{}\protected@file@percent }

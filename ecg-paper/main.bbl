@@ -52,6 +52,11 @@ H.-T. Cheng, L.~Koc, J.~Harmsen, T.~Shaked, T.~Chandra, H.~Aradhye,
   Recommender Systems (DLRS@RecSys)}.\hskip 1em plus 0.5em minus 0.4em\relax
   ACM, 2016, pp. 7--10.
 
+\bibitem{natarajan2020widedeep}
+A.~Natarajan, Y.~Chang, S.~Mariani, A.~Rahman, G.~Boverman, S.~Vij, and
+  J.~Rubin, ``A wide and deep transformer neural network for 12-lead {ECG}
+  classification,'' in \emph{Computing in Cardiology}, vol.~47, 2020.
+
 \bibitem{wagner2020ptbxl}
 P.~Wagner, N.~Strodthoff, R.-D. Bousseljot, D.~Kreiseler, F.~I. Lunze,
   W.~Samek, and T.~Schaeffter, ``{PTB-XL}, a large publicly available

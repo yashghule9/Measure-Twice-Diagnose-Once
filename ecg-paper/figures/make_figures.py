@@ -11,71 +11,67 @@ plt.rcParams["font.family"] = "serif"
 plt.rcParams["pdf.fonttype"] = 42
 
 # ---------------------------------------------------------------------
-# Figure 2: pooled NET per 1,000 ECGs vs. Neural-only, for the
-# full-measurement combiner (Measurements on dev/final test; Meas-3 on
-# Chapman), across the three evaluations in this paper.
-# Development: reports/12_unified_table.md -> \DevRateRibeiroGPerThousandECG;
-#   ResNet point = \DevPooledNetGResnet (53, CI [21,85]) x1000 / 17,418
-#   records (\NFoldsOneToEight) = 3.04 [1.21, 4.88], same transform.
-# Final test: reports/14_final_test_folds910.md -> \TestRateRibeiroGPerThousandECG
-#   (point only, no stored CI for this rate); ResNet point estimate is the
-#   sum of its three per-diagnosis G NET values (\FinalResnetGOneAVB=18,
-#   \FinalResnetGCRBBB=13, \FinalResnetGCLBBB=2, summing to 33, the same
-#   pooling-by-summation already used for \DevPooledNetG) x1000 / 4,381
-#   final-test ECGs (\NFoldsNineTen) = 7.53; no CI plotted for this one bar,
-#   since summing per-diagnosis CI bounds would not be a valid pooled
-#   bootstrap interval.
-# Chapman: numbers.tex \ChapRateRibeiroGlitePerThousandECG /
-#   \ChapRateResnetGlitePerThousandECG (derived, same transform, see numbers.tex).
+# Figure 2: pooled NET per 1,000 ECGs vs. Neural-only, Measurements and
+# Meas-3 shown as separate series, both classifiers, across development,
+# final test and Chapman. Measurements was never run on Chapman (point 5),
+# so those two bars are simply absent there, not zero.
+# Every rate = committed pooled NET point/CI from numbers.tex x1000 / N,
+# the same linear transform already used for the existing per-1,000 rates.
+# N: dev=17,418 (\NFoldsOneToEight); final test=4,381 (\NFoldsNineTen);
+# Chapman=43,366 (\NChapmanIncluded).
+# Dev Measurements: \DevPooledNetG=150[103,196] (Ribeiro), \DevPooledNetGResnet=53[21,85].
+# Dev Meas-3: \GliteSameToolNetRibeiro=79[41,119], \GliteSameToolNetResnet=0[-26,28].
+# Final Measurements: \FinalRibeiroGNet=25[5,47], \FinalPooledNetGResnet=33[14,52].
+# Final Meas-3: \FinalPooledNetGliteRibeiro=25[6,43], \FinalPooledNetGliteResnet=23[5,41].
+# Chapman Meas-3: \ChapmanRibeiroGliteNet=-136[-190,-83], \ChapmanResnetGliteNet=205[152,258].
 # ---------------------------------------------------------------------
-stages = ["Development\n(folds 1-8)", "Final test\n(folds 9+10)", "Chapman\n(external)"]
-ribeiro_rate = [8.6, 5.71, -3.14]
-ribeiro_lo = [5.91, None, -4.38]
-ribeiro_hi = [11.25, None, -1.91]
-resnet_rate = [3.04, None, 4.73]
-resnet_lo = [1.21, None, 3.51]
-resnet_hi = [4.88, None, 5.95]
+stages = ["Development\n(folds 1-8)\nN=17,418", "Final test\n(folds 9+10)\nN=4,381",
+          "Chapman\n(external)\nN=43,366"]
 
-# Final-test ResNet rate: NET 33 (sum of per-diagnosis G NET: 18+13+2) over
-# N final-test ECGs (4,381), same transform as the other points; CI from
-# summing per-diagnosis CI bounds is not exact for a pooled bootstrap, so
-# only the point estimate is plotted for this one bar (no whisker) -- the
-# pooled bootstrap CI for G on the final test is reported in prose/Table
-# in main.tex (NET 25 [5,47] for Ribeiro; ResNet pooled G NET is not
-# separately reported as a single pooled number in results/31, so this
-# bar uses the per-diagnosis sum as a point estimate only).
-resnet_rate[1] = round(33 * 1000 / 4381, 2)
+
+def rate(net, lo, hi, n):
+    return net * 1000 / n, lo * 1000 / n, hi * 1000 / n
+
+
+N = [17418, 4381, 43366]
+# series[name] = (color, hatch, [(net,lo,hi) or None for each of 3 stages])
+series = {
+    "Measurements, Ribeiro": ("0.85", "", [(150, 103, 196), (25, 5, 47), None]),
+    "Measurements, ResNet":  ("0.4", "",   [(53, 21, 85), (33, 14, 52), None]),
+    "Meas-3, Ribeiro":       ("0.85", "//", [(79, 41, 119), (25, 6, 43), (-136, -190, -83)]),
+    "Meas-3, ResNet":        ("0.4", "//",  [(0, -26, 28), (23, 5, 41), (205, 152, 258)]),
+}
 
 x = np.arange(len(stages))
-w = 0.35
+n_series = len(series)
+w = 0.8 / n_series
 
-fig, ax = plt.subplots(figsize=(3.4, 2.6))
+fig, ax = plt.subplots(figsize=(3.6, 2.9))
+for i, (label, (color, hatch, vals)) in enumerate(series.items()):
+    offset = (i - (n_series - 1) / 2) * w
+    heights, lo_err, hi_err, present = [], [], [], []
+    for v, n in zip(vals, N):
+        if v is None:
+            heights.append(0); lo_err.append(0); hi_err.append(0); present.append(False)
+        else:
+            pt, lo, hi = rate(*v, n)
+            heights.append(pt); lo_err.append(pt - lo); hi_err.append(hi - pt); present.append(True)
+    xs = [x[j] + offset for j in range(len(stages)) if present[j]]
+    hs = [heights[j] for j in range(len(stages)) if present[j]]
+    errs = [[lo_err[j] for j in range(len(stages)) if present[j]],
+            [hi_err[j] for j in range(len(stages)) if present[j]]]
+    ax.bar(xs, hs, w, yerr=errs, capsize=2, color=color, edgecolor="black",
+           hatch=hatch, label=label, error_kw=dict(elinewidth=0.7))
 
-
-def err(vals, los, his):
-    lo_err = [0 if lo is None else v - lo for v, lo in zip(vals, los)]
-    hi_err = [0 if hi is None else hi - v for v, hi in zip(vals, his)]
-    return [lo_err, hi_err]
-
-
-ribeiro_err = err(ribeiro_rate, ribeiro_lo, ribeiro_hi)
-resnet_err = err(resnet_rate, resnet_lo, resnet_hi)
-
-b1 = ax.bar(x - w / 2, ribeiro_rate, w, yerr=ribeiro_err, capsize=3,
-            color="0.85", edgecolor="black", hatch="", label="Ribeiro",
-            error_kw=dict(elinewidth=0.8))
-b2 = ax.bar(x + w / 2, resnet_rate, w, yerr=resnet_err, capsize=3,
-            color="0.4", edgecolor="black", hatch="///", label="ResNet",
-            error_kw=dict(elinewidth=0.8))
 ax.axhline(0, color="black", linewidth=0.6)
 ax.set_xticks(x)
-ax.set_xticklabels(stages, fontsize=6.5)
-ax.set_ylabel("Pooled NET per 1,000 ECGs\nvs. Neural-only (95% CI where available)",
-              fontsize=7.5)
-ax.tick_params(labelsize=7.5)
-ax.legend(fontsize=7, frameon=False, loc="upper right")
+ax.set_xticklabels(stages, fontsize=6)
+ax.set_ylabel("Pooled NET per 1,000 ECGs\nvs. Neural-only (95% CI)", fontsize=7.5)
+ax.tick_params(labelsize=7)
+ax.legend(fontsize=5.8, frameon=True, facecolor="white", edgecolor="none",
+          loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2)
 fig.tight_layout()
-fig.savefig("net_gain.pdf")
+fig.savefig("net_gain.pdf", bbox_inches="tight")
 plt.close(fig)
 
 # ---------------------------------------------------------------------

@@ -5,44 +5,50 @@
 \usepackage{balance}
 \usepackage{multirow}
 \usepackage{array}
+\usepackage{url}
+\setlength{\textfloatsep}{4pt plus 1pt minus 2pt}
+\setlength{\floatsep}{3pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 2pt}
+\setlength{\abovecaptionskip}{2pt}
+\setlength{\belowcaptionskip}{0pt}
 
 \begin{document}
 
 \title{Measure Twice, Diagnose Once? Adding ECG Measurements to Neural
 Classifiers Helps Internally but Does Not Transfer}
 
-% Author block intentionally left blank -- withheld for now per request.
-% TODO: insert author names, affiliations and emails before submission.
+% TODO: insert remaining co-authors, affiliations and emails before submission.
 % TODO: insert funding/acknowledgment statement before submission.
-\author{\IEEEauthorblockN{} \IEEEauthorblockA{}}
+% TODO: insert author contributions statement before submission.
+\author{\IEEEauthorblockN{Yash\IEEEauthorrefmark{1}, TODO\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}TODO: affiliation, address, email\\
+\IEEEauthorrefmark{2}TODO: remaining co-authors and affiliations}}
 
 \maketitle
 
 \begin{abstract}
-A neural classifier scores a 12-lead electrocardiogram (ECG) without
-stating why. We tested whether adding explicit measurements (PR interval,
-QRS duration, heart rate, and six V1/V6 amplitude values) to a pretrained
-classifier's score could correct its mistakes, each correction with a
-visible reason. We compared the neural score alone against hand-written
-rules, an ontology-guided evidence combiner, a logistic regression and a
-gradient-boosted model on the score plus all measurements, and a
-three-measurement restriction of the regression, across three diagnoses
-and two classifiers (one pretrained, one trained from scratch), using
-PTB-XL. On development data, the full-measurement combiner gave the
-largest gain over the neural score alone on the pretrained classifier, and
-a similar gain on the other. On a held-out internal test it still beat the
-neural score alone on the pretrained classifier, but gradient boosting did
-at least as well, reversing the development ranking. Two separate findings
-follow on an external dataset from different hardware: swapping measuring
-tools inside PTB-XL failed badly at an unchanged cut-off; and, using one
-measurement source throughout, transfer to that dataset failed on the
-pretrained classifier, for a reason this paper could not establish. The
-second classifier's external result was numerically positive but came with
-a lower macro-F1 and more missed cases than the neural score alone, so it
-is not evidence of better detection. Measurements corrected the classifier
-on data resembling what they were built on; neither that correction nor the
-ranking between combiners held once the measuring instrument or the test
-set changed.
+Neural networks classify 12-lead electrocardiograms (ECGs) well, but their
+errors are hard to check. We tested whether explicit measurements can
+correct a classifier's errors, whether the way they are added matters, and
+whether any gain transfers to another dataset. We studied first-degree
+atrioventricular block and complete right and left bundle branch block. The
+neural score alone was compared with learned decision-tree rules,
+ontology-guided evidence, and logistic regression and gradient boosting on
+the score plus nine measurements. Net gain was the number of decisions
+corrected minus the number broken. Methods were developed on
+\NFoldsOneToEight{} PTB-XL records and frozen before testing on
+\NFoldsNineTen{} others. For a pretrained classifier, logistic regression
+with measurements gave a net gain of \FinalRibeiroGNet{} decisions (95\%
+interval \FinalRibeiroGNetCI{}), meeting the pre-specified criterion,
+although sensitivity for right bundle branch block fell from
+\SensCRBBBRibeiroAVal{} to \SensCRBBBRibeiroGVal{}. Rules and
+ontology-guided evidence showed no clear gain. On \NChapmanIncluded{}
+external records from Chapman-Shaoxing/Ningbo, only a three-measurement
+version could be tested. It made the pretrained classifier worse (net
+\ChapmanRibeiroGliteNet{}, \ChapmanRibeiroGliteNetCI{}). For a second
+classifier, trained on PTB-XL, the external net was positive, but macro-F1
+fell and more cases were missed. Measurements gave a modest gain within
+PTB-XL that did not carry over to the external dataset.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -51,61 +57,59 @@ electrocardiography, deep learning, rule-based systems, external validation
 
 \section{Introduction}
 Automated interpretation of the 12-lead ECG increasingly relies on neural
-networks trained end to end on raw waveforms \cite{ribeiro2020automatic}. These
-models reach high discrimination on many diagnoses, but a clinician reading
-their output sees a score, not a reason. Cardiology has an older, independent
-source of evidence for the same diagnoses: measured intervals and amplitudes
-(PR interval, QRS duration, heart rate, and related quantities) that
-guidelines already use to define disease. If a neural classifier's mistakes can
-be corrected using these measurements, and the correction can be stated as
-``interval $X$ was long, so the score was raised'', the result is both more
-accurate and more auditable.
+networks trained end to end on raw waveforms \cite{ribeiro2020automatic}.
+These models discriminate well on many diagnoses, but a clinician reading
+their output sees a score, not a reason. Cardiology has an older,
+independent source of evidence for the same diagnoses: measured intervals
+and amplitudes (PR interval, QRS duration, heart rate) that guidelines
+already use to define disease. If a neural classifier's mistakes can be
+corrected using these measurements, with the correction stated as
+``interval $X$ was long, so the score was raised'', the result is both
+more accurate and more auditable.
 
-This paper tests that claim directly, without assuming it. We ask two
-questions. First, do explicit measurements correct a neural classifier's
-mistakes, beyond what the neural score already captures? Second, does the way
-measurements are added matter -- hand-written rules, an ontology-guided
-evidence combiner restricted to automatically derivable measurements, or a
-learned combiner on the full measurement set -- and does any of these transfer
-from the data they were built on to a different measuring instrument?
+This paper tests that claim directly. We ask two questions. First, do
+explicit measurements correct a neural classifier's mistakes, beyond what
+the neural score already captures? Second, does the way measurements are
+added matter -- learned decision-tree rules, an ontology-guided evidence
+combiner restricted to automatically derivable measurements, or a learned
+combiner on the full measurement set -- and does any of these transfer to a
+different measuring instrument?
 
-We report a pilot, not a finished system. Three diagnoses were studied:
-first-degree atrioventricular block (1AVB), complete right bundle
-branch block (CRBBB), and complete left bundle branch block (CLBBB). All design
-decisions, including a measured empirical scale factor for the classifier's
-input and a data-loading bug found before any test score was computed, are
-recorded in Section~\ref{sec:methods}, with the file in which they were
-found. A gain measured during development is reported separately from the
-same gain measured on data frozen before it was seen, and again from an
-external dataset collected on different hardware; the paper does not
-present the first as if it were the third, and it keeps two distinct
+We report a pilot on three diagnoses: first-degree atrioventricular block
+(1AVB), complete right bundle branch block (CRBBB), and complete left
+bundle branch block (CLBBB). Design decisions, including a measured
+empirical scale factor and a data-loading bug found before any test score
+was computed, are recorded in Section~\ref{sec:methods} with the file they
+were found in. A gain measured during development is reported separately
+from the same gain on data frozen before it was seen, and again on an
+external dataset on different hardware; this paper keeps two distinct
 negative findings -- a cross-measuring-tool failure inside PTB-XL, and a
-same-tool failure on the external dataset -- separate rather than treating
+same-tool failure on the external dataset -- separate, rather than treating
 one as the explanation for the other.
 
 \section{Related Work}
-Combining a neural ECG classifier with explicit measurements is not a new idea.
+Combining a neural ECG classifier with explicit measurements is not new.
 The Handcrafted-Rule-Enhanced Neural Network \cite{bian2022hrnn} encodes
-clinician rules in a separate rule-inference module and fuses its output
-with a convolutional classifier's prediction through a super-learner that
-treats both as meta-learners, reporting gains on multiple arrhythmias. A
-knowledge-fused deep network \cite{jin2024knowledgefused} combines a
-diagnostic knowledge graph with a convolutional backbone and adds an
-RR-interval-based post-processing step that corrects sinus bradycardia and
-tachycardia predictions after the network's output, and checks
-generalization against three external public datasets (MIT-BIH, CODE,
-PTB-XL), with detailed results only in supplementary material. RAG-TRACE
-\cite{irankhah2026ragtrace} traces which measurement evidence supports each
-statement in an automatically generated ECG report, addressing
-auditability rather than accuracy, and does not test cross-classifier or
-cross-instrument transfer. All three combine a learned signal model with
-structured, measurement- or knowledge-level evidence, as we do; our
-combiners (a logistic regression and a gradient-boosted model over a
-neural score alongside raw measurements) follow the general wide-plus-deep
-pattern of combining a learned representation with raw features
-\cite{cheng2016widedeep}. Our addition is testing whether such a
-combination, once fitted, transfers to a second classifier and a second,
-independently measured dataset -- a question none of the above addresses.
+clinician rules in a rule-inference module and fuses its output with a
+convolutional classifier's prediction through a super-learner, reporting
+gains on multiple arrhythmias. A knowledge-fused deep network
+\cite{jin2024knowledgefused} adds an RR-interval-based post-processing step
+that corrects sinus bradycardia and tachycardia predictions after a
+convolutional backbone's output -- a post-processing step, not a knowledge
+graph -- and checks generalization against three external public datasets (MIT-BIH,
+CODE, PTB-XL), with detailed results only in supplementary material.
+RAG-TRACE \cite{irankhah2026ragtrace} traces which measurement evidence
+supports each statement in an automatically generated ECG report,
+addressing auditability rather than accuracy, and does not test
+cross-classifier or cross-instrument transfer. Our combiners (a logistic
+regression and a gradient-boosted model over a neural score alongside raw
+measurements) follow the general wide-plus-deep pattern of combining a
+learned representation with raw features \cite{cheng2016widedeep}, used for
+ECG classification by the winning entry of the 2020 PhysioNet/Computing in
+Cardiology Challenge \cite{natarajan2020widedeep}. This paper tests
+whether such a combination, once fitted, is also examined with a second
+classifier, and whether it transfers to a second, independently measured
+dataset.
 
 The classifier we use as the main evaluation target is the pretrained model of
 Ribeiro et al. \cite{ribeiro2020automatic}, trained on a large Brazilian
@@ -117,7 +121,7 @@ computed sets of automated measurements (Uni-G and 12SL) for the same records.
 The external test uses Chapman-Shaoxing/Ningbo
 \cite{zheng2022chapman}, a separate public 12-lead ECG database collected at a
 different institution with different acquisition hardware and no measurement
-extension of its own; measurements for it were produced by this project's own
+extension of its own; measurements for it were produced by a
 wave-delineation model (Section~\ref{sec:wavemodel}), trained on LUDB
 \cite{kalyakulina2020ludb} and additionally checked on QTDB
 \cite{laguna1997qtdb}, two standard public ECG delineation benchmarks
@@ -158,12 +162,14 @@ in this section was frozen; they supplied the single internal final test.
 Chapman-Shaoxing/Ningbo \cite{zheng2022chapman} supplied a fully external
 test. Development work initially used a \NChapmanSubset{}-record subset of
 the collection, whose own selection criteria could not be verified from
-anything in this project or its read-only source; the project switched,
+anything in this project or the project it was copied from; the project
+switched,
 before any Chapman score was computed, to the full PhysioNet
 \texttt{ecg-arrhythmia} 1.0.0 release (\NChapmanFull{} records), from which
-\NChapmanIncluded{} were included after excluding \NChapmanExcluded{} that
-failed signal- or label-quality checks (Section~\ref{sec:chapman-methods}),
-decided before scoring.
+\NChapmanIncluded{} were included after excluding \NChapmanExcluded{}
+(Section~\ref{sec:chapman-methods}) for signal-quality reasons only --
+an unreadable file, an invalid or flat lead, or an exact duplicate
+signal -- decided before scoring and never on label or diagnosis quality.
 
 \subsection{Diagnoses and label definitions}
 Three diagnoses were tracked throughout: 1AVB, CRBBB, and CLBBB. A PTB-XL
@@ -200,10 +206,11 @@ mean AUPRC: 1.0 -- \ScaleOneAurocMean{} / \ScaleOneAuprcMean{}; 1.5 --
 \ScaleFiveAurocMean{} / \ScaleFiveAuprcMean{}) found 1.5 very slightly ahead
 of \ScaleFactor{} on both metrics, with both clearly ahead of the three
 other candidates. \ScaleFactor{} was kept rather than switched to 1.5:
-it had been derived independently of any label, and re-deriving it from
-whichever factor scored highest against the very labels being evaluated
-would be tuning to win; this empirical factor, not a claimed physical unit
-and not asserted to be the single correct value, was used throughout. The
+it had been derived independently of any label, and switching to whichever
+factor scored highest against the very labels being evaluated would make
+the result depend on having seen those labels first. This empirical
+factor, not a claimed physical unit and not asserted to be the single
+correct value, was used throughout. The
 second classifier was a ResNet1d (18.5M parameters, 1D convolutional
 residual blocks, trained from scratch on folds 1--8 only, with
 out-of-fold validation across four fold pairs, AdamW, early stopping, fixed
@@ -235,41 +242,39 @@ full, uses Uni-G, never the wave-delineation model.
 
 \subsection{Wave-delineation model}
 \label{sec:wavemodel}
-The measurement source for Chapman, and for Meas-3, is a previously built
-single-lead ResUNet1d wave-boundary detector (P, QRS and T onset/offset/peak
-per beat) combined with a measurement-fusion step across available leads,
-trained on LUDB \cite{kalyakulina2020ludb} (200 annotated 12-lead records)
-and reused here unchanged, as a checked asset, not retrained or re-tuned
-for this paper. Table~\ref{tab:wavemodel} gives its error on its own LUDB
-held-out test split (against LUDB's cardiologist annotations, not Uni-G or
-12SL) and on QTDB \cite{laguna1997qtdb}, a fully external set the pipeline
-was never trained or tuned on, where error was higher throughout. The
-underlying beat-boundary detector's sensitivity on LUDB was
-\WaveResunetQrsSens{} (QRS), \WaveResunetPSens{} (P) and
-\WaveResunetTSens{} (T). Compared against Uni-G and 12SL on PTB-XL+ -- two
-independent clinical tools that agree closely with each other -- the wave
-model reads QRS systematically wider by a similar amount against both
-(Table~\ref{tab:wavemodel}): a bias shared against both independent tools,
-not an artefact of comparing to only one, and larger for CLBBB specifically
-than for 1AVB or CRBBB. The model also over-counts beats in sinus
-bradycardia, most often mistaking a T wave for a second QRS complex; heart
-rate disagreed from Uni-G by more than 20\% in \WaveHrDisagreeOverall{} of
-folds 1--8 records overall, rising to \WaveHrDisagreeSBRAD{} within sinus
-bradycardia specifically. A proposed amplitude-based fix for the extra-beat
-problem was not adopted, for risk of instead flagging normal beats as
-abnormal; the model was used unchanged
-(Section~\ref{sec:limitations}).
+The measurement source for Chapman, and for Meas-3, is a single-lead
+ResUNet1d wave-boundary detector (P, QRS and T onset/offset/peak per beat)
+with a measurement-fusion step across leads, trained on a 140-record split
+of LUDB \cite{kalyakulina2020ludb} (200 records total; 70\% train, 15\%
+validation, 30 held out as its test split) and reused unchanged,
+not retrained for this paper. Table~\ref{tab:wavemodel}
+gives its error on this 30-record LUDB test split (against LUDB's
+cardiologist annotations, not Uni-G or 12SL) and on the fully external
+QTDB \cite{laguna1997qtdb}, where error was higher throughout. Beat-
+boundary sensitivity on LUDB was \WaveResunetQrsSens{} (QRS),
+\WaveResunetPSens{} (P) and \WaveResunetTSens{} (T). Against Uni-G and 12SL
+on PTB-XL+ -- two independent clinical tools that agree closely with each
+other -- the model reads QRS systematically wider against both
+(Table~\ref{tab:wavemodel}), larger for CLBBB than for 1AVB or CRBBB. It
+also over-counts beats in sinus bradycardia, mistaking a T wave for a
+second QRS complex; heart rate disagreed from Uni-G by more than 20\% in
+\WaveHrDisagreeOverall{} of folds 1--8 records, rising to
+\WaveHrDisagreeSBRAD{} within sinus bradycardia. A proposed amplitude-based
+fix for the extra-beat problem was not adopted, for risk of flagging normal
+beats as abnormal; the model was used unchanged (Section~\ref{sec:limitations}).
 
 \subsection{Methods compared}
 \label{sec:methodscompare}
 Five ways of using the neural score and measurements were compared, sharing
-a single pass mark (Section~\ref{sec:cutoffs}), plus the three-measurement
+a single pass mark (Section~\ref{sec:passmarks}), plus the three-measurement
 restriction Meas-3 of the full-measurement combiner. Table~\ref{tab:methods}
 gives each method's plain name, what it fits, and which measurements it
-uses; the single-letter codenames used in this project's own code and
-reports are not used below. A null-control variant (a combiner with the
-same structure as Rules but with measurement inputs replaced by independent
-noise) and a single flat clinical cut-off (for example PR$>$200\,ms for
+uses; the single-letter codenames used in the underlying code and reports
+are not used below. A null-control variant (a combiner with the
+same structure as Rules but fit on training labels shuffled within each
+fold, 100 repeats -- the same label-shuffled null distribution the
+macro-F1 pass mark below is checked against) and a single flat clinical
+cut-off (for example PR$>$200\,ms for
 1AVB) were both checked during development as motivation checks, not as
 peer methods with their own pass mark; the null control's result is not
 shown anywhere in this paper and so is not listed in Table~\ref{tab:methods},
@@ -285,27 +290,43 @@ Section~\ref{sec:devresults} rather than as a row in the final-test tables.
 Name & Combiner & Measurements used \\
 \hline
 Neural-only & -- (classifier's own score, best-F1 threshold on folds 1--8) & none \\
-Rules & one hand-written decision tree per diagnosis + 2-feature logistic regression & the single most diagnostic measurement per diagnosis \\
+Rules & one learned decision tree per diagnosis (CART, depth 1 for 1AVB, depth $\le$3 for CRBBB/CLBBB) + 2-feature logistic regression on score and tree evidence & up to 9 candidate measurements; the tree may split on any of them (1AVB used only PR; CRBBB and CLBBB used up to 3 different ones per fold) \\
 Ontology & logistic regression on continuous, reference-centered deviations & ontology-linked subset (1AVB: 1; CRBBB: 5; CLBBB: 3) \\
-Measurements & logistic regression on neural score + all measurements & all 9 (Uni-G internal; wave model on Chapman) \\
+Measurements & logistic regression on neural score + all measurements & all 9 Uni-G values; never run on Chapman \\
 Grad.\ boosting & gradient-boosted trees on the same inputs as Measurements & all 9 (same as Measurements) \\
-Meas-3 & Measurements refit on only the wave-model-derivable features & 3 (PR, QRS, heart rate) \\
+Meas-3 & Measurements refit on only the wave-model-derivable features & 3 wave-model values (PR, QRS, heart rate); the only variant run on Chapman \\
 \end{tabular}
 \end{table}
 
 The Ontology combiner converts each ontology-linked measurement to a
 continuous deviation from a reference value -- \texttt{(value $-$ median of
 this diagnosis's negatives)}, zeroed where missing -- not to a discretized
-normal/borderline/abnormal category; this is a direct property of the
-combiner's own feature-construction code. Rules and the first version of
-the ontology combiner did not clear the pre-specified pass mark on at least
-one diagnosis during development; Rules is reported as a partial result
-throughout rather than dropped, per the project's rule against working
-around a bad result quietly. The ontology combiner was redesigned once --
-this was the one redesign made anywhere in this project after an initial
-approach failed its pass mark -- from a model fit directly on raw
-measurement values to the continuous reference-centered version described
-above; the earlier version is not used in any reported result.
+normal/borderline/abnormal category. Rules failed the pre-specified development pass mark (a pooled NET interval
+entirely above zero, a fixed-to-broken ratio of at least 2 to 1, and a
+macro-F1 beating at least 95 of 100 label-shuffled runs): it cleared the
+per-diagnosis criterion only for CRBBB, not for 1AVB or CLBBB, and its
+pooled NET interval crossed zero once computed with a joint bootstrap.
+One redesign, decided and committed to before it ran, followed this
+failure: Ontology, restricted to the measurements this project's own
+35-node ontology -- diagnoses linked to the measurements each one's
+published guideline criteria cite, built for an earlier project and
+reused unchanged here -- links to each diagnosis. It also failed the same
+three-part criterion
+(better than Rules on CRBBB and CLBBB, still failed on 1AVB, pooled ratio
+1.72). No further redesign followed. Measurements (logistic regression on
+the score plus all 9 measurements) was present throughout development as a
+comparison method, not originally proposed as the paper's main result; it
+was adopted as the main method after the development results were in,
+before the final test, because it had the highest pooled NET, F1 and
+AUPRC of any method; gradient boosting was close behind on all three
+pooled, and itself had the larger 1AVB NET (\DevHNetOneAVB{}
+\DevHNetOneAVBCI{} vs.\ Measurements' \DevGNetOneAVB{} \DevGNetOneAVBCI{}).
+Its own development ratio,
+\DevPooledRatioG{}, was also below 2; the final test used its own
+criterion instead (Section~\ref{sec:passmarks}). The Ontology combiner's
+only implementation found uses the continuous, reference-centered
+deviation described above from the start; no earlier, differently-built
+version of it exists in this project's history.
 
 \subsection{How cut-offs were chosen}
 \label{sec:cutoffs}
@@ -333,6 +354,7 @@ variability -- resampling does not refit any model, so these intervals are
 a lower bound on total uncertainty, not a full account of it.
 
 \subsection{Pass marks and the freeze}
+\label{sec:passmarks}
 Success, partial, and failure were defined in writing before folds 9--10 were
 opened: success required the pooled NET (Measurements vs.\ Neural-only) 95\%
 interval to lie entirely above zero; partial required a positive point
@@ -348,14 +370,13 @@ scoring.
 
 While preparing to score folds 9--10, the scoring script was found to point
 to prediction files that did not cover folds 9 and 10 at all (files built
-for folds-1--8 training and held-out rehearsal). This was caught before any
-test score had been computed, after folds 9--10 were unlocked but before
-scoring began, and is reported here exactly as it happened rather than
-silently folded into a clean final number: the error was fixed, the fix and
-its cause were disclosed before any result was shown, the fix was accepted
-only after seven specific checks were run against it, and the code was
-re-tagged (\texttt{frozen-v1.2}) and re-verified by checksum before scoring
-proceeded. No test score of any kind existed before this fix.
+for folds-1--8 training and held-out rehearsal). This was caught after
+folds 9--10 were unlocked but before scoring began, so no test score of any
+kind existed before the error was found. The error and its cause are
+disclosed here. It was fixed; the fix was accepted only after seven
+specific checks were run against it; and the code was re-tagged
+(\texttt{frozen-v1.2}) and re-verified by checksum before scoring
+proceeded.
 
 \section{Development Results (Folds 1--8)}
 \label{sec:devresults}
@@ -363,9 +384,12 @@ proceeded. No test score of any kind existed before this fix.
 \begin{figure}[t]
 \centering
 \includegraphics[width=8.2cm]{figures/net_gain.pdf}
-\caption{Pooled NET vs.\ Neural-only, per 1{,}000 ECGs, 95\% CI, for the
-full-measurement combiner (Measurements; Meas-3 on Chapman), across the
-three evaluations in this paper. Hatching distinguishes the ResNet bars.}
+\caption{Pooled NET vs.\ Neural-only, per 1{,}000 ECGs, 95\% CI, across the
+three evaluations in this paper. Measurements and Meas-3 are shown as
+separate series; Measurements was never run on Chapman, so those two bars
+are absent there (Section~\ref{sec:methodscompare}), not zero. Shade
+distinguishes classifier (light: Ribeiro, dark: ResNet); hatching
+distinguishes method (plain: Measurements, hatched: Meas-3).}
 \label{fig:netgain}
 \end{figure}
 
@@ -401,47 +425,46 @@ Measurements helped both classifiers; they were clearly ahead of Rules and
 Ontology only on the pretrained classifier.
 
 A further check used Meas-3, fit and scored on the same measurement source
-throughout. On the pretrained classifier this three-measurement version
-still gained over Neural-only when fit and tested on the same source (NET
+throughout. On the pretrained classifier, this three-measurement version
+still gained when fit and tested on the same source (NET
 \GliteSameToolNetRibeiro{} \GliteSameToolNetRibeiroCI{}), but lost badly
-when fit on one source (Uni-G) and scored on a different source's values at
-an unchanged operating point (NET \GliteCrossSourceNetRibeiro{}
-\GliteCrossSourceNetRibeiroCI{}), even though the ranking of records by
-score partly survived the mismatch. On the ResNet, Meas-3's gain did not
-replicate at all (NET \GliteSameToolNetResnet{} \GliteSameToolNetResnetCI{},
-an interval containing zero). This same-tool-vs.-cross-source result is a
-finding entirely internal to PTB-XL: it shows that swapping measuring tools
-can fail badly even within one dataset, which is why the external test
-(Section~\ref{sec:chapman}) only ever used a combiner fit on the wave
-model's own output, never a combiner fit on Uni-G and scored on wave-model
-values. It is evidence that a cross-tool swap \emph{can} fail; it is not,
-by itself, an explanation of why the same-tool Chapman result also failed
-(Section~\ref{sec:chapman}), which is a separate finding with an unknown
-cause.
+when fit on Uni-G and scored on a different source's values at an
+unchanged operating point (NET \GliteCrossSourceNetRibeiro{}
+\GliteCrossSourceNetRibeiroCI{}). On the ResNet, Meas-3's gain did not
+replicate (NET \GliteSameToolNetResnet{} \GliteSameToolNetResnetCI{}, an
+interval containing zero). This same-tool-vs.-cross-source result is
+entirely internal to PTB-XL: swapping measuring tools can fail badly even
+within one dataset, which is why the external test (Section~\ref{sec:chapman})
+only used a combiner fit on the wave model's own output. It is evidence
+that a cross-tool swap \emph{can} fail; it does not, by itself, explain why
+the same-tool Chapman result also failed, a separate finding with an
+unknown cause.
 
-Finally, a headroom check asked whether a single flat clinical cut-off could
-have done as well as a learned combiner. It could not without an
-unacceptable cost: on folds 1--8, catching one additional true case with a
-flat cut-off required accepting \HeadroomOneAVBFalseAlarmRatio{} (1AVB),
-\HeadroomCRBBBFalseAlarmRatio{} (CRBBB), or \HeadroomCLBBBFalseAlarmRatio{}
-(CLBBB) new false alarms for every recovered case, which is why a learned
-operating point, not a fixed guideline threshold, was used throughout.
+A headroom check asked whether a flat clinical cut-off could match a
+learned combiner. It could not without an unacceptable cost: catching one
+additional true case required accepting \HeadroomOneAVBFalseAlarmRatio{}
+(1AVB), \HeadroomCRBBBFalseAlarmRatio{} (CRBBB), or
+\HeadroomCLBBBFalseAlarmRatio{} (CLBBB) new false alarms, which is why a
+learned operating point was used throughout.
 
 \section{Main Test Results (Folds 9 and 10)}
 \label{sec:main-test}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=7.2cm]{figures/corrected_example.pdf}
-\caption{Two real decisions, development data (fold 7, inside folds 1--8;
-never fold 9/10 or Chapman), pretrained classifier, 1AVB, from the same
-fixed-seed example list used throughout this paper. Fixed (top): record
-18930, true label positive, Neural-only missed it (prob.\ 0.192, pred.\ 0),
-Measurements caught it (prob.\ 0.640, pred.\ 1), driven by a Uni-G PR
-interval of 254\,ms. Broken (bottom): record 1156, true label negative,
-Neural-only correctly called it negative (prob.\ 0.127, pred.\ 0),
-Measurements wrongly flipped it to positive (prob.\ 0.472, pred.\ 1), driven
-by a borderline-high PR interval (186\,ms) combined with a wide QRS
+\includegraphics[width=6.6cm]{figures/corrected_example.pdf}
+\caption{Two real decisions, pretrained classifier, 1AVB, from a development
+rehearsal pass (fit on folds 1--6, tested on folds 7--8; inside folds 1--8,
+never fold 9/10 or Chapman). Both records were drawn from the pool of
+records where Measurements and Neural-only disagreed on this rehearsal
+test, using a fixed random seed set before this test ran (not hand-picked);
+the first fixed and first broken record in that seeded list are shown.
+Fixed (top): record 18930, true label positive, Neural-only missed it
+(prob.\ 0.192, pred.\ 0), Measurements caught it (prob.\ 0.640, pred.\ 1),
+driven by a Uni-G PR interval of 254\,ms. Broken (bottom): record 1156, true
+label negative, Neural-only correctly called it negative (prob.\ 0.127,
+pred.\ 0), Measurements wrongly flipped it to positive (prob.\ 0.472,
+pred.\ 1), driven by a PR interval of 186\,ms combined with a wide QRS
 (146\,ms). Brackets mark one representative beat's approximate onset span,
 placed by a simple search on the raw trace for this figure only; they are
 not Uni-G's own delineation and are illustrative, not a re-derivation of
@@ -453,7 +476,7 @@ On the pretrained classifier, Measurements beat Neural-only on the frozen,
 previously unseen folds 9 and 10 (NET \FinalRibeiroGNet{}
 \FinalRibeiroGNetCI{} corrected decisions, out of \NDecisionsFinal{} total
 decisions), an interval entirely above zero and so a success by the
-pre-specified criterion (Section~\ref{sec:cutoffs}). As a rate, this is
+pre-specified criterion (Section~\ref{sec:passmarks}). As a rate, this is
 \TestRateRibeiroGPerThousandECG{} per 1{,}000 ECGs, against
 \DevRateRibeiroGPerThousandECG{} \DevRateRibeiroGPerThousandECGCI{} per
 1{,}000 ECGs during development (about \TestRateFractionOfDev{} of the
@@ -476,17 +499,44 @@ precision and AUPRC, the number of decisions fixed and broken, and NET with
 below zero on this test. On the pretrained classifier, only CLBBB had a NET
 interval entirely above zero for Measurements individually by diagnosis
 (\FTRibeiroGCLBBBNet{}); 1AVB and CRBBB crossed zero individually even
-though the pooled NET above was entirely positive, because pooling across
-diagnoses raises the floor of the interval. Sensitivity fell relative to
+though the pooled NET above was entirely positive: pooling across
+diagnoses gives a more precise estimate, not a more favorable one, and the
+combined interval can clear zero even when some of its parts do not.
+Sensitivity fell relative to
 Neural-only for every method on CRBBB on the pretrained classifier (Rules
 \SensCRBBBRibeiroC{} \SensCRBBBRibeiroCCI{}, Ontology
 \SensCRBBBRibeiroE{} \SensCRBBBRibeiroECI{}, Measurements
 \SensCRBBBRibeiroG{} \SensCRBBBRibeiroGCI{}, gradient boosting
 \SensCRBBBRibeiroH{} \SensCRBBBRibeiroHCI{}, Meas-3
 \SensCRBBBRibeiroGlite{} \SensCRBBBRibeiroGliteCI{}); on the ResNet the same
-loss appeared for Rules (\SensCRBBBResnetC{} \SensCRBBBResnetCCI{}) and
-Meas-3 (\SensCRBBBResnetGlite{} \SensCRBBBResnetGliteCI{}) but not for
-Measurements or gradient boosting.
+loss appeared for Rules (\SensCRBBBResnetC{} \SensCRBBBResnetCCI{}),
+Ontology (\SensCRBBBResnetE{} \SensCRBBBResnetECI{}), and Meas-3
+(\SensCRBBBResnetGlite{} \SensCRBBBResnetGliteCI{}) but not for Measurements
+or gradient boosting. On the ResNet, 1AVB sensitivity fell relative to
+Neural-only for every method without exception (Table~\ref{tab:full}).
+
+Table~\ref{tab:pooled-final} pools every method's NET across diagnoses for
+both classifiers; ResNet Measurements reached NET
+\FinalPooledNetGResnet{} \FinalPooledNetGResnetCI{}.
+
+\begin{table}[t]
+\caption{Pooled NET [95\% CI] vs.\ Neural-only, every method, both
+classifiers, summed across the three diagnoses, final test.}
+\label{tab:pooled-final}
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{l|c|c}
+Method & Ribeiro & ResNet \\
+\hline
+Rules          & \FinalPooledNetCRibeiro{}~\FinalPooledNetCRibeiroCI{}   & \FinalPooledNetCResnet{}~\FinalPooledNetCResnetCI{} \\
+Ontology       & \FinalPooledNetERibeiro{}~\FinalPooledNetERibeiroCI{}   & \FinalPooledNetEResnet{}~\FinalPooledNetEResnetCI{} \\
+Measurements   & \FinalRibeiroGNet{}~\FinalRibeiroGNetCI{}               & \FinalPooledNetGResnet{}~\FinalPooledNetGResnetCI{} \\
+Grad.\ boosting & \FinalPooledNetHRibeiro{}~\FinalPooledNetHRibeiroCI{}  & \FinalPooledNetHResnet{}~\FinalPooledNetHResnetCI{} \\
+Meas-3         & \FinalPooledNetGliteRibeiro{}~\FinalPooledNetGliteRibeiroCI{} & \FinalPooledNetGliteResnet{}~\FinalPooledNetGliteResnetCI{} \\
+\end{tabular}
+\renewcommand{\arraystretch}{1.0}
+\end{table}
 
 \begin{table*}[t]
 \scriptsize
@@ -561,22 +611,25 @@ Measurements: on the pretrained classifier, AUPRC rose by
 \FinalPooledGFOneRibeiro{} \FinalPooledGFOneRibeiroCI{}; on the ResNet, AUPRC
 did not improve (\FinalPooledGAuprcResnet{} \FinalPooledGAuprcResnetCI{},
 an interval crossing zero) while macro-F1 still rose
-(\FinalPooledGFOneResnet{} \FinalPooledGFOneResnetCI{}). This paper does not
-have an explanation for the difference between the two classifiers on this
-point; it is reported as an observed inconsistency, not interpreted
-further. Gradient boosting raised macro-F1 on both classifiers (Ribeiro
+(\FinalPooledGFOneResnet{} \FinalPooledGFOneResnetCI{}). F1 rising with no
+AUPRC gain is consistent with a cut-off effect, since the
+matched-sensitivity comparison above also found no clear gain for the
+ResNet (\FinalCasesLostResnetPlain{} \FinalCasesLostResnetCI{} cases lost
+against \FinalEqFalseAlarmsResnetCI{} false alarms removed); this is not proven,
+since AUPRC and a single matched point are different measures. Gradient
+boosting raised macro-F1 on both classifiers (Ribeiro
 \FinalPooledHFOneRibeiro{} \FinalPooledHFOneRibeiroCI{}; ResNet
 \FinalPooledHFOneResnet{} \FinalPooledHFOneResnetCI{}).
 
 At cut-offs matched to Neural-only's \emph{sensitivity} (Section~\ref{sec:cutoffs}),
 pooled across diagnoses, Measurements on the pretrained classifier removed
-\FinalEqFalseAlarmsRibeiro{} \FinalEqFalseAlarmsRibeiroCI{} false alarms per
-1{,}000 ECGs while gaining \FinalEqCasesLostRibeiro{}
-\FinalEqCasesLostRibeiroCI{} in real cases caught (a negative value here
-means more cases caught, not fewer; specificity \FinalEqSpecRibeiro{}
+\FinalEqFalseAlarmsRibeiro{} \FinalEqFalseAlarmsRibeiroCI{} false alarms (a
+raw count on this test) while \FinalCasesCaughtRibeiro{}
+\FinalCasesCaughtRibeiroCI{} more real cases
+were caught (specificity \FinalEqSpecRibeiro{}
 \FinalEqSpecRibeiroCI{}); on the ResNet, the corresponding change was
 \FinalEqFalseAlarmsResnet{} \FinalEqFalseAlarmsResnetCI{} false alarms
-removed and \FinalEqCasesLostResnet{} \FinalEqCasesLostResnetCI{} cases lost
+removed and \FinalCasesLostResnetPlain{} \FinalCasesLostResnetCI{} cases lost
 (specificity \FinalEqSpecResnet{} \FinalEqSpecResnetCI{}). A gain in
 sensitivity for one diagnosis can come with a loss for another even within
 the same method and classifier; Table~\ref{tab:full} shows this directly
@@ -585,14 +638,15 @@ rather than only in a pooled total.
 \section{Chapman-Shaoxing/Ningbo External Test}
 \label{sec:chapman}
 \label{sec:chapman-methods}
-Only Meas-3 (Section~\ref{sec:methodscompare}) was tested on this dataset,
-fit and scored entirely on the wave-delineation model's own output; the
-full nine-measurement Measurements combiner was never run on Chapman,
-because no Uni-G-equivalent measurement source exists for it, and the
-internal cross-source result (Section~\ref{sec:devresults}) is direct
-evidence that running a combiner fit on Uni-G against a different source's
-values would not be informative -- this paper tested only the three-interval
-Meas-3 version with the wave model, never the nine-measurement version.
+Only Meas-3 (Section~\ref{sec:methodscompare}) was tested on this dataset.
+Its combiner was fitted once, on PTB-XL folds 1--8, using the wave-model's
+own PR, QRS and heart-rate values (not Uni-G), then applied to Chapman
+unchanged: the same frozen fit, threshold and code, with no refitting on
+any Chapman record. The full nine-measurement Measurements combiner was
+never run on Chapman, since no Uni-G-equivalent source exists for it, and
+the internal cross-source result (Section~\ref{sec:devresults}) shows a
+combiner fitted on Uni-G and scored on a different source's values is not
+informative -- only the three-interval Meas-3 version was tested here.
 
 On the pretrained classifier, Meas-3 \emph{failed} by the same pre-specified
 criterion used for the internal final test: pooled NET
@@ -612,8 +666,8 @@ evidence of better detection: macro-F1 still fell slightly
 (\ChapmanResnetFOneMacroA{} to \ChapmanResnetFOneMacroGlite{}, change
 \ChapmanResnetFOneMacroChangeCI{}), and on both diagnoses where the ResNet
 result was positive (1AVB, CRBBB), the fixed decisions were overwhelmingly
-previously-false alarms removed, with very few or no previously-missed
-cases newly caught (1AVB: \ChapResnetFixedMissOneAVB{} newly-caught cases
+previously-false alarms removed: no previously-missed case was newly
+caught on either diagnosis (1AVB: \ChapResnetFixedMissOneAVB{} newly-caught cases
 against \ChapResnetFixedFAOneAVB{} false alarms removed; CRBBB:
 \ChapResnetFixedMissCRBBB{} against \ChapResnetFixedFACRBBB{}), and it also
 introduced new missed cases on both (\ChapResnetBrokenMissOneAVB{} on 1AVB,
@@ -649,14 +703,13 @@ CLBBB & \ChapNCLBBB{} & \ChapResnetACLBBB{} & \ChapResnetGliteCLBBB{} & \ChapRes
 \end{table*}
 
 At cut-offs matched to Neural-only's \emph{sensitivity}, the pretrained
-classifier with Meas-3 saw \ChapEqFalseAlarmsRibeiro{}
-\ChapEqFalseAlarmsRibeiroCI{} false alarms (a negative value means more
-alarms, not fewer -- here, 87 more) while losing \ChapEqCasesLostRibeiro{}
-\ChapEqCasesLostRibeiroCI{} true cases pooled across diagnoses; the ResNet
-with Meas-3 removed \ChapEqFalseAlarmsResnet{} \ChapEqFalseAlarmsResnetCI{}
-false alarms while losing \ChapEqCasesLostResnet{} \ChapEqCasesLostResnetCI{}
-cases. Both classifiers traded sensitivity for specificity, or the reverse,
-rather than gaining on both at once.
+classifier with Meas-3 had \ChapEqMoreFalseAlarmsRibeiro{}
+\ChapEqMoreFalseAlarmsRibeiroCI{} more false alarms \emph{and}
+\ChapEqCasesLostRibeiro{} \ChapEqCasesLostRibeiroCI{} more cases lost,
+pooled -- worse on both axes, not a trade. The ResNet with Meas-3 removed
+\ChapEqFalseAlarmsResnet{} \ChapEqFalseAlarmsResnetCI{} false alarms while
+losing \ChapEqCasesLostResnet{} \ChapEqCasesLostResnetCI{} cases: a genuine
+sensitivity-for-specificity trade. Only the ResNet showed this trade.
 
 \section{Post-hoc Diagnostics}
 \label{sec:posthoc}
@@ -687,8 +740,10 @@ datasets (Chapman: \PHPROneAVBPosChap{}\,ms positive vs.\ \PHPROneAVBNegChap{}\,
 negative; PTB-XL: \PHPROneAVBPosPtbxl{}\,ms vs.\ \PHPROneAVBNegPtbxl{}\,ms),
 but its QRS-duration separation for CLBBB was weaker on Chapman
 (\PHQRSCLBBBPosChap{}\,ms vs.\ \PHQRSCLBBBNegChap{}\,ms) than on PTB-XL
-(\PHQRSCLBBBPosPtbxl{}\,ms vs.\ \PHQRSCLBBBNegPtbxl{}\,ms), consistent with a
-possible wave-model bias specific to this measurement and dataset
+(\PHQRSCLBBBPosPtbxl{}\,ms vs.\ \PHQRSCLBBBNegPtbxl{}\,ms). Two explanations
+are possible and not distinguished here: a wave-model measurement bias
+specific to this diagnosis and dataset, and Chapman's CLBBB label itself
+mixing in narrower-QRS cases through its less precise SNOMED-CT mapping
 (Section~\ref{sec:limitations}).
 
 \emph{Exclusions.} The overall Chapman exclusion rate was \PHExclRateOverall{};
@@ -710,52 +765,42 @@ baseline-rate artefact. The fixed/broken decomposition itself
 repeated here, since it is a direct tally rather than a post-hoc check.
 
 \section{Discussion}
-Measurements corrected the pretrained classifier's mistakes on the data they
-were built on, both in development (Section~\ref{sec:devresults}) and on
-a held-out internal test frozen before it was examined
+Measurements corrected the pretrained classifier's mistakes on the data
+they were built on, both in development (Section~\ref{sec:devresults})
+and on a held-out internal test frozen before it was examined
 (Section~\ref{sec:main-test}): the Measurements combiner's interval stayed
-above zero in both. That correction did not transfer cleanly once the
-measuring instrument or the test set changed, and this paper keeps two
-distinct negative findings separate rather than treating one as the
-explanation for the other. First, inside PTB-XL itself, fitting Meas-3 on
-one measurement source and scoring it on a different source's values at an
+above zero in both. That correction did not transfer once the measuring
+instrument or the test set changed, and this paper keeps two distinct
+negative findings separate. First, inside PTB-XL, fitting Meas-3 on one
+measurement source and scoring it on a different source's values at an
 unchanged cut-off lost badly (NET \GliteCrossSourceNetRibeiro{}
 \GliteCrossSourceNetRibeiroCI{}), even though the same combiner, fit and
 scored on the same source, still gained (NET \GliteSameToolNetRibeiro{}
-\GliteSameToolNetRibeiroCI{}). Second, and separately, using the wave
-model's own measurements throughout -- the same tool for fitting and
-scoring, with no cross-tool swap -- Meas-3 still failed to transfer to
+\GliteSameToolNetRibeiroCI{}). Second, separately, using the wave model's
+own measurements throughout -- no cross-tool swap -- Meas-3 still failed on
 Chapman on the pretrained classifier (NET \ChapmanRibeiroGliteNet{}
-\ChapmanRibeiroGliteNetCI{}). The cause of this second failure is not
-established by anything in this paper: the cross-tool finding shows that a
-mismatch between fitting and scoring measurements \emph{can} cause a
-failure of this kind, but Chapman's combiner was correctly matched to its
-own measurement source, so that specific mechanism does not apply there and
-cannot be used to explain it. The post-hoc checks
-(Section~\ref{sec:posthoc}) point to two possible, not proven,
-further contributors to the Chapman failure specifically: a classifier-level
-transfer gap specific to CLBBB, and a wave-model measurement bias specific
-to QRS duration on this diagnosis; neither has been shown to explain the
-1AVB failure, which was the largest component of the pretrained
-classifier's loss.
+\ChapmanRibeiroGliteNetCI{}). This second failure's cause is not
+established here: the cross-tool mechanism does not apply, since Chapman's
+combiner was correctly matched to its own measurement source. The post-hoc
+checks (Section~\ref{sec:posthoc}) point to several possible, not proven,
+further contributors: a classifier-level transfer gap specific to CLBBB,
+a wave-model measurement bias specific to QRS duration on this diagnosis,
+and Chapman's own CLBBB label mixing in narrower-QRS cases through its
+less precise SNOMED-CT mapping (Section~\ref{sec:limitations}); none of
+these explain the 1AVB failure, the largest component of the
+pretrained classifier's loss.
 
-Whether gradient boosting or a logistic regression on the same inputs
-(Measurements) is the better combiner does not have a single answer. The
-two tied in development, with intervals that both crossed zero
-(Measurements $-$ gradient boosting on the pretrained classifier:
-\DevGvsHNetRibeiroCI{}), and the ranking reversed on the final test, where
-gradient boosting did at least as well as Measurements and the pretrained
-classifier's difference interval reached, without clearing, zero in
-gradient boosting's favor (\FinalGminusHRibeiroCI{}). Neither method was
-consistently better across the two evaluations; choosing between them on
-development data alone would have been choosing by noise.
+Gradient boosting and Measurements do not have a single ranking. They tied
+in development (difference interval \DevGvsHNetRibeiroCI{}), and the
+ranking reversed on the final test, where gradient boosting did at least
+as well and the difference interval reached, without clearing, zero in its
+favor (\FinalGminusHRibeiroCI{}); choosing between them on development
+data alone would have been choosing by noise.
 
-The ResNet's apparent Chapman success is not evidence that measurements
-improved its detection of disease. On both of its positive diagnoses,
-corrected decisions were overwhelmingly previously-false alarms removed,
-with very few previously-missed cases newly caught, and new missed cases
-were introduced on both as well. A method can post a positive NET largely
-by raising the operating threshold's effective specificity, which is a
+The ResNet's apparent Chapman success is not evidence of better detection.
+On both of its positive diagnoses, corrected decisions were overwhelmingly
+previously-false alarms removed: no previously-missed case was newly
+caught, and new missed cases were introduced on both as well -- a
 cut-off trade, not new discriminative information, and the matched-cut-off
 analysis (Section~\ref{sec:chapman}) shows a comparable trade was available
 at other points on the same curve, in either direction.
@@ -773,32 +818,25 @@ not.
 \label{sec:limitations}
 Only three diagnoses were studied (1AVB, CRBBB, CLBBB); nothing here is a claim
 about the many other diagnoses a 12-lead ECG can carry. PTB-XL's own 1AVB
-label disagrees substantially with the textbook PR$>$200\,ms criterion that
-every rule- and measurement-based method in this paper relies on for that
-diagnosis: of \NPrOverTwoHundred{} folds-1--8 records with a measured
+label disagrees substantially with the textbook PR$>$200\,ms criterion
+commonly used to diagnose it: of \NPrOverTwoHundred{} folds-1--8 records with a measured
 PR$>$200\,ms, \NPrOverTwoHundredNotOneAVB{} (\PctPrOverTwoHundredNotOneAVB{})
 are not labelled 1AVB, and of the \NPosOneAVBDev{} records labelled 1AVB,
 \NOneAVBPrUnderTwoHundred{} (\PctOneAVBPrUnderTwoHundred{}) have a measured
 PR$\le$200\,ms; an unresolved disagreement between the SCP-code label and
-the Uni-G measurement, not a missingness artefact (root cause -- labeling
-criteria beyond a single PR cutoff, or automated-PR inaccuracy on some
-rhythms -- not determined here). Chapman's CLBBB label, mapped from
-SNOMED-CT codes, does not separate left bundle branch block from left
-fascicular block as cleanly as PTB-XL's SCP-ECG code, which may have
-contributed to that diagnosis's weaker Chapman results independently of
-any classifier or combiner. All Chapman measurements came from this
-project's own wave-delineation model rather than an independent clinical
-measurement system; its validation (Section~\ref{sec:wavemodel},
-Table~\ref{tab:wavemodel}) shows a consistent QRS-widening bias against two
-independent clinical tools, larger for CLBBB, uncorrected and a possible
-distorting factor there. Chapman's header carries no patient-identity
-field, so unlike every internal interval here, its intervals use a weaker,
-record-level bootstrap that likely understates their true width. No
-clinician reviewed any of this paper's outputs: a 70-record review pack
-(\CardioReviewN{} records, \CardioReviewHumanValidatedPct{} flagged
-\texttt{validated\_by\_human} by PTB-XL's own process) was built for a
-future cardiologist review not yet conducted; no result from it appears
-anywhere in this paper.
+the Uni-G measurement (root cause -- labeling criteria beyond a single PR
+cutoff, or automated-PR inaccuracy on some rhythms -- not determined
+here). Chapman's CLBBB label, mapped from SNOMED-CT codes, does not
+separate left bundle branch block from left fascicular block as cleanly
+as PTB-XL's SCP-ECG code, which may have contributed to that diagnosis's
+weaker Chapman results. All Chapman measurements came from a
+wave-delineation model, not an independent clinical measurement system;
+its validation (Section~\ref{sec:wavemodel}, Table~\ref{tab:wavemodel})
+shows a QRS-widening bias against two clinical tools, larger for CLBBB,
+uncorrected. Chapman's header carries no patient-identity field, so its
+intervals use a weaker, record-level bootstrap that likely understates
+their true width. Labels were taken from the published datasets, and no
+independent clinician reviewed them or the model errors.
 
 \begin{table}[t]
 \caption{Wave-delineation model error (MAE, ms): own LUDB test split vs.\
@@ -828,7 +866,8 @@ and on an internal test frozen in advance. That correction did not transfer,
 at an unchanged operating point, to a different measuring instrument inside
 the same dataset, and -- separately, for a reason this paper could not
 identify -- it also did not transfer to an external dataset on different
-hardware, even when correctly fitted to that same external source. A
+hardware, even though fitting and scoring used the same measurement tool
+throughout, with no cross-tool mismatch of the kind seen inside PTB-XL. A
 positive numeric result on a second classifier there was, on inspection,
 overwhelmingly a trade of false alarms for missed cases rather than new
 detection, with a lower macro-F1 and more missed cases than the neural
@@ -836,9 +875,8 @@ score alone. Learned combiners were not consistently better than each
 other across the two internal evaluations, let alone across instruments or
 datasets. This is evidence that a measurement-based correction is specific
 to the source it was built on, not evidence that such a correction cannot
-work in general on external data, that any one combiner is best, that an
-ontology improves accuracy by itself, or that
-this system is ready to inform a clinical decision.
+work in general on external data, that any one combiner is best, or that an
+ontology improves accuracy by itself.
 
 \section{Data and Code Availability}
 PTB-XL \cite{wagner2020ptbxl}, PTB-XL+ \cite{strodthoff2023ptbxlplus},
@@ -846,9 +884,11 @@ Chapman-Shaoxing/Ningbo \cite{zheng2022chapman}, LUDB
 \cite{kalyakulina2020ludb} and QTDB \cite{laguna1997qtdb} are public
 PhysioNet datasets; the pretrained classifier is the published model of
 Ribeiro et al.\ \cite{ribeiro2020automatic}. Code for this project,
-including every script named in Section~\ref{sec:methods}, is maintained
-privately pending a release decision; TODO: insert repository URL and
-licence before submission.
+including every script named in Section~\ref{sec:methods}, is available at
+\url{https://github.com/yashghule9/Measure-Twice-Diagnose-Once}; TODO:
+insert licence before submission. TODO: insert an author contributions
+statement (e.g.\ CRediT roles) and a funding/acknowledgment statement
+before submission.
 
 \balance
 

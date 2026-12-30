@@ -75,14 +75,15 @@ def panel(ax, ecg_id, folder, pr_ms, label, color):
     bracket_y = y0 + 0.1 * (y1 - y0)
     ax.annotate("", xy=(t[qrs_onset], bracket_y), xytext=(t[p_onset], bracket_y),
                 arrowprops=dict(arrowstyle="<->", color=color, linewidth=1.1))
-    ax.text((t[p_onset] + t[qrs_onset]) / 2, bracket_y + 0.05 * (y1 - y0),
-            f"PR {pr_ms:.0f} ms", ha="center", va="bottom", fontsize=8, color=color)
+    ax.text((t[p_onset] + t[qrs_onset]) / 2, bracket_y + 0.08 * (y1 - y0),
+            f"PR {pr_ms:.0f} ms", ha="center", va="bottom", fontsize=11, color=color)
     ax.axvline(t[p_onset], color="gray", linewidth=0.5, linestyle=":")
     ax.axvline(t[qrs_onset], color="gray", linewidth=0.5, linestyle=":")
-    ax.set_title(label, fontsize=9, loc="left")
-    ax.set_ylabel(f"Lead {LEAD} (mV)", fontsize=8)
+    ax.set_title(label, fontsize=10.5, loc="left")
+    ax.set_ylabel(f"Lead {LEAD} (mV)", fontsize=10.5)
     ax.set_xlim(t[win_lo], t[win_hi])
-    ax.tick_params(labelsize=7)
+    ax.set_ylim(y0 - 0.08 * (y1 - y0), y1 + 0.12 * (y1 - y0))
+    ax.tick_params(labelsize=9.5)
     return qrs_onset, r_peak, t, fs
 
 
@@ -91,20 +92,22 @@ assert fixed["true_label"] == 1 and fixed["A0_pred"] == 0 and fixed["G_pred"] ==
 broken = find_entry(1156, "broken")
 assert broken["true_label"] == 0 and broken["A0_pred"] == 0 and broken["G_pred"] == 1
 
-fig, axes = plt.subplots(2, 1, figsize=(7.0, 4.6))
+fig, axes = plt.subplots(2, 1, figsize=(8.0, 5.8))
 
 panel(axes[0], 18930, "18000", fixed["measurements"]["PR_Int_Global"],
-      "Fixed: record 18930, true 1AVB, Neural-only missed it, "
-      "Measurements caught it", "tab:green")
+      "Fixed: record 18930, true 1AVB, missed by Neural-only, caught by "
+      "Measurements", "tab:green")
 
 qrs_onset, r_peak, t, fs = panel(axes[1], 1156, "01000", broken["measurements"]["PR_Int_Global"],
-      "Broken: record 1156, true negative, Neural-only correct, "
-      "Measurements raised a new false alarm", "tab:red")
+      "Broken: record 1156, true negative, correct by Neural-only, "
+      "false alarm by Measurements", "tab:red")
 qrs_ms = broken["measurements"]["QRS_Dur_Global"]
-axes[1].annotate(f"QRS {qrs_ms:.0f} ms", xy=(t[r_peak], axes[1].get_ylim()[1] * 0.85),
-                  fontsize=8, color="tab:red", ha="center")
+y0b, y1b = axes[1].get_ylim()
+axes[1].annotate(f"QRS {qrs_ms:.0f} ms", xy=(t[r_peak] + 0.22, y1b - 0.08 * (y1b - y0b)),
+                  fontsize=11, color="tab:red", ha="left", va="top",
+                  bbox=dict(facecolor="white", edgecolor="none", pad=1.0))
 
-axes[1].set_xlabel("Time (s)", fontsize=8)
+axes[1].set_xlabel("Time (s)", fontsize=9.5)
 fig.tight_layout()
 fig.savefig("corrected_example.pdf")
 print("wrote corrected_example.pdf (fixed: 18930, broken: 1156)")
